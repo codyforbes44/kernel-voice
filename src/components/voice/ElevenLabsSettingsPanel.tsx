@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -113,9 +113,11 @@ export function ElevenLabsSettingsPanel({
   };
 
   const effectivePrompt = getEffectivePrompt();
-  if (effectivePrompt && effectivePrompt !== systemPrompt) {
-    onSystemPromptChange(effectivePrompt);
-  }
+  useEffect(() => {
+    if (effectivePrompt && effectivePrompt !== systemPrompt) {
+      onSystemPromptChange(effectivePrompt);
+    }
+  }, [effectivePrompt, systemPrompt, onSystemPromptChange]);
 
   // Filter languages by search
   const filteredBySearch = useMemo(() => {
