@@ -1,3 +1,7 @@
+# SEO findings
+- [ ] Verify the assistant page has one descriptive H1 on desktop and mobile.
+- [ ] Add a focused product-specific AI voice assistant guide — awaiting approval of this optional content expansion.
+
 # Google Search Console setup
 - [x] Confirm linked Google account access and inspect verified properties.
 - [x] Confirm published sitemap contains six URLs on https://voice.3bi.io.
