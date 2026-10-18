@@ -1,5 +1,7 @@
 import { PageWrapper } from '@/components/layout/PageWrapper';
 import { motion } from 'framer-motion';
+import { ContactDetails } from '@/components/shared/ContactDetails';
+import { BRAND_CONTACT } from '@/lib/brand-contact';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -23,10 +25,14 @@ const Terms = () => {
         >
           <h1>Terms of Service</h1>
           <p className="lead text-muted-foreground">
-            Last updated: February 23, 2026
+            Last updated: October 18, 2026
           </p>
 
           <h2>1. Acceptance of Terms</h2>
+          <p>
+            Voice by 3ʙɪ is provided by <a href={BRAND_CONTACT.website}>{BRAND_CONTACT.name}</a>,
+            a local AI resources provider in {BRAND_CONTACT.location}, serving {BRAND_CONTACT.serviceArea}.
+          </p>
           <p>
             By accessing or using ƷBI, you agree to be bound by these Terms of Service. 
             If you do not agree to these terms, please do not use our services.
@@ -97,9 +103,9 @@ const Terms = () => {
 
           <h2>10. Contact</h2>
           <p>
-            For questions about these Terms of Service, please contact us through 
-            the application.
+            Questions about these terms or your account? Email, call, or text us — we're here to help.
           </p>
+          <ContactDetails />
         </motion.div>
       </main>
     </PageWrapper>

@@ -22,12 +22,7 @@ import { OfflineIndicator } from "@/components/shared/OfflineIndicator";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
-
-const TITLE = "ƷBI - Premium Real-Time Voice AI";
-const DESCRIPTION =
-  "Premium AI assistant with real-time voice conversation, web search, and document analysis.";
-const OG_IMAGE =
-  "https://storage.googleapis.com/gpt-engineer-file-uploads/LQPr9z5dzLVzw8XP92diy1GjByo1/social-images/social-1770696119869-04f4ed6b-8cc5-4ea4-a7cf-0dc64fab4173.png";
+import { BRAND_CONTACT, PARENT_ORGANIZATION } from '@/lib/brand-contact';
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -38,9 +33,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover",
       },
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: BRAND_CONTACT.name },
       { name: "robots", content: "index, follow" },
       { name: "language", content: "English" },
       {
@@ -53,15 +46,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "ƷBI" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: OG_IMAGE },
       { property: "og:site_name", content: "ƷBI" },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:image", content: OG_IMAGE },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -69,6 +54,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
+    scripts: [{
+      type: 'application/ld+json',
+      children: JSON.stringify({ '@context': 'https://schema.org', ...PARENT_ORGANIZATION }),
+    }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

@@ -1,4 +1,6 @@
-const SITE_URL = "https://voice.3bi.io";
+import { BRAND_CONTACT } from './brand-contact';
+
+const SITE_URL = BRAND_CONTACT.appWebsite;
 
 interface PageHeadOptions {
   title: string;
@@ -19,6 +21,8 @@ export function pageHead({ title, description, path, noIndex, image, imageAlt }:
     { property: "og:title", content: fullTitle },
     { name: "twitter:title", content: fullTitle },
     { property: "og:url", content: url },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
   ];
   if (description) {
     meta.push(
@@ -33,7 +37,6 @@ export function pageHead({ title, description, path, noIndex, image, imageAlt }:
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:image", content: image },
-      { name: "twitter:card", content: "summary_large_image" },
     );
     if (imageAlt) meta.push({ property: "og:image:alt", content: imageAlt }, { name: "twitter:image:alt", content: imageAlt });
   }

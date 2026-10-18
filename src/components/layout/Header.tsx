@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { UserMenu } from './UserMenu';
 import { GlobalCommandPalette } from './GlobalCommandPalette';
+import { BRAND_CONTACT } from '@/lib/brand-contact';
+import { Mail } from 'lucide-react';
 
 const NAV_LINKS = [
   { to: '/assistant', label: 'Assistant' },
@@ -60,6 +62,11 @@ export const Header = () => {
 
           {/* Right Section */}
           <div className="flex items-center gap-1 sm:gap-2">
+            <Button asChild variant="ghost" size="icon" className="min-h-12 min-w-12">
+              <a href={BRAND_CONTACT.supportHref} aria-label="Email 3BI support" title="Email 3BI support">
+                <Mail className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
             {/* Command palette: pill on desktop, icon on mobile */}
             <div className="hidden sm:block">
               <GlobalCommandPalette triggerVariant="pill" />

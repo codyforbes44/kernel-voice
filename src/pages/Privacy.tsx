@@ -1,5 +1,7 @@
 import { PageWrapper } from '@/components/layout/PageWrapper';
 import { motion } from 'framer-motion';
+import { ContactDetails } from '@/components/shared/ContactDetails';
+import { BRAND_CONTACT } from '@/lib/brand-contact';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -23,10 +25,14 @@ const Privacy = () => {
         >
           <h1>Privacy Policy</h1>
           <p className="lead text-muted-foreground">
-            Last updated: February 23, 2026
+            Last updated: October 18, 2026
           </p>
 
           <h2>1. Information We Collect</h2>
+          <p>
+            Voice by 3ʙɪ is provided by <a href={BRAND_CONTACT.website}>{BRAND_CONTACT.name}</a>,
+            a local AI resources provider in {BRAND_CONTACT.location}, serving {BRAND_CONTACT.serviceArea}.
+          </p>
           <p>
             We collect information you provide directly to us, such as when you create an account, 
             use our voice assistant, or contact us for support.
@@ -82,9 +88,9 @@ const Privacy = () => {
 
           <h2>7. Contact Us</h2>
           <p>
-            If you have any questions about this Privacy Policy, please contact us through 
-            the application.
+            Have a question about your privacy or need help with your data? Email, call, or text us.
           </p>
+          <ContactDetails />
         </motion.div>
       </main>
     </PageWrapper>
