@@ -10,6 +10,7 @@ import { Mail } from 'lucide-react';
 const NAV_LINKS = [
   { to: '/assistant', label: 'Assistant' },
   { to: '/pricing', label: 'Pricing' },
+  { to: '/voice-assistant-guide', label: 'Guide' },
   { to: '/faq', label: 'FAQ' },
 ] as const;
 
