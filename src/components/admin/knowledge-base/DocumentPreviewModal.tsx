@@ -89,13 +89,13 @@ export const DocumentPreviewModal = ({ document, open, onOpenChange }: DocumentP
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4 text-muted-foreground" />
               <span className="text-sm">
-                <span className="font-medium">Size:</span> {formatBytes(document.file_size)}
+                <span className="font-medium">Size:</span> {formatBytes(document.file_size ?? 0)}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-muted-foreground" />
               <span className="text-sm">
-                <span className="font-medium">Created:</span> {format(new Date(document.created_at), 'MMM d, yyyy')}
+                <span className="font-medium">Created:</span> {document.created_at ? format(new Date(document.created_at), 'MMM d, yyyy') : '—'}
               </span>
             </div>
             <div className="flex items-center gap-2">
