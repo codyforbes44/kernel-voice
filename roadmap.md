@@ -1,8 +1,8 @@
 # Anthropic key migration
 - [x] Identify direct Anthropic-key calls: reasoning endpoint and widget chat.
 - [x] Verify Lovable AI key is configured and inspect the authenticated model catalog.
-- [ ] Migrate both calls to the user-selected Claude Sonnet 5 and verify deployed responses.
-- [ ] Remove ANTHROPIC_API_KEY only after both replacements are deployed, tested, and no dependencies remain.
+- [x] Migrate both calls to Claude Sonnet 5; deployed reasoning SSE and real widget replies both returned 200, including after key deletion; analytics still work and four regression tests pass.
+- [x] Remove ANTHROPIC_API_KEY after both replacements were deployed and verified; secret listing confirms removal and runtime source has no remaining dependency.
 
 # Contact and brand alignment
 - [x] Audit customer-facing contacts, parent links, legal disclosures, email delivery, and metadata.
