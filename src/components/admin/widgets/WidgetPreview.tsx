@@ -122,10 +122,10 @@ export function WidgetPreview({
       <div className="absolute top-2 left-2 text-xs text-muted-foreground font-medium">Live Preview</div>
 
       <div className="mt-6 space-y-3">
-        <div className="h-4 bg-muted rounded w-3/4" />
-        <div className="h-4 bg-muted rounded w-1/2" />
-        <div className="h-4 bg-muted rounded w-2/3" />
-        <div className="h-20 bg-muted rounded mt-4" />
+        <div className="h-4 bg-muted rounded-sm w-3/4" />
+        <div className="h-4 bg-muted rounded-sm w-1/2" />
+        <div className="h-4 bg-muted rounded-sm w-2/3" />
+        <div className="h-20 bg-muted rounded-sm mt-4" />
       </div>
 
       <div className={`absolute bottom-4 ${position === 'bottom-right' ? 'right-4' : 'left-4'}`} style={{ width: '280px' }}>
@@ -152,7 +152,7 @@ export function WidgetPreview({
             </div>
             <div className="flex items-center gap-1">
               {enableVoiceConversation && (
-                <div className="w-6 h-6 rounded flex items-center justify-center" style={{ backgroundColor: showVoiceMode ? '#22c55e' : (headerStyle === 'minimal' && !darkMode ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.2)') }}>
+                <div className="w-6 h-6 rounded-sm flex items-center justify-center" style={{ backgroundColor: showVoiceMode ? '#22c55e' : (headerStyle === 'minimal' && !darkMode ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.2)') }}>
                   <Phone className="w-3.5 h-3.5" style={{ color: headerTextColor }} />
                 </div>
               )}

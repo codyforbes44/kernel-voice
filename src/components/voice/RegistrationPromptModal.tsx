@@ -105,7 +105,7 @@ const RegistrationPromptModal = ({ open, onOpenChange }: RegistrationPromptModal
               type="checkbox"
               checked={dontShowAgain}
               onChange={(e) => setDontShowAgain(e.target.checked)}
-              className="rounded border-muted-foreground/40"
+              className="rounded-sm border-muted-foreground/40"
             />
             Don't show this again
           </label>

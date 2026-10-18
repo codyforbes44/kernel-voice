@@ -61,7 +61,7 @@ export const UserMenu = ({ user }: UserMenuProps) => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="focus:outline-none">
+      <DropdownMenuTrigger className="focus:outline-hidden">
         <Avatar className="h-8 w-8 border border-border cursor-pointer hover:border-primary transition-colors">
           <AvatarImage src={profile?.avatar_url || undefined} alt="Profile" />
           <AvatarFallback className="bg-primary/10 text-primary">

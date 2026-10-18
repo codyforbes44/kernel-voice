@@ -25,7 +25,7 @@ export const Header = () => {
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center space-x-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+            className="flex items-center space-x-2 group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring rounded-md"
             onClick={handleLogoClick}
             aria-label="ƷBI home"
           >

@@ -77,7 +77,7 @@ export const HowItWorksSection = () => {
               className={cn(
                 'px-4 sm:px-5 py-2 text-sm font-medium rounded-full transition-all min-h-[40px]',
                 mode === t.id
-                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >

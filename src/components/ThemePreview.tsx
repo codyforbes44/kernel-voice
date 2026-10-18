@@ -42,12 +42,12 @@ const ThemeCard = ({ theme, isSelected, onSelect }: ThemeCardProps) => {
           isDark ? 'border-zinc-700 bg-zinc-900' : 'border-gray-200 bg-white'
         }`}>
           <div className="flex items-center gap-2">
-            <div className={`w-5 h-5 rounded ${isDark ? 'bg-cyan-500' : 'bg-cyan-500'}`} />
-            <div className={`w-12 h-2 rounded ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
+            <div className={`w-5 h-5 rounded-sm ${isDark ? 'bg-cyan-500' : 'bg-cyan-500'}`} />
+            <div className={`w-12 h-2 rounded-sm ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
           </div>
           <div className="flex items-center gap-1.5">
-            <div className={`w-6 h-2 rounded ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
-            <div className={`w-6 h-2 rounded ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
+            <div className={`w-6 h-2 rounded-sm ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
+            <div className={`w-6 h-2 rounded-sm ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
           </div>
         </div>
         
@@ -56,10 +56,10 @@ const ThemeCard = ({ theme, isSelected, onSelect }: ThemeCardProps) => {
           {/* Hero section */}
           <div className="flex flex-col items-center gap-2">
             <div className={`w-10 h-10 rounded-full ${isDark ? 'bg-cyan-500/20' : 'bg-cyan-500/20'} flex items-center justify-center`}>
-              <div className={`w-5 h-5 rounded ${isDark ? 'bg-cyan-400' : 'bg-cyan-500'}`} />
+              <div className={`w-5 h-5 rounded-sm ${isDark ? 'bg-cyan-400' : 'bg-cyan-500'}`} />
             </div>
-            <div className={`w-20 h-3 rounded ${isDark ? 'bg-cyan-400' : 'bg-cyan-500'}`} />
-            <div className={`w-28 h-2 rounded ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
+            <div className={`w-20 h-3 rounded-sm ${isDark ? 'bg-cyan-400' : 'bg-cyan-500'}`} />
+            <div className={`w-28 h-2 rounded-sm ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
           </div>
           
           {/* Feature cards */}
@@ -72,7 +72,7 @@ const ThemeCard = ({ theme, isSelected, onSelect }: ThemeCardProps) => {
                 }`}
               >
                 <Icon className={`w-3 h-3 ${isDark ? 'text-cyan-400' : 'text-cyan-500'}`} />
-                <div className={`w-6 h-1 rounded ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
+                <div className={`w-6 h-1 rounded-sm ${isDark ? 'bg-zinc-600' : 'bg-gray-300'}`} />
               </div>
             ))}
           </div>

@@ -64,7 +64,7 @@ export function ToolExecutionIndicator({ toolExecution, className }: ToolExecuti
           variant="secondary"
           className={cn(
             'flex items-center gap-2 px-3 py-1.5 text-sm font-medium',
-            'bg-background/80 backdrop-blur-sm border shadow-sm',
+            'bg-background/80 backdrop-blur-sm border shadow-xs',
             isCompleted && 'border-green-500/30 bg-green-500/10',
             isError && 'border-destructive/30 bg-destructive/10'
           )}

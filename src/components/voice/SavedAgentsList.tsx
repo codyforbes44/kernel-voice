@@ -41,7 +41,7 @@ export function SavedAgentsList({
                 onClick={() => onLoadAgent(agent)}
                 className={`group relative flex-shrink-0 cursor-pointer rounded-xl border p-3 min-w-[140px] max-w-[180px] transition-all hover:shadow-md ${
                   isActive
-                    ? 'border-primary bg-primary/5 shadow-sm'
+                    ? 'border-primary bg-primary/5 shadow-xs'
                     : 'border-border bg-card hover:border-primary/30'
                 }`}
               >
