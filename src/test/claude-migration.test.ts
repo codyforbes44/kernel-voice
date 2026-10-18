@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
@@ -38,7 +37,10 @@ describe('Claude migration', () => {
       expect(result.status).toBe(403);
       expect(await result.json()).toEqual({ error: 'Admin action required' });
       expect(mock).toHaveBeenCalledTimes(1);
-      const [url, options] = mock.mock.calls[0];
+      const call = mock.mock.calls[0];
+      if (!call) throw new Error('Gateway call missing');
+      const url = call[0];
+      const options = call[1] as RequestInit | undefined;
       expect(url).toBe('https://ai.gateway.lovable.dev/v1/messages');
       const body = JSON.parse(String(options?.body));
       expect(body.model).toBe('anthropic/claude-sonnet-5');
