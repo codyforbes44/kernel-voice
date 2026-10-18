@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Sparkles, Loader2 } from 'lucide-react';
 import { Button, ButtonProps } from '@/components/ui/button';
 import { useSubscription } from '@/hooks/useSubscription';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { toast } from '@/hooks/use-toast';
 import { STRIPE_PRICES } from '@/lib/stripe';
 

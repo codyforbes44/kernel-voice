@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { LogIn } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface GuestModeBannerProps {
   variant?: 'compact' | 'full';

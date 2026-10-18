@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Mic, Brain, Volume2, Sparkles, ChevronRight, Play, Pause } from 'lucide-react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { SectionWrapper } from '@/components/shared/SectionWrapper';
