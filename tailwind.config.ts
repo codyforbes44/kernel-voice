@@ -63,8 +63,10 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Orbitron', 'sans-serif'],
+        display: ['"Space Grotesk"', 'sans-serif'],
         body: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -75,8 +77,8 @@ export default {
         'glow': 'var(--shadow-glow)',
         'glow-accent': 'var(--shadow-accent-glow)',
         'glow-subtle': '0 0 20px hsl(var(--primary) / 0.15)',
-        'glow-intense': '0 0 40px hsl(var(--primary) / 0.4), 0 0 80px hsl(var(--primary) / 0.2)',
-        'glow-hover': '0 0 25px hsl(var(--primary) / 0.25), 0 0 50px hsl(var(--primary) / 0.1)',
+        'glow-intense': '0 0 32px hsl(var(--primary) / 0.2)',
+        'glow-hover': '0 0 20px hsl(var(--primary) / 0.15)',
       },
       keyframes: {
         "accordion-down": {

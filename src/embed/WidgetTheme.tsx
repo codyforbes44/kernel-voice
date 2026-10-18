@@ -30,10 +30,10 @@ export function WidgetThemeProvider({ config, children }: WidgetThemeProviderPro
   const isDark = mergedConfig.darkMode || false;
 
   const theme: WidgetThemeValues = useMemo(() => ({
-    primaryColor: mergedConfig.brandColor || '#00CED1',
-    accentColor: mergedConfig.accentColor || '#00B4D8',
+    primaryColor: mergedConfig.brandColor || '#17B8D0',
+    accentColor: mergedConfig.accentColor || '#0EA5C4',
     textColor: isDark ? '#f0f0f0' : (mergedConfig.textColor || '#1a1a1a'),
-    backgroundColor: isDark ? '#1a1a2e' : (mergedConfig.backgroundColor || '#ffffff'),
+    backgroundColor: isDark ? '#050A10' : (mergedConfig.backgroundColor || '#ffffff'),
     borderRadius: getBorderRadiusValue(mergedConfig.borderRadius),
     bubbleRadius: getBubbleRadiusValue(mergedConfig.bubbleStyle),
     isDark,
@@ -50,9 +50,9 @@ export function WidgetThemeProvider({ config, children }: WidgetThemeProviderPro
     '--kernel-shadow': isDark
       ? '0 10px 40px rgba(0, 0, 0, 0.4)'
       : '0 10px 40px rgba(0, 0, 0, 0.15)',
-    '--kernel-surface': isDark ? '#252540' : '#f0f0f0',
-    '--kernel-border': isDark ? '#333355' : '#e5e5e5',
-    '--kernel-input-bg': isDark ? '#1e1e36' : '#fafafa',
+    '--kernel-surface': isDark ? '#0A121A' : '#f0f0f0',
+    '--kernel-border': isDark ? '#142430' : '#e5e5e5',
+    '--kernel-input-bg': isDark ? '#08101A' : '#fafafa',
   }), [theme, isDark]);
 
   return (

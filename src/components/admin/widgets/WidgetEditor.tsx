@@ -70,8 +70,8 @@ export function WidgetEditor({ widget, open, onClose, onSave }: WidgetEditorProp
   // Appearance
   const [brandName, setBrandName] = useState('');
   const [brandLogo, setBrandLogo] = useState('');
-  const [brandColor, setBrandColor] = useState('#00CED1');
-  const [accentColor, setAccentColor] = useState('#00B4D8');
+  const [brandColor, setBrandColor] = useState('#17B8D0');
+  const [accentColor, setAccentColor] = useState('#0EA5C4');
   const [position, setPosition] = useState<'bottom-right' | 'bottom-left'>('bottom-right');
   const [darkMode, setDarkMode] = useState(false);
   const [borderRadius, setBorderRadius] = useState<'sharp' | 'rounded' | 'pill'>('rounded');
@@ -145,8 +145,8 @@ export function WidgetEditor({ widget, open, onClose, onSave }: WidgetEditorProp
       setIsActive(widget.is_active);
       setBrandName((c.brandName as string) || '');
       setBrandLogo((c.brandLogo as string) || '');
-      setBrandColor((c.brandColor as string) || '#00CED1');
-      setAccentColor((c.accentColor as string) || '#00B4D8');
+      setBrandColor((c.brandColor as string) || '#17B8D0');
+      setAccentColor((c.accentColor as string) || '#0EA5C4');
       setPosition((c.position as 'bottom-right' | 'bottom-left') || 'bottom-right');
       setDarkMode((c.darkMode as boolean) || false);
       setBorderRadius((c.borderRadius as 'sharp' | 'rounded' | 'pill') || 'rounded');
@@ -170,7 +170,7 @@ export function WidgetEditor({ widget, open, onClose, onSave }: WidgetEditorProp
       setRateLimitPerHour(rl?.messagesPerHour ?? 100);
     } else {
       setName(''); setAllowedDomains(''); setIsActive(true);
-      setBrandName(''); setBrandLogo(''); setBrandColor('#00CED1'); setAccentColor('#00B4D8');
+      setBrandName(''); setBrandLogo(''); setBrandColor('#17B8D0'); setAccentColor('#0EA5C4');
       setPosition('bottom-right'); setDarkMode(false); setBorderRadius('rounded');
       setHeaderStyle('gradient'); setBubbleStyle('rounded');
       setGreeting('Hi! How can I help you today?'); setPlaceholder('Type your message...');

@@ -20,7 +20,7 @@ export const BrandLogo = ({ size = 'md', animate = true, className }: BrandLogoP
       <div
         className={cn('absolute inset-0 rounded-xl', animate && 'animate-logo-spin')}
         style={{
-          background: 'conic-gradient(from 0deg, hsl(var(--primary)), hsl(var(--gold)), hsl(var(--primary)))',
+          background: 'conic-gradient(from 0deg, hsl(var(--primary)), hsl(var(--border)), hsl(var(--primary)))',
           willChange: animate ? 'transform' : undefined,
         }}
       />

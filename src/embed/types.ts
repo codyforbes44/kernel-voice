@@ -77,7 +77,7 @@ export interface WidgetThemeValues {
 // Default configuration values
 export const DEFAULT_CONFIG: Partial<KernelWidgetConfig> = {
   brandName: 'AI Assistant',
-  brandColor: '#00CED1',
+  brandColor: '#17B8D0',
   accentColor: '#00B4D8',
   textColor: '#1a1a1a',
   backgroundColor: '#ffffff',
