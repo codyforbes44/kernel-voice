@@ -1,57 +1,25 @@
-# ElevenLabs End-to-End Verification
+# Restyle the app to match the reference image
 
-## What I Tested
+The reference shows a deep navy-black canvas, one teal-cyan accent, a geometric sans for headlines, monospace eyebrows and contact details, a faint square grid, and a soft teal glow behind the hero.
 
-### 1. `voice-session` edge function (Realtime conversation)
-- POST `/voice-session` with `{ connectionType: "webrtc" }`
-- **Result:** 200 OK
-- Returns valid `wss://api.elevenlabs.io/v1/convai/conversation?agent_id=agent_8401kge50scsf8z8a2xcazgyeq1h&conversation_signature=cvtkn_…`
-- Agent ID confirmed clean (length 34, no duplication)
+## Visual direction
+- **Background:** deep navy-black (about #050A10) in place of pure black. Cards and panels are a step lighter (about #0A121A) with thin cool borders (about #142430).
+- **Accent:** teal-cyan (about #17B8D0) for buttons, links, focus rings, and highlighted headline words. Text on accent buttons is dark navy.
+- **Text:** off-white for headings (#E8EEF2) and cool grey for body text (#9AA8B4).
+- **Type:** Space Grotesk for headings (replaces Orbitron), Inter for body, JetBrains Mono for eyebrows, labels, badges, and contact lines. Eyebrows are uppercase with wide letter spacing.
+- **Shape:** radius drops to 0.5rem, giving the crisp rectangular buttons in the image. Primary buttons are solid teal. Secondary buttons are outlined with a dark fill.
+- **Effects:** remove the neon glow shadows. Keep one soft radial teal glow as a background accent only.
+- **Header:** logo in a small bordered square tile, centered nav links in grey that turn white on hover, solid teal "Book a consult"-style button on the right, thin bottom border.
+- **Hero background:** a static square grid with low-opacity lines and a radial teal glow near the top center. The current animated acoustic field is toned down to fit this calmer look.
+- **Light mode:** same teal accent on a cool off-white, so the toggle keeps working.
 
-### 2. `widget-tts` edge function (Text-to-Speech for embed widget)
-- POST `/widget-tts` with sample text + voice `EXAVITQu4vr4xnSDxMaL`
-- **Result:** 200 OK with base64 audio payload
+## Scope
+Every screen picks up the new look through the shared theme: landing, pricing, FAQ, auth, profile, assistant, admin, and dialogs. A sweep also replaces hard-coded colors (for example cyan hex codes and `text-white`) with theme colors. The embeddable widget's default brand color changes to the new teal.
 
-### 3. `elevenlabs-scribe-token` edge function (STT for widget voice mode)
-- POST `/elevenlabs-scribe-token`
-- **Result:** 200 OK, returns `{ token: "sutkn_..." }`
-
-### 4. UI flow on `/voice-assistant`
-- Page loads, provider correctly defaults to "ƷBI v2" (ElevenLabs)
-- "Start Conversation" button visible and clickable
-- Clicking it triggers the mic permission flow correctly
-- Cannot complete the WebSocket handshake from the headless test browser because microphone access is blocked there — this is a sandbox/browser limitation, not an app bug
-
-## Findings
-
-**Backend: fully functional.** All three ElevenLabs-backed edge functions return 200 with valid payloads. The earlier 404s ("agent_not_found" from doubled agent ID) are gone.
-
-**Frontend: one small React warning detected.**
-`ElevenLabsSettingsPanel` (around line 243) is calling a parent `setState` during render, producing:
-
-```
-Cannot update a component (`VoiceAssistant`) while rendering a different component (`ElevenLabsSettingsPanel`).
-```
-
-This is non-blocking — the connection still works — but it should be wrapped in `useEffect` to silence the warning and avoid a future render loop.
-
-## Proposed Fix (small)
-
-Inspect `src/components/voice/ElevenLabsSettingsPanel.tsx` around line 243, find the `set…` call happening directly in the render body (likely syncing default agent/voice IDs into parent state), and move it into a `useEffect` keyed on the dependency that triggered it.
-
-## What Still Needs a Real Browser to Verify
-
-Because the headless test browser cannot grant microphone access, full audio round-trip (mic → ElevenLabs → audio playback) needs to be confirmed in your real browser:
-
-1. Open `/voice-assistant`
-2. Provider set to "ƷBI v2"
-3. Click **Start Conversation**, allow mic
-4. Speak — confirm the orb shows "Listening" → "Speaking" and you hear a reply
-5. Click **End** — confirm clean disconnect
-
-If any of that fails, share the console output and I'll dig further. Otherwise ElevenLabs is verified working end-to-end.
-
-## Plan If You Approve
-
-1. Fix the `setState`-in-render warning in `ElevenLabsSettingsPanel.tsx` (move the offending update into `useEffect`).
-2. No other changes — backend is healthy.
+## Technical details
+- `src/index.css`: rewrite the `:root` and `.dark` HSL tokens (background 210 50% 4%, card 210 40% 7%, border 205 35% 13%, primary 188 80% 45%, primary-foreground 210 50% 6%, muted-foreground 205 12% 65%). Replace the glow and gradient variables with subtle versions. Swap the Google Fonts import to Space Grotesk, Inter, and JetBrains Mono. Add utilities for `.eyebrow` (mono, uppercase, tracking-[0.3em], text-primary) and `.bg-grid` (two linear-gradient grid lines at 64px plus a radial glow).
+- `tailwind.config.ts`: set `fontFamily` to display: Space Grotesk, body: Inter, mono: JetBrains Mono, and set `--radius` to 0.5rem.
+- Update `Header.tsx`, `HeroSection.tsx`, `AnimatedHeroBackground.tsx` (lower intensity, grid-first), `BrandLogo.tsx` (bordered tile; gold removed from the gradient), and the landing sections to use the eyebrow and grid patterns.
+- Search with `rg` for `#00CED1`, `cyan-`, `text-white`, `bg-black`, and `font-display` overrides across `src/`, then replace them with tokens.
+- `src/embed/WidgetTheme.tsx`: change the defaults to the new teal and navy.
+- Update the design memory: the background changes from pure black OLED to deep navy, and the gold accent is retired.
