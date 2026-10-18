@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { BRAND_CONTACT, PARENT_ORGANIZATION } from '@/lib/brand-contact';
 
 interface SEOProps {
   title?: string | undefined;
@@ -15,7 +16,7 @@ interface SEOProps {
  */
 const SEO = ({
   description = 'Premium AI assistant with real-time conversation',
-  url = typeof window !== 'undefined' ? window.location.href : 'https://voice.3bi.io',
+  url = typeof window !== 'undefined' ? window.location.href : BRAND_CONTACT.appWebsite,
 }: SEOProps) => {
   return (
     <Helmet>
@@ -34,10 +35,8 @@ const SEO = ({
             "price": "0",
             "priceCurrency": "USD"
           },
-          "creator": {
-            "@type": "Organization",
-            "name": "Lovable"
-          }
+          "creator": PARENT_ORGANIZATION,
+          "provider": { "@id": PARENT_ORGANIZATION['@id'] }
         })}
       </script>
     </Helmet>

@@ -11,6 +11,7 @@ import { PRICING_INFO, getPriceId } from '@/lib/stripe';
 import { toast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
+import { BRAND_CONTACT, PARENT_ORGANIZATION } from '@/lib/brand-contact';
 
 const FREE_FEATURES = [
   'ƷBI voice assistant',
@@ -106,6 +107,7 @@ export default function Pricing() {
       '@type': 'Product',
       name: 'ƷBI',
       description: 'Real-time AI voice assistant and embeddable agent platform.',
+      brand: PARENT_ORGANIZATION,
       offers: [
         { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
         { '@type': 'Offer', name: 'Personal', price: '9', priceCurrency: 'USD' },
@@ -388,6 +390,10 @@ export default function Pricing() {
               </div>
             ))}
           </div>
+          <p className="mt-8 text-sm text-muted-foreground">
+            Need help with a plan or a charge?{' '}
+            <a href={BRAND_CONTACT.supportHref} className="text-primary underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">Email {BRAND_CONTACT.supportEmail}</a>.
+          </p>
         </motion.div>
       </main>
     </PageWrapper>

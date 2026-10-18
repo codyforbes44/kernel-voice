@@ -1,5 +1,6 @@
 import { Link } from '@/lib/router-compat';
 import { BrandLogo } from '@/components/BrandLogo';
+import { BRAND_CONTACT } from '@/lib/brand-contact';
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -37,6 +38,21 @@ export const Footer = () => {
               Terms
             </Link>
           </nav>
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 text-xs text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <a href={BRAND_CONTACT.website} className="inline-flex min-h-12 items-center hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+              Part of {BRAND_CONTACT.name}
+            </a>
+            <p>Local AI resources · {BRAND_CONTACT.location}</p>
+            <p className="mt-1">Serving {BRAND_CONTACT.serviceArea}</p>
+          </div>
+          <address className="flex flex-wrap items-center gap-x-5 gap-y-1 not-italic">
+            <a href={BRAND_CONTACT.supportHref} className="inline-flex min-h-12 items-center hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">{BRAND_CONTACT.supportEmail}</a>
+            <a href={BRAND_CONTACT.telHref} className="inline-flex min-h-12 items-center hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">Call {BRAND_CONTACT.phone}</a>
+            <a href={BRAND_CONTACT.smsHref} className="inline-flex min-h-12 items-center hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">Text us</a>
+          </address>
         </div>
 
         <p className="sm:hidden text-center text-xs text-muted-foreground mt-3">

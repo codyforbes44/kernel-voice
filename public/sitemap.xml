@@ -1,24 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://yourdomain.com/</loc>
-    <lastmod>2025-12-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://yourdomain.com/og-home.png</image:loc>
-      <image:title>ƷBI</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://yourdomain.com/assistant</loc>
-    <lastmod>2025-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://yourdomain.com/og-assistant.png</image:loc>
-      <image:title>ƷBI Assistant</image:title>
-    </image:image>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://voice.3bi.io/</loc></url>
+  <url><loc>https://voice.3bi.io/assistant</loc></url>
+  <url><loc>https://voice.3bi.io/pricing</loc></url>
+  <url><loc>https://voice.3bi.io/faq</loc></url>
+  <url><loc>https://voice.3bi.io/privacy</loc></url>
+  <url><loc>https://voice.3bi.io/terms</loc></url>
 </urlset>

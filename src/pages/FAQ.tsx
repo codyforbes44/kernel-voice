@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/accordion';
 import { ChevronRight } from 'lucide-react';
 import { PageWrapper } from '@/components/layout/PageWrapper';
+import { BRAND_CONTACT } from '@/lib/brand-contact';
 
 interface FaqItem {
   q: string;
@@ -161,7 +162,7 @@ const FAQ = () => {
             Still have questions?
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground mb-5">
-            Compare plans side-by-side or jump straight in.
+            Need a hand picking a plan? Email us — we'll help you find the right fit.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild size="lg" className="min-h-[48px]">
@@ -171,7 +172,7 @@ const FAQ = () => {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="min-h-[48px]">
-              <Link to="/">Try ƷBI free</Link>
+              <a href={BRAND_CONTACT.supportHref}>Email support</a>
             </Button>
           </div>
         </div>

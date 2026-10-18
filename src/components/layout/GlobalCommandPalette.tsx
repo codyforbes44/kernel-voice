@@ -30,6 +30,7 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { BRAND_CONTACT } from '@/lib/brand-contact';
 
 interface Props {
   /** Render style of the trigger button. */
@@ -151,6 +152,25 @@ export const GlobalCommandPalette = ({ triggerVariant = 'pill' }: Props) => {
                 <Moon className="mr-2 h-4 w-4" />
               )}
               <span>Toggle theme</span>
+            </CommandItem>
+          </CommandGroup>
+
+          <CommandSeparator />
+
+          <CommandGroup heading="Help & 3BI">
+            <CommandItem onSelect={() => run(() => { window.location.href = BRAND_CONTACT.supportHref; })}>
+              <HelpCircle className="mr-2 h-4 w-4" />
+              <span>Email support</span>
+            </CommandItem>
+            <CommandItem onSelect={() => run(() => { window.location.href = BRAND_CONTACT.telHref; })}>
+              <span>Call {BRAND_CONTACT.phone}</span>
+            </CommandItem>
+            <CommandItem onSelect={() => run(() => { window.location.href = BRAND_CONTACT.smsHref; })}>
+              <span>Text 3BI</span>
+            </CommandItem>
+            <CommandItem onSelect={() => run(() => { window.location.href = BRAND_CONTACT.website; })}>
+              <Home className="mr-2 h-4 w-4" />
+              <span>3BI home</span>
             </CommandItem>
           </CommandGroup>
 

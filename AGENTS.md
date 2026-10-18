@@ -1,5 +1,7 @@
 # Project rules
 
+- Customer-facing contacts and parent Organization schema come from `src/lib/brand-contact.ts`; keep parent backlinks separate from app canonicals so updates stay consistent without redirecting app navigation.
+
 - App runs on TanStack Start with file-based routes in `src/routes/`; never reintroduce `react-router-dom` or an `index.html`/`main.tsx` entry — SSR and publishing depend on this layout.
 - Page code imports routing hooks from `@/lib/router-compat` (react-router calling conventions over TanStack Router) — keeps existing pages working without a typed-router rewrite.
 - Per-page title, description, Open Graph and canonical tags live in each route's `head()` via `pageHead()` from `@/lib/page-head`; the `SEO` component only emits JSON-LD — two head managers fight over `<title>`.

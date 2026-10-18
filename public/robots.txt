@@ -29,4 +29,4 @@ Allow: /
 Disallow: /auth
 
 # Sitemap
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://voice.3bi.io/sitemap.xml
