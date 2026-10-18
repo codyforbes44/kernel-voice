@@ -121,7 +121,7 @@ const FAQ = () => {
             Pricing FAQ
           </p>
           <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight mb-4">
-            Everything you need to know
+            Voice by 3ʙɪ: Pricing &amp; Product FAQ
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Plans, limits, privacy and how to get the most out of ƷBI.
