@@ -1,0 +1,16 @@
+{
+  "customizations": [
+    { "token": "HSL color tokens (:root and .dark)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--primary-glow / bg-primary-glow", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "--gold / text-gold", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "--sidebar-* colors", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "font-display / font-body / font-sans / font-mono", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "shadow-glow / glow-accent / glow-subtle / glow-intense / glow-hover", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "animate-glow-pulse / float / logo-spin / shimmer-drift / accordion", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "container (centered, 2rem padding, 1400px max)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css" },
+    { "token": "--gradient-* and --shadow-* variables", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "eyebrow / bg-grid / bg-hero-glow / text-gradient / glow-* utilities", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "safe-area / dvh / tap-target / focus-ring / scrollbar-hide utilities", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "skip-to-content, theme-transition, reduced-motion base rules", "source": "src/index.css", "reappliedIn": "src/styles.css" }
+  ]
+}
