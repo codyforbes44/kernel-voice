@@ -72,7 +72,7 @@ const PasswordInput = ({
       <div className="space-y-1">
         <Progress value={strength.score} className="h-1.5" />
         <p className="text-xs text-muted-foreground">
-          Strength: <span className={strength.score >= 60 ? 'text-green-600 dark:text-green-400' : strength.score >= 40 ? 'text-yellow-600 dark:text-yellow-400' : 'text-destructive'}>{strength.label}</span>
+          Strength: <span className={strength.score >= 60 ? 'text-success' : strength.score >= 40 ? 'text-warning' : 'text-destructive'}>{strength.label}</span>
         </p>
       </div>
     )}

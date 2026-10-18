@@ -107,9 +107,9 @@ export const AuditLogTable = ({ pageSize = 20 }: AuditLogTableProps) => {
 
   const getActionIcon = (action: string) => {
     if (action.includes('delete')) return <Trash2 className="h-4 w-4 text-destructive" />;
-    if (action.includes('role')) return <Shield className="h-4 w-4 text-yellow-500" />;
-    if (action.includes('user')) return <UserCog className="h-4 w-4 text-blue-500" />;
-    if (action.includes('export')) return <Download className="h-4 w-4 text-green-500" />;
+    if (action.includes('role')) return <Shield className="h-4 w-4 text-warning" />;
+    if (action.includes('user')) return <UserCog className="h-4 w-4 text-info" />;
+    if (action.includes('export')) return <Download className="h-4 w-4 text-success" />;
     return <Shield className="h-4 w-4 text-muted-foreground" />;
   };
 

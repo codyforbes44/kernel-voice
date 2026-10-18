@@ -128,15 +128,15 @@ export const ActivityFeed = () => {
   const getIcon = (type: ActivityItem['type']) => {
     switch (type) {
       case 'user_registered':
-        return <UserPlus className="h-4 w-4 text-green-500" />;
+        return <UserPlus className="h-4 w-4 text-success" />;
       case 'conversation_created':
-        return <MessageSquare className="h-4 w-4 text-blue-500" />;
+        return <MessageSquare className="h-4 w-4 text-info" />;
       case 'document_uploaded':
-        return <FileText className="h-4 w-4 text-purple-500" />;
+        return <FileText className="h-4 w-4 text-primary" />;
       case 'role_changed':
-        return <Shield className="h-4 w-4 text-yellow-500" />;
+        return <Shield className="h-4 w-4 text-warning" />;
       case 'item_deleted':
-        return <Trash2 className="h-4 w-4 text-red-500" />;
+        return <Trash2 className="h-4 w-4 text-destructive" />;
       default:
         return <MessageSquare className="h-4 w-4 text-muted-foreground" />;
     }
