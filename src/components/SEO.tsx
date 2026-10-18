@@ -20,7 +20,8 @@ const SEO = ({
   noIndex = false 
 }: SEOProps) => {
   const fullTitle = title === 'ƷBI' ? title : `${title} | ƷBI`;
-  const fullImageUrl = image.startsWith('http') ? image : `${window.location.origin}${image}`;
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://voice.3bi.io';
+  const fullImageUrl = image.startsWith('http') ? image : `${origin}${image}`;
 
   return (
     <Helmet>
