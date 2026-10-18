@@ -4,9 +4,9 @@ export interface KeyboardShortcutOptions {
   onMuteToggle?: () => void;
   onEndConversation?: () => void;
   onStartConversation?: () => void;
-  isConnected?: boolean;
-  isReady?: boolean;
-  enabled?: boolean;
+  isConnected?: boolean | undefined;
+  isReady?: boolean | undefined;
+  enabled?: boolean | undefined;
 }
 
 /**

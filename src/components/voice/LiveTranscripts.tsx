@@ -10,15 +10,15 @@ export interface LiveTranscript {
   role: 'user' | 'assistant' | 'system';
   text: string;
   timestamp: Date;
-  isPartial?: boolean;
+  isPartial?: boolean | undefined;
 }
 
 interface LiveTranscriptsProps {
   transcripts: LiveTranscript[];
   isConnected: boolean;
   isSpeaking: boolean;
-  isThinking?: boolean;
-  className?: string;
+  isThinking?: boolean | undefined;
+  className?: string | undefined;
 }
 
 function relativeTime(date: Date): string {

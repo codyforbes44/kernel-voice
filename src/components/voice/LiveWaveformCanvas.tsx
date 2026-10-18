@@ -4,12 +4,12 @@ import { cn } from '@/lib/utils';
 interface LiveWaveformCanvasProps {
   level: number; // 0-1 audio level
   isActive: boolean;
-  mode?: 'bars' | 'ring';
-  barWidth?: number;
-  barGap?: number;
-  barColor?: string;
-  fadeEdges?: boolean;
-  className?: string;
+  mode?: 'bars' | 'ring' | undefined;
+  barWidth?: number | undefined;
+  barGap?: number | undefined;
+  barColor?: string | undefined;
+  fadeEdges?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export function LiveWaveformCanvas({

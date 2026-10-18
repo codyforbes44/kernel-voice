@@ -13,9 +13,9 @@ export interface VoiceSettingsProps {
   setOpenAISettings: (settings: OpenAIVoiceSettings) => void;
   elevenlabsSettings: ElevenLabsSettings;
   setElevenLabsSettings: (settings: ElevenLabsSettings) => void;
-  vapiSettings?: VAPISettings;
+  vapiSettings?: VAPISettings | undefined;
   setVapiSettings?: (settings: VAPISettings) => void;
-  geminiLiveSettings?: GeminiLiveSettings;
+  geminiLiveSettings?: GeminiLiveSettings | undefined;
   setGeminiLiveSettings?: (settings: GeminiLiveSettings) => void;
   systemPrompt: string;
   setSystemPrompt: (prompt: string) => void;
@@ -95,5 +95,5 @@ export interface VoiceInterfaceCardProps
   onResume: () => void;
   onSaveAgent?: () => void;
   onToggleSettings?: () => void;
-  settingsOpen?: boolean;
+  settingsOpen?: boolean | undefined;
 }

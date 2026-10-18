@@ -2,7 +2,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { floatTo16BitPCM, arrayBufferToBase64, resampleAudio } from '@/lib/audioUtils';
 
 export interface AudioCaptureOptions {
-  targetSampleRate?: number;
+  targetSampleRate?: number | undefined;
   onAudioData?: (base64Audio: string) => void;
   onLevelChange?: (level: number) => void;
 }

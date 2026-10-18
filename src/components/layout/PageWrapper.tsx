@@ -5,14 +5,14 @@ import SEO from '@/components/SEO';
 
 interface PageWrapperProps {
   children: ReactNode;
-  title?: string;
-  description?: string;
-  image?: string;
-  keywords?: string[];
-  noIndex?: boolean;
-  showHeader?: boolean;
-  showFooter?: boolean;
-  className?: string;
+  title?: string | undefined;
+  description?: string | undefined;
+  image?: string | undefined;
+  keywords?: string[] | undefined;
+  noIndex?: boolean | undefined;
+  showHeader?: boolean | undefined;
+  showFooter?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export const PageWrapper = ({

@@ -17,10 +17,10 @@ export interface CustomPromptPreset {
 
 export interface CreatePresetInput {
   name: string;
-  description?: string;
+  description?: string | undefined;
   system_prompt: string;
-  first_message?: string;
-  is_shared?: boolean;
+  first_message?: string | undefined;
+  is_shared?: boolean | undefined;
 }
 
 export interface UpdatePresetInput extends Partial<CreatePresetInput> {

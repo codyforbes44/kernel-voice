@@ -8,9 +8,9 @@ const sizeMap = {
 } as const;
 
 interface BrandLogoProps {
-  size?: keyof typeof sizeMap;
-  animate?: boolean;
-  className?: string;
+  size?: keyof typeof sizeMap | undefined;
+  animate?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export const BrandLogo = ({ size = 'md', animate = true, className }: BrandLogoProps) => {

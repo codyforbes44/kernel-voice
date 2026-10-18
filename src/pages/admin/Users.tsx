@@ -53,7 +53,7 @@ interface UserWithRole {
   created_at: string;
   updated_at: string | null;
   role: 'admin' | 'moderator' | 'user';
-  hasElevenLabs?: boolean;
+  hasElevenLabs?: boolean | undefined;
 }
 
 const PAGE_SIZE = 20;

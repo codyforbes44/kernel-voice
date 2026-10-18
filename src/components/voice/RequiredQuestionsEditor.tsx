@@ -19,7 +19,7 @@ const ANSWER_TYPES: { value: RequiredQuestion['type']; label: string }[] = [
 interface RequiredQuestionsEditorProps {
   questions: RequiredQuestion[];
   onChange: (questions: RequiredQuestion[]) => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 export function RequiredQuestionsEditor({ questions, onChange, disabled }: RequiredQuestionsEditorProps) {

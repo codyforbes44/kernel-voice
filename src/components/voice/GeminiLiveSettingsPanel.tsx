@@ -8,7 +8,7 @@ interface GeminiLiveSettingsPanelProps {
   onSettingsChange: (settings: GeminiLiveSettings) => void;
   systemPrompt: string;
   onSystemPromptChange: (prompt: string) => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 export function GeminiLiveSettingsPanel({

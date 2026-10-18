@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 interface UseWakeWordDetectionOptions {
-  wakeWords?: string[];
+  wakeWords?: string[] | undefined;
   onWakeWordDetected: () => void;
-  enabled?: boolean;
+  enabled?: boolean | undefined;
 }
 
 interface SpeechRecognitionEvent {

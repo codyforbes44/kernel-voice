@@ -4,15 +4,15 @@ export type ConnectionStatus = 'connected' | 'disconnected' | 'connecting';
 export type ConnectionPhase = 'idle' | 'getting_token' | 'connecting_xai' | 'connecting_webrtc' | 'configuring' | 'ready' | 'error';
 
 export interface ConnectionRetryConfig {
-  maxRetries?: number;
-  baseDelayMs?: number;
-  maxDelayMs?: number;
+  maxRetries?: number | undefined;
+  baseDelayMs?: number | undefined;
+  maxDelayMs?: number | undefined;
 }
 
 export interface UseConnectionStateOptions {
   onError?: (error: Error) => void;
   onRetry?: () => void;
-  retryConfig?: ConnectionRetryConfig;
+  retryConfig?: ConnectionRetryConfig | undefined;
 }
 
 export interface UseConnectionStateReturn {

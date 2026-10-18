@@ -16,8 +16,8 @@ interface VoiceControlPanelProps {
   isReady: boolean;
   providerLoading: boolean;
   isMobile: boolean;
-  isPaused?: boolean;
-  activeToolCall?: boolean;
+  isPaused?: boolean | undefined;
+  activeToolCall?: boolean | undefined;
   onStartConversation: () => void;
   onEndConversation: () => void;
   onRetryConnection: () => void;

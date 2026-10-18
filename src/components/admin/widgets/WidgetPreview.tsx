@@ -10,15 +10,15 @@ interface WidgetPreviewProps {
   greeting: string;
   placeholder: string;
   position: 'bottom-right' | 'bottom-left';
-  enableVoice?: boolean;
-  voiceProvider?: 'native' | 'elevenlabs';
-  waveformStyle?: 'bars' | 'wave' | 'circular';
-  enableTTS?: boolean;
-  darkMode?: boolean;
-  headerStyle?: 'gradient' | 'solid' | 'minimal';
-  borderRadius?: 'sharp' | 'rounded' | 'pill';
-  bubbleStyle?: 'rounded' | 'sharp' | 'pill';
-  enableVoiceConversation?: boolean;
+  enableVoice?: boolean | undefined;
+  voiceProvider?: 'native' | 'elevenlabs' | undefined;
+  waveformStyle?: 'bars' | 'wave' | 'circular' | undefined;
+  enableTTS?: boolean | undefined;
+  darkMode?: boolean | undefined;
+  headerStyle?: 'gradient' | 'solid' | 'minimal' | undefined;
+  borderRadius?: 'sharp' | 'rounded' | 'pill' | undefined;
+  bubbleStyle?: 'rounded' | 'sharp' | 'pill' | undefined;
+  enableVoiceConversation?: boolean | undefined;
 }
 
 function PreviewAudioBars({ color, isActive, style = 'bars' }: { color: string; isActive: boolean; style?: string }) {

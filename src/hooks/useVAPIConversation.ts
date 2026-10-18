@@ -15,9 +15,9 @@ interface VAPIConversationOptions {
   onError?: (error: Error) => void;
   onTranscript?: (transcript: { role: 'user' | 'assistant'; text: string }) => void;
   clientTools?: Record<string, (params: any) => Promise<string>>;
-  settings?: VAPISettings;
-  systemPrompt?: string;
-  firstMessage?: string;
+  settings?: VAPISettings | undefined;
+  systemPrompt?: string | undefined;
+  firstMessage?: string | undefined;
 }
 
 interface VAPIMessage {

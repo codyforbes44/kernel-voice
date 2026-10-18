@@ -13,8 +13,8 @@ interface BulkActionToolbarProps {
   onBulkDelete?: () => void;
   onBulkExport?: () => void;
   onBulkRoleChange?: (role: 'admin' | 'moderator' | 'user') => void;
-  showRoleActions?: boolean;
-  resourceType?: 'user' | 'conversation' | 'document';
+  showRoleActions?: boolean | undefined;
+  resourceType?: 'user' | 'conversation' | 'document' | undefined;
 }
 
 export const BulkActionToolbar = ({

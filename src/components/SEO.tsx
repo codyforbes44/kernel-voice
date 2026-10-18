@@ -1,13 +1,13 @@
 import { Helmet } from 'react-helmet-async';
 
 interface SEOProps {
-  title?: string;
-  description?: string;
-  image?: string;
-  url?: string;
-  type?: 'website' | 'article';
-  keywords?: string[];
-  noIndex?: boolean;
+  title?: string | undefined;
+  description?: string | undefined;
+  image?: string | undefined;
+  url?: string | undefined;
+  type?: 'website' | 'article' | undefined;
+  keywords?: string[] | undefined;
+  noIndex?: boolean | undefined;
 }
 
 const SEO = ({ 

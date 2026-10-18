@@ -4,7 +4,7 @@ interface AudioLevelIndicatorProps {
   level: number; // 0-1
   isActive: boolean;
   primaryColor: string;
-  barCount?: number;
+  barCount?: number | undefined;
 }
 
 export function AudioLevelIndicator({

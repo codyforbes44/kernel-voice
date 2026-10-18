@@ -18,8 +18,8 @@ export interface ElevenLabsSettings {
   personality: AgentPersonality;
   customPrompt: string;
   customFirstMessage: string;
-  elevenlabsAgentId?: string;
-  voiceId?: string;
+  elevenlabsAgentId?: string | undefined;
+  voiceId?: string | undefined;
 }
 
 export const DEFAULT_ELEVENLABS_SETTINGS: ElevenLabsSettings = {

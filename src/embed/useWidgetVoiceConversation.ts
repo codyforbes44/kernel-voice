@@ -31,13 +31,13 @@ function getSpeechRecognition(): (new () => SpeechRecognitionInstance) | null {
 interface UseWidgetVoiceConversationOptions {
   apiKey: string;
   sessionId: string;
-  systemPrompt?: string;
-  enableKB?: boolean;
-  kbDocumentIds?: string[];
+  systemPrompt?: string | undefined;
+  enableKB?: boolean | undefined;
+  kbDocumentIds?: string[] | undefined;
   supabaseUrl: string;
   supabaseKey: string;
-  ttsVoiceId?: string;
-  autoListen?: boolean;
+  ttsVoiceId?: string | undefined;
+  autoListen?: boolean | undefined;
   onMessage: (message: WidgetMessage) => void;
   onError?: (error: string) => void;
 }

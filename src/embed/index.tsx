@@ -5,7 +5,7 @@ import { KernelWidgetConfig } from './types';
 
 declare global {
   interface Window {
-    KernelConfig?: KernelWidgetConfig;
+    KernelConfig?: KernelWidgetConfig | undefined;
     KernelWidget?: {
       init: (config: KernelWidgetConfig) => void;
       destroy: () => void;

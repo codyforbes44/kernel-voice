@@ -18,10 +18,10 @@ interface OpenAIConversationOptions {
   onError?: (error: Error) => void;
   onTranscript?: (transcript: { role: 'user' | 'assistant'; text: string }) => void;
   clientTools?: Record<string, (params: any) => Promise<string>>;
-  voice?: OpenAIVoice;
-  instructions?: string;
-  settings?: OpenAIVoiceSettings;
-  firstMessage?: string;
+  voice?: OpenAIVoice | undefined;
+  instructions?: string | undefined;
+  settings?: OpenAIVoiceSettings | undefined;
+  firstMessage?: string | undefined;
 }
 
 interface OpenAIMessage {

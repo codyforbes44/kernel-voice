@@ -6,10 +6,10 @@ import { Bot, User, Volume2, VolumeX, Volume1 } from 'lucide-react';
 interface WidgetChatProps {
   messages: WidgetMessage[];
   isLoading: boolean;
-  enableTTS?: boolean;
-  isSpeaking?: boolean;
-  isTTSEnabled?: boolean;
-  volume?: number;
+  enableTTS?: boolean | undefined;
+  isSpeaking?: boolean | undefined;
+  isTTSEnabled?: boolean | undefined;
+  volume?: number | undefined;
   onToggleTTS?: () => void;
   onStopSpeaking?: () => void;
   onSpeak?: (text: string) => void;
@@ -81,7 +81,7 @@ export function WidgetChat({
 function MessageBubble({ message, theme, enableTTS, onSpeak }: {
   message: WidgetMessage;
   theme: { primaryColor: string; textColor: string; accentColor: string; bubbleRadius: string; isDark: boolean };
-  enableTTS?: boolean;
+  enableTTS?: boolean | undefined;
   onSpeak?: (text: string) => void;
 }) {
   const isUser = message.role === 'user';

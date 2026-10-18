@@ -28,7 +28,7 @@ interface Message {
   role: string;
   content: string;
   created_at: string;
-  audio_url?: string;
+  audio_url?: string | undefined;
 }
 
 interface ConversationDetail {

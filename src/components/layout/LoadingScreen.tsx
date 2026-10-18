@@ -2,8 +2,8 @@ import { Loader2 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 
 interface LoadingScreenProps {
-  message?: string;
-  showLogo?: boolean;
+  message?: string | undefined;
+  showLogo?: boolean | undefined;
 }
 
 export const LoadingScreen = ({ message, showLogo = true }: LoadingScreenProps) => {

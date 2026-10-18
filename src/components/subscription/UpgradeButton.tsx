@@ -7,9 +7,9 @@ import { toast } from '@/hooks/use-toast';
 import { STRIPE_PRICES } from '@/lib/stripe';
 
 interface UpgradeButtonProps extends Omit<ButtonProps, 'onClick'> {
-  priceId?: string;
-  showIcon?: boolean;
-  redirectToPricing?: boolean;
+  priceId?: string | undefined;
+  showIcon?: boolean | undefined;
+  redirectToPricing?: boolean | undefined;
 }
 
 export function UpgradeButton({

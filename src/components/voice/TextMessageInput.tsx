@@ -7,9 +7,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface TextMessageInputProps {
   onSend: (message: string) => Promise<void>;
   isLoading: boolean;
-  disabled?: boolean;
-  placeholder?: string;
-  className?: string;
+  disabled?: boolean | undefined;
+  placeholder?: string | undefined;
+  className?: string | undefined;
 }
 
 export function TextMessageInput({

@@ -10,7 +10,7 @@ interface State {
 interface Props {
   children: React.ReactNode;
   /** Optional friendly name shown in the fallback (e.g. "Voice Assistant") */
-  routeName?: string;
+  routeName?: string | undefined;
 }
 
 /**

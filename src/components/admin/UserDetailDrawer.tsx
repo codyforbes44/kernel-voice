@@ -58,7 +58,7 @@ interface UserDetailDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onRoleChange?: (userId: string, newRole: 'admin' | 'moderator' | 'user') => Promise<void>;
-  currentRole?: 'admin' | 'moderator' | 'user';
+  currentRole?: 'admin' | 'moderator' | 'user' | undefined;
 }
 
 export const UserDetailDrawer = ({ 

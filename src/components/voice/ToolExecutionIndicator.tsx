@@ -11,7 +11,7 @@ export interface ToolExecution {
 
 interface ToolExecutionIndicatorProps {
   toolExecution: ToolExecution | null;
-  className?: string;
+  className?: string | undefined;
 }
 
 const toolInfo: Record<string, { icon: typeof Search; label: string; color: string }> = {

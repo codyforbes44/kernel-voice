@@ -14,8 +14,8 @@ interface GeminiLiveConversationOptions {
   onError?: (error: Error) => void;
   onTranscript?: (transcript: { role: 'user' | 'assistant'; text: string }) => void;
   clientTools?: Record<string, (params: any) => Promise<string>>;
-  settings?: GeminiLiveSettings;
-  systemPrompt?: string;
+  settings?: GeminiLiveSettings | undefined;
+  systemPrompt?: string | undefined;
 }
 
 export function useGeminiLiveConversation(options: GeminiLiveConversationOptions = {}) {

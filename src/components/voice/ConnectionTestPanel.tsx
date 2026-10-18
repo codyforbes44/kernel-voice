@@ -10,18 +10,18 @@ interface TestResult {
   phase: string;
   success: boolean;
   message: string;
-  timeMs?: number;
+  timeMs?: number | undefined;
 }
 
 interface ApiKeyValidationResult {
   success: boolean;
   message: string;
-  model?: string;
+  model?: string | undefined;
   responseTimeMs: number;
 }
 
 interface ConnectionTestPanelProps {
-  className?: string;
+  className?: string | undefined;
 }
 
 export function ConnectionTestPanel({ className }: ConnectionTestPanelProps) {

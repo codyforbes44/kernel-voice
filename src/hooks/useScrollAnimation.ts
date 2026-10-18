@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 interface UseScrollAnimationOptions {
-  threshold?: number;
-  rootMargin?: string;
-  triggerOnce?: boolean;
+  threshold?: number | undefined;
+  rootMargin?: string | undefined;
+  triggerOnce?: boolean | undefined;
 }
 
 export const useScrollAnimation = (options: UseScrollAnimationOptions = {}) => {

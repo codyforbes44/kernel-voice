@@ -21,10 +21,10 @@ interface ActivityItem {
   description: string;
   timestamp: string;
   metadata?: {
-    email?: string;
-    title?: string;
-    filename?: string;
-    role?: string;
+    email?: string | undefined;
+    title?: string | undefined;
+    filename?: string | undefined;
+    role?: string | undefined;
   };
 }
 

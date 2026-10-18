@@ -40,11 +40,11 @@ interface AuditLogEntry {
   ip_address: string | null;
   metadata: unknown;
   created_at: string;
-  admin_email?: string;
+  admin_email?: string | undefined;
 }
 
 interface AuditLogTableProps {
-  pageSize?: number;
+  pageSize?: number | undefined;
 }
 
 export const AuditLogTable = ({ pageSize = 20 }: AuditLogTableProps) => {

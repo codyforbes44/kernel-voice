@@ -3,9 +3,9 @@ import { cn } from '@/lib/utils';
 
 interface SectionHeadingProps {
   title: string;
-  subtitle?: string;
-  className?: string;
-  align?: 'left' | 'center';
+  subtitle?: string | undefined;
+  className?: string | undefined;
+  align?: 'left' | 'center' | undefined;
 }
 
 export const SectionHeading = ({

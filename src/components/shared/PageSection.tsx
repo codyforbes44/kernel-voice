@@ -6,8 +6,8 @@ import { cn } from '@/lib/utils';
  */
 interface PageSectionProps {
   children: ReactNode;
-  className?: string;
-  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'prose';
+  className?: string | undefined;
+  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'prose' | undefined;
 }
 
 const maxWidthMap = {

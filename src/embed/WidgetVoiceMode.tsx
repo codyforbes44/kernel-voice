@@ -7,15 +7,15 @@ import { MessageCircle } from 'lucide-react';
 interface WidgetVoiceModeProps {
   apiKey: string;
   sessionId: string;
-  systemPrompt?: string;
-  enableKB?: boolean;
-  kbDocumentIds?: string[];
+  systemPrompt?: string | undefined;
+  enableKB?: boolean | undefined;
+  kbDocumentIds?: string[] | undefined;
   supabaseUrl: string;
   supabaseKey: string;
-  ttsVoiceId?: string;
-  autoListen?: boolean;
-  elevenlabsAgentId?: string;
-  elevenlabsVoiceId?: string;
+  ttsVoiceId?: string | undefined;
+  autoListen?: boolean | undefined;
+  elevenlabsAgentId?: string | undefined;
+  elevenlabsVoiceId?: string | undefined;
   onMessage: (message: WidgetMessage) => void;
   onExitVoiceMode: () => void;
 }

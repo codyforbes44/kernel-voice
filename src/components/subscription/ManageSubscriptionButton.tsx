@@ -5,7 +5,7 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { toast } from '@/hooks/use-toast';
 
 interface ManageSubscriptionButtonProps extends Omit<ButtonProps, 'onClick'> {
-  showIcon?: boolean;
+  showIcon?: boolean | undefined;
 }
 
 export function ManageSubscriptionButton({

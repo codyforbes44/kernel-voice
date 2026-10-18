@@ -12,7 +12,7 @@ import type { VoiceProvider } from './voiceTypes';
 interface SavedAgentsListProps {
   agents: SavedAgent[];
   isLoading: boolean;
-  activeAgentId?: string | null;
+  activeAgentId?: string | null | undefined;
   onLoadAgent: (agent: SavedAgent) => void;
   onEditAgent: (agent: SavedAgent) => void;
   onDuplicateAgent: (agent: SavedAgent) => void;

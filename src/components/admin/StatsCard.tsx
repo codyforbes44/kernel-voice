@@ -5,7 +5,7 @@ interface StatsCardProps {
   title: string;
   value: string | number;
   icon: LucideIcon;
-  description?: string;
+  description?: string | undefined;
 }
 
 export const StatsCard = ({ title, value, icon: Icon, description }: StatsCardProps) => {

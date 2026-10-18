@@ -4,14 +4,14 @@ import { cn } from '@/lib/utils';
 
 interface SectionWrapperProps {
   children: ReactNode;
-  className?: string;
-  id?: string;
+  className?: string | undefined;
+  id?: string | undefined;
   /** Adds the muted/30 background band */
-  muted?: boolean;
+  muted?: boolean | undefined;
   /** Adds radial glow background */
-  glow?: 'top' | 'center' | 'bottom';
+  glow?: 'top' | 'center' | 'bottom' | undefined;
   /** Padding variant */
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | undefined;
 }
 
 const paddingMap = {

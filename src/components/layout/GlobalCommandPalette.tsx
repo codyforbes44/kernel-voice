@@ -33,7 +33,7 @@ import { useTheme } from 'next-themes';
 
 interface Props {
   /** Render style of the trigger button. */
-  triggerVariant?: 'pill' | 'icon';
+  triggerVariant?: 'pill' | 'icon' | undefined;
 }
 
 /**

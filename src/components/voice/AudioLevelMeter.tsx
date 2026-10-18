@@ -5,7 +5,7 @@ interface AudioLevelMeterProps {
   level: number; // 0-1
   type: 'input' | 'output';
   isActive: boolean;
-  className?: string;
+  className?: string | undefined;
 }
 
 export const AudioLevelMeter = ({
@@ -63,7 +63,7 @@ interface AudioLevelVisualizerProps {
   outputLevel: number;
   isConnected: boolean;
   isSpeaking: boolean;
-  className?: string;
+  className?: string | undefined;
 }
 
 export const AudioLevelVisualizer = ({

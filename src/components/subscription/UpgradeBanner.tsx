@@ -6,7 +6,7 @@ import { useNavigate } from '@/lib/router-compat';
 import { useState } from 'react';
 
 interface UpgradeBannerProps {
-  className?: string;
+  className?: string | undefined;
 }
 
 export function UpgradeBanner({ className }: UpgradeBannerProps) {

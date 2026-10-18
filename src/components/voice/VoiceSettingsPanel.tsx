@@ -17,9 +17,9 @@ interface VoiceSettingsPanelProps {
   onOpenAISettingsChange: (value: OpenAIVoiceSettings) => void;
   elevenlabsSettings: ElevenLabsSettings;
   onElevenLabsSettingsChange: (value: ElevenLabsSettings) => void;
-  vapiSettings?: VAPISettings;
+  vapiSettings?: VAPISettings | undefined;
   onVapiSettingsChange?: (value: VAPISettings) => void;
-  geminiLiveSettings?: GeminiLiveSettings;
+  geminiLiveSettings?: GeminiLiveSettings | undefined;
   onGeminiLiveSettingsChange?: (value: GeminiLiveSettings) => void;
   systemPrompt: string;
   onSystemPromptChange: (value: string) => void;

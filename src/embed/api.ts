@@ -7,14 +7,14 @@ interface ChatRequest {
   message: string;
   apiKey: string;
   sessionId: string;
-  systemPrompt?: string;
-  enableKB?: boolean;
-  kbDocumentIds?: string[];
+  systemPrompt?: string | undefined;
+  enableKB?: boolean | undefined;
+  kbDocumentIds?: string[] | undefined;
 }
 
 interface ChatResponse {
   response: string;
-  error?: string;
+  error?: string | undefined;
 }
 
 export async function sendWidgetMessage(request: ChatRequest): Promise<ChatResponse> {

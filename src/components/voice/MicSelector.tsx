@@ -10,8 +10,8 @@ import {
 
 interface MicSelectorProps {
   onDeviceChange?: (deviceId: string) => void;
-  disabled?: boolean;
-  className?: string;
+  disabled?: boolean | undefined;
+  className?: string | undefined;
 }
 
 const STORAGE_KEY = 'preferred_mic_device_id';

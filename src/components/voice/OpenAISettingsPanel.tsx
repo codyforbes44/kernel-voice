@@ -41,7 +41,7 @@ interface OpenAISettingsPanelProps {
   onResetSettings: () => void;
   systemPrompt: string;
   onSystemPromptChange: (prompt: string) => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 export function OpenAISettingsPanel({
