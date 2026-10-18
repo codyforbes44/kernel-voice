@@ -81,7 +81,7 @@ export const Header = () => {
                 Sign in
               </Button>
               <Button
-                onClick={() => navigate('/auth?mode=signup')}
+                onClick={() => navigate('/auth')}
                 variant="default"
                 size="sm"
                 className="min-h-[44px] md:min-h-0"
