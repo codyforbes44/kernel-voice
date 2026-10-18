@@ -1,5 +1,5 @@
 # SEO findings
-- [ ] Verify the assistant page has one descriptive H1 on desktop and mobile.
+- [x] Verify the assistant page has one descriptive H1 on desktop and mobile; preview build is clean.
 - [ ] Add a focused product-specific AI voice assistant guide — awaiting approval of this optional content expansion.
 
 # Google Search Console setup
