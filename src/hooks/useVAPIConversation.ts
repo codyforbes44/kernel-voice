@@ -121,17 +121,17 @@ export function useVAPIConversation(options: VAPIConversationOptions = {}) {
 
         // Handle transcripts
         if (message.type === 'transcript') {
-          if (message.transcriptType === 'partial' || message.transcriptType === 'final') {
+          if (message['transcriptType'] === 'partial' || message['transcriptType'] === 'final') {
             options.onTranscript?.({
-              role: message.role === 'user' ? 'user' : 'assistant',
-              text: message.transcript,
+              role: message['role'] === 'user' ? 'user' : 'assistant',
+              text: message['transcript'],
             });
           }
         }
 
         // Handle function calls
-        if (message.type === 'function-call' && message.functionCall) {
-          const { name, parameters } = message.functionCall;
+        if (message.type === 'function-call' && message['functionCall']) {
+          const { name, parameters } = message['functionCall'];
           if (options.clientTools?.[name]) {
             console.log('[VAPI] Executing tool:', name);
             setActiveToolCall({ name, status: 'executing', startedAt: new Date() });

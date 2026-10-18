@@ -144,15 +144,15 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
           break;
           
         case 'conversation.item.input_audio_transcription.completed':
-          if (message.transcript) {
-            console.log('[OpenAI] User transcript:', message.transcript);
-            options.onTranscript?.({ role: 'user', text: message.transcript });
+          if (message['transcript']) {
+            console.log('[OpenAI] User transcript:', message['transcript']);
+            options.onTranscript?.({ role: 'user', text: message['transcript'] });
           }
           break;
           
         case 'response.audio_transcript.delta':
-          if (message.delta) {
-            options.onTranscript?.({ role: 'assistant', text: message.delta });
+          if (message['delta']) {
+            options.onTranscript?.({ role: 'assistant', text: message['delta'] });
           }
           break;
           
@@ -168,29 +168,29 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
           
         case 'response.function_call_arguments.delta':
           // Accumulate function call arguments
-          if (message.call_id) {
-            const existing = functionCallArgsRef.current.get(message.call_id);
+          if (message['call_id']) {
+            const existing = functionCallArgsRef.current.get(message['call_id']);
             if (existing) {
-              existing.args += message.delta || '';
+              existing.args += message['delta'] || '';
             } else {
-              functionCallArgsRef.current.set(message.call_id, {
-                name: message.name || '',
-                call_id: message.call_id,
-                args: message.delta || ''
+              functionCallArgsRef.current.set(message['call_id'], {
+                name: message['name'] || '',
+                call_id: message['call_id'],
+                args: message['delta'] || ''
               });
             }
           }
           break;
           
         case 'response.function_call_arguments.done':
-          if (message.call_id && message.name && options.clientTools?.[message.name]) {
-            console.log('[OpenAI] Executing tool:', message.name);
-            setActiveToolCall({ name: message.name, status: 'executing', startedAt: new Date() });
+          if (message['call_id'] && message['name'] && options.clientTools?.[message['name']]) {
+            console.log('[OpenAI] Executing tool:', message['name']);
+            setActiveToolCall({ name: message['name'], status: 'executing', startedAt: new Date() });
             
             try {
-              const args = JSON.parse(message.arguments || '{}');
+              const args = JSON.parse(message['arguments'] || '{}');
               console.log('[OpenAI] Tool arguments:', args);
-              const result = await options.clientTools[message.name](args);
+              const result = await options.clientTools[message['name']](args);
               console.log('[OpenAI] Tool result:', result);
               
               setActiveToolCall(prev => prev ? { ...prev, status: 'completed' } : null);
@@ -201,7 +201,7 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
                   type: 'conversation.item.create',
                   item: {
                     type: 'function_call_output',
-                    call_id: message.call_id,
+                    call_id: message['call_id'],
                     output: result,
                   },
                 }));
@@ -219,13 +219,13 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
             }
             
             // Cleanup accumulated args
-            functionCallArgsRef.current.delete(message.call_id);
+            functionCallArgsRef.current.delete(message['call_id']);
           }
           break;
           
         case 'error':
           console.error('[OpenAI] Error:', message);
-          options.onError?.(new Error(message.error?.message || 'OpenAI error'));
+          options.onError?.(new Error(message['error']?.message || 'OpenAI error'));
           break;
       }
     } catch (error) {

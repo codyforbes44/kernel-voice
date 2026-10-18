@@ -76,7 +76,7 @@ export function useUserFeaturesAdmin(targetUserId: string | null) {
       if (!session) return [];
 
       const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-operations`,
+        `${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/admin-operations`,
         {
           method: 'POST',
           headers: {

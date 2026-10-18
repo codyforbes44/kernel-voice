@@ -111,8 +111,8 @@ export function WidgetEditor({ widget, open, onClose, onSave }: WidgetEditorProp
     }
     setTtsPreviewLoading(true);
     try {
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+      const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'];
+      const supabaseKey = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
       const sampleText = greeting || 'Hi! How can I help you today? I\'m your AI assistant and I\'m here to answer any questions you might have.';
       const res = await fetch(`${supabaseUrl}/functions/v1/widget-tts`, {
         method: 'POST',
@@ -143,29 +143,29 @@ export function WidgetEditor({ widget, open, onClose, onSave }: WidgetEditorProp
       setName(widget.name);
       setAllowedDomains(widget.allowed_domains.join(', '));
       setIsActive(widget.is_active);
-      setBrandName((c.brandName as string) || '');
-      setBrandLogo((c.brandLogo as string) || '');
-      setBrandColor((c.brandColor as string) || '#17B8D0');
-      setAccentColor((c.accentColor as string) || '#0EA5C4');
-      setPosition((c.position as 'bottom-right' | 'bottom-left') || 'bottom-right');
-      setDarkMode((c.darkMode as boolean) || false);
-      setBorderRadius((c.borderRadius as 'sharp' | 'rounded' | 'pill') || 'rounded');
-      setHeaderStyle((c.headerStyle as 'gradient' | 'solid' | 'minimal') || 'gradient');
-      setBubbleStyle((c.bubbleStyle as 'rounded' | 'sharp' | 'pill') || 'rounded');
-      setGreeting((c.greeting as string) || 'Hi! How can I help you today?');
-      setPlaceholder((c.placeholder as string) || 'Type your message...');
-      setSystemPrompt((c.systemPrompt as string) || '');
-      setEnableKB((c.enableKB as boolean) || false);
-      setEnableVoice((c.enableVoice as boolean) || false);
-      setVoiceProvider((c.voiceProvider as 'native' | 'elevenlabs') || 'native');
-      setWaveformStyle((c.waveformStyle as 'bars' | 'wave' | 'circular') || 'bars');
-      setEnableVoiceConversation((c.enableVoiceConversation as boolean) || false);
-      setAutoListen((c.autoListen as boolean) ?? true);
-      setElevenlabsAgentId((c.elevenlabsAgentId as string) || '');
-      setElevenlabsVoiceId((c.elevenlabsVoiceId as string) || '');
-      setEnableTTS((c.enableTTS as boolean) || false);
-      setTtsVoiceId((c.ttsVoiceId as string) || 'EXAVITQu4vr4xnSDxMaL');
-      const rl = c.rateLimit as { messagesPerMinute?: number; messagesPerHour?: number } | undefined;
+      setBrandName((c['brandName'] as string) || '');
+      setBrandLogo((c['brandLogo'] as string) || '');
+      setBrandColor((c['brandColor'] as string) || '#17B8D0');
+      setAccentColor((c['accentColor'] as string) || '#0EA5C4');
+      setPosition((c['position'] as 'bottom-right' | 'bottom-left') || 'bottom-right');
+      setDarkMode((c['darkMode'] as boolean) || false);
+      setBorderRadius((c['borderRadius'] as 'sharp' | 'rounded' | 'pill') || 'rounded');
+      setHeaderStyle((c['headerStyle'] as 'gradient' | 'solid' | 'minimal') || 'gradient');
+      setBubbleStyle((c['bubbleStyle'] as 'rounded' | 'sharp' | 'pill') || 'rounded');
+      setGreeting((c['greeting'] as string) || 'Hi! How can I help you today?');
+      setPlaceholder((c['placeholder'] as string) || 'Type your message...');
+      setSystemPrompt((c['systemPrompt'] as string) || '');
+      setEnableKB((c['enableKB'] as boolean) || false);
+      setEnableVoice((c['enableVoice'] as boolean) || false);
+      setVoiceProvider((c['voiceProvider'] as 'native' | 'elevenlabs') || 'native');
+      setWaveformStyle((c['waveformStyle'] as 'bars' | 'wave' | 'circular') || 'bars');
+      setEnableVoiceConversation((c['enableVoiceConversation'] as boolean) || false);
+      setAutoListen((c['autoListen'] as boolean) ?? true);
+      setElevenlabsAgentId((c['elevenlabsAgentId'] as string) || '');
+      setElevenlabsVoiceId((c['elevenlabsVoiceId'] as string) || '');
+      setEnableTTS((c['enableTTS'] as boolean) || false);
+      setTtsVoiceId((c['ttsVoiceId'] as string) || 'EXAVITQu4vr4xnSDxMaL');
+      const rl = c['rateLimit'] as { messagesPerMinute?: number; messagesPerHour?: number } | undefined;
       setRateLimitPerMinute(rl?.messagesPerMinute ?? 10);
       setRateLimitPerHour(rl?.messagesPerHour ?? 100);
     } else {

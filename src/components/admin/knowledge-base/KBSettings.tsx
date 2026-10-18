@@ -106,7 +106,7 @@ export const KBSettings = () => {
               <Input
                 id="chunk_size"
                 type="number"
-                value={settings.chunk_size}
+                value={settings['chunk_size']}
                 onChange={(e) => setSettings({ ...settings, chunk_size: parseInt(e.target.value) })}
               />
               <p className="text-sm text-muted-foreground">
@@ -119,7 +119,7 @@ export const KBSettings = () => {
               <Input
                 id="chunk_overlap"
                 type="number"
-                value={settings.chunk_overlap}
+                value={settings['chunk_overlap']}
                 onChange={(e) => setSettings({ ...settings, chunk_overlap: parseInt(e.target.value) })}
               />
               <p className="text-sm text-muted-foreground">
@@ -132,11 +132,11 @@ export const KBSettings = () => {
               <Input
                 id="max_file_size"
                 type="number"
-                value={settings.max_file_size}
+                value={settings['max_file_size']}
                 onChange={(e) => setSettings({ ...settings, max_file_size: parseInt(e.target.value) })}
               />
               <p className="text-sm text-muted-foreground">
-                Current: {formatBytes(settings.max_file_size)}
+                Current: {formatBytes(settings['max_file_size'])}
               </p>
             </div>
 
@@ -144,7 +144,7 @@ export const KBSettings = () => {
               <Label htmlFor="allowed_formats">Allowed Formats</Label>
               <Input
                 id="allowed_formats"
-                value={Array.isArray(settings.allowed_formats) ? settings.allowed_formats.join(', ') : ''}
+                value={Array.isArray(settings['allowed_formats']) ? settings['allowed_formats'].join(', ') : ''}
                 onChange={(e) => setSettings({
                   ...settings,
                   allowed_formats: e.target.value.split(',').map(f => f.trim())
@@ -165,7 +165,7 @@ export const KBSettings = () => {
             </div>
             <Switch
               id="auto_process"
-              checked={settings.auto_process}
+              checked={settings['auto_process']}
               onCheckedChange={(checked) => setSettings({ ...settings, auto_process: checked })}
             />
           </div>

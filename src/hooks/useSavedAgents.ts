@@ -98,7 +98,7 @@ export function useSavedAgents() {
       const { id, required_questions, ...rest } = input;
       const updatePayload: Record<string, unknown> = { ...rest, updated_at: new Date().toISOString() };
       if (required_questions !== undefined) {
-        updatePayload.required_questions = required_questions as unknown as Json;
+        updatePayload['required_questions'] = required_questions as unknown as Json;
       }
       const { data, error } = await supabase
         .from('saved_agents')

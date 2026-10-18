@@ -33,16 +33,16 @@ export function useAgentManager(deps: AgentManagerDeps) {
     if (deps.voiceProvider === 'openai') {
       voiceId = deps.openaiVoice;
       providerSettings = deps.openaiSettings as unknown as Json;
-      firstMessage = deps.openaiSettings.firstMessage || '';
+      firstMessage = deps.openaiSettings['firstMessage'] || '';
     } else if (deps.voiceProvider === 'elevenlabs') {
       providerSettings = deps.elevenlabsSettings as unknown as Json;
-      firstMessage = deps.elevenlabsSettings.customFirstMessage || '';
+      firstMessage = deps.elevenlabsSettings['customFirstMessage'] || '';
     } else if (deps.voiceProvider === 'vapi' && deps.vapiSettings) {
       providerSettings = deps.vapiSettings as unknown as Json;
     } else if (deps.voiceProvider === 'gemini' && deps.geminiLiveSettings) {
-      voiceId = deps.geminiLiveSettings.voice;
+      voiceId = deps.geminiLiveSettings['voice'];
       providerSettings = deps.geminiLiveSettings as unknown as Json;
-      firstMessage = deps.geminiLiveSettings.customFirstMessage || '';
+      firstMessage = deps.geminiLiveSettings['customFirstMessage'] || '';
     }
     return { voiceProvider: deps.voiceProvider, voiceId, providerSettings, systemPrompt: deps.systemPrompt, firstMessage };
   }, [deps.voiceProvider, deps.openaiVoice, deps.openaiSettings, deps.elevenlabsSettings, deps.vapiSettings, deps.geminiLiveSettings, deps.systemPrompt]);

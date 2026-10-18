@@ -617,7 +617,7 @@ export function useVoiceAssistant(): UseVoiceAssistantReturn {
       }
       
       // Otherwise, use the chat function
-      const response = await clientTools.chat({ message: text });
+      const response = await clientTools['chat']({ message: text });
       const parsed = JSON.parse(response);
       
       if (parsed.response) {
