@@ -40,8 +40,8 @@ interface UserProfile {
   email: string;
   display_name: string | null;
   avatar_url: string | null;
-  created_at: string;
-  updated_at: string;
+  created_at: string | null;
+  updated_at: string | null;
   voice_provider: string | null;
   openai_voice: string | null;
   input_mode: string | null;

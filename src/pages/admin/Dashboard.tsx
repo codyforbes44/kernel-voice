@@ -27,7 +27,7 @@ export default function AdminDashboard() {
     id: string;
     email: string;
     display_name: string | null;
-    created_at: string;
+    created_at: string | null;
   }>>([]);
   const [loading, setLoading] = useState(true);
 

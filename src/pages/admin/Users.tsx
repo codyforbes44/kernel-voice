@@ -50,7 +50,7 @@ interface UserWithRole {
   id: string;
   email: string;
   display_name: string | null;
-  created_at: string;
+  created_at: string | null;
   updated_at: string | null;
   role: 'admin' | 'moderator' | 'user';
   hasElevenLabs?: boolean | undefined;

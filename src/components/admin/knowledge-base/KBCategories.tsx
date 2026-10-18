@@ -20,9 +20,9 @@ interface Category {
   id: string;
   name: string;
   description: string | null;
-  icon: string;
-  color: string;
-  created_at: string;
+  icon: string | null;
+  color: string | null;
+  created_at: string | null;
 }
 
 export const KBCategories = () => {

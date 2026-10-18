@@ -16,9 +16,9 @@ interface Stats {
 interface RecentDocument {
   id: string;
   filename: string;
-  status: string;
-  created_at: string;
-  uploaded_by: string;
+  status: string | null;
+  created_at: string | null;
+  uploaded_by: string | null;
 }
 
 export const KBOverview = () => {

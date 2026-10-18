@@ -36,7 +36,7 @@ interface ConversationWithUser {
   title: string;
   created_at: string;
   updated_at: string;
-  user_id: string;
+  user_id: string | null;
   user_email: string;
   message_count: number;
 }

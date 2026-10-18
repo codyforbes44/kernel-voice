@@ -28,13 +28,13 @@ interface Document {
   id: string;
   filename: string;
   original_filename: string;
-  status: string;
-  chunk_count: number;
-  file_size: number;
-  is_active: boolean;
-  tags: string[];
+  status: string | null;
+  chunk_count: number | null;
+  file_size: number | null;
+  is_active: boolean | null;
+  tags: string[] | null;
   content: string | null;
-  created_at: string;
+  created_at: string | null;
   category_id: string | null;
 }
 
