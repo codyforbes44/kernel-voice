@@ -16,7 +16,7 @@ const RegistrationPromptModal = ({ open, onOpenChange }: RegistrationPromptModal
   const [dontShowAgain, setDontShowAgain] = useState(false);
 
   // If dismissed in session, don't show
-  const isDismissed = sessionStorage.getItem(DISMISS_KEY) === 'true';
+  const isDismissed = typeof window !== 'undefined' && sessionStorage.getItem(DISMISS_KEY) === 'true';
   const effectiveOpen = open && !isDismissed;
 
   const handleCreateAccount = () => {
