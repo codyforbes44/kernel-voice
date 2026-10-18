@@ -67,11 +67,9 @@ export default function AdminConversations() {
         const conversationsWithDetails = await Promise.all(
           convData.map(async (conv) => {
             const [profileRes, messageRes] = await Promise.all([
-              supabase
-                .from('profiles')
-                .select('email')
-                .eq('id', conv.user_id)
-                .single(),
+              conv.user_id
+                ? supabase.from('profiles').select('email').eq('id', conv.user_id).single()
+                : Promise.resolve({ data: null }),
               supabase
                 .from('messages')
                 .select('id', { count: 'exact', head: true })

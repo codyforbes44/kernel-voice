@@ -194,9 +194,9 @@ export function useWakeWordDetection({
         clearTimeout(timer);
         stopListening();
       };
-    } else {
-      stopListening();
     }
+    stopListening();
+    return undefined;
   }, [enabled, isSupported, startListening, stopListening]);
 
   return {

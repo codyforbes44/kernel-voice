@@ -76,11 +76,9 @@ export const ConversationPreview = ({
 
       if (convData) {
         // Fetch user email
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('email')
-          .eq('id', convData.user_id)
-          .single();
+        const { data: profile } = convData.user_id
+          ? await supabase.from('profiles').select('email').eq('id', convData.user_id).single()
+          : { data: null };
 
         setConversation({
           ...convData,

@@ -37,6 +37,7 @@ export function WakeWordIndicator({
       
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [lastHeard]);
 
   if (!isSupported) {

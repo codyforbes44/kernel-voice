@@ -86,7 +86,7 @@ function HeaderButton({
   headerStyle,
   isDark,
 }: {
-  onClick?: () => void;
+  onClick?: (() => void) | undefined;
   label: string;
   children: React.ReactNode;
   isActive?: boolean | undefined;

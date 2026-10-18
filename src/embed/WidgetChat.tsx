@@ -10,10 +10,10 @@ interface WidgetChatProps {
   isSpeaking?: boolean | undefined;
   isTTSEnabled?: boolean | undefined;
   volume?: number | undefined;
-  onToggleTTS?: () => void;
-  onStopSpeaking?: () => void;
-  onSpeak?: (text: string) => void;
-  onVolumeChange?: (volume: number) => void;
+  onToggleTTS?: (() => void) | undefined;
+  onStopSpeaking?: (() => void) | undefined;
+  onSpeak?: ((text: string) => void) | undefined;
+  onVolumeChange?: ((volume: number) => void) | undefined;
 }
 
 export function WidgetChat({ 

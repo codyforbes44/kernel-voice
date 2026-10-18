@@ -83,7 +83,7 @@ export function useCustomPromptPresets() {
       const { data, error } = await supabase
         .from('custom_prompt_presets')
         .update({
-          ...updates,
+          ...(Object.fromEntries(Object.entries(updates).filter(([, v]) => v !== undefined)) as typeof updates),
           updated_at: new Date().toISOString(),
         })
         .eq('id', id)
