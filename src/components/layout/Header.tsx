@@ -36,7 +36,7 @@ export const Header = () => {
             aria-label="ƷBI home"
           >
             <BrandLogo size="sm" />
-            <span className="font-display font-semibold text-base sm:text-lg tracking-tight hidden sm:inline-block">ƷBI</span>
+            <span className="font-display font-semibold text-base sm:text-lg tracking-tight hidden sm:inline-block">3ʙɪ</span>
           </Link>
 
           {/* Primary nav (desktop) */}
