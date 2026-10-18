@@ -67,7 +67,7 @@ interface AgentPersonalitySelectorProps {
   onCustomPromptChange: (prompt: string) => void;
   customFirstMessage: string;
   onCustomFirstMessageChange: (message: string) => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 export function AgentPersonalitySelector({

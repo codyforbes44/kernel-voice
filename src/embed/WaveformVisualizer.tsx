@@ -6,9 +6,9 @@ interface WaveformVisualizerProps {
   audioLevel: number; // 0-1
   isActive: boolean;
   primaryColor: string;
-  style?: WaveformStyle;
-  barCount?: number;
-  className?: string;
+  style?: WaveformStyle | undefined;
+  barCount?: number | undefined;
+  className?: string | undefined;
 }
 
 export function WaveformVisualizer({
@@ -58,8 +58,8 @@ interface BarVisualizerProps {
   audioLevel: number;
   isActive: boolean;
   primaryColor: string;
-  barCount?: number;
-  className?: string;
+  barCount?: number | undefined;
+  className?: string | undefined;
 }
 
 function BarVisualizer({
@@ -137,7 +137,7 @@ interface SineWaveVisualizerProps {
   audioLevel: number;
   isActive: boolean;
   primaryColor: string;
-  className?: string;
+  className?: string | undefined;
 }
 
 function SineWaveVisualizer({
@@ -240,7 +240,7 @@ interface CircularWaveformProps {
   audioLevel: number;
   isActive: boolean;
   primaryColor: string;
-  size?: number;
+  size?: number | undefined;
 }
 
 export function CircularWaveform({

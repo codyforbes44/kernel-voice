@@ -17,12 +17,12 @@ interface Document {
   id: string;
   filename: string;
   original_filename: string;
-  status: string;
-  chunk_count: number;
-  file_size: number;
+  status: string | null;
+  chunk_count: number | null;
+  file_size: number | null;
   content: string | null;
-  tags: string[];
-  created_at: string;
+  tags: string[] | null;
+  created_at: string | null;
 }
 
 interface DocumentPreviewModalProps {
@@ -89,13 +89,13 @@ export const DocumentPreviewModal = ({ document, open, onOpenChange }: DocumentP
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4 text-muted-foreground" />
               <span className="text-sm">
-                <span className="font-medium">Size:</span> {formatBytes(document.file_size)}
+                <span className="font-medium">Size:</span> {formatBytes(document.file_size ?? 0)}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-muted-foreground" />
               <span className="text-sm">
-                <span className="font-medium">Created:</span> {format(new Date(document.created_at), 'MMM d, yyyy')}
+                <span className="font-medium">Created:</span> {document.created_at ? format(new Date(document.created_at), 'MMM d, yyyy') : '—'}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export const DocumentPreviewModal = ({ document, open, onOpenChange }: DocumentP
               <ScrollArea className="h-40 w-full rounded-md border">
                 <div className="p-4 space-y-2">
                   {chunks.map((chunk, idx) => (
-                    <div key={chunk.id} className="flex items-center justify-between p-2 bg-muted rounded">
+                    <div key={chunk.id} className="flex items-center justify-between p-2 bg-muted rounded-sm">
                       <span className="text-sm">Chunk #{chunk.chunk_index}</span>
                       <Badge variant="outline">{chunk.token_count || 'N/A'} tokens</Badge>
                     </div>

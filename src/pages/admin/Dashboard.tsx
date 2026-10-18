@@ -27,7 +27,7 @@ export default function AdminDashboard() {
     id: string;
     email: string;
     display_name: string | null;
-    created_at: string;
+    created_at: string | null;
   }>>([]);
   const [loading, setLoading] = useState(true);
 
@@ -175,7 +175,7 @@ export default function AdminDashboard() {
                           </p>
                         </div>
                         <Badge variant="secondary" className="text-xs">
-                          {format(new Date(user.created_at), 'MMM d')}
+                          {(user.created_at ? format(new Date(user.created_at), 'MMM d') : '—')}
                         </Badge>
                       </div>
                     ))

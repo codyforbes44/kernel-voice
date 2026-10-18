@@ -24,15 +24,15 @@ export interface SavedAgent {
 
 export interface CreateAgentInput {
   name: string;
-  description?: string;
-  icon?: string;
+  description?: string | undefined;
+  icon?: string | undefined;
   voice_provider: string;
-  voice_id?: string;
-  provider_settings?: Json;
+  voice_id?: string | undefined;
+  provider_settings?: Json | undefined;
   system_prompt: string;
-  first_message?: string;
-  is_shared?: boolean;
-  required_questions?: RequiredQuestion[];
+  first_message?: string | undefined;
+  is_shared?: boolean | undefined;
+  required_questions?: RequiredQuestion[] | undefined;
 }
 
 export interface UpdateAgentInput extends Partial<CreateAgentInput> {
@@ -98,7 +98,7 @@ export function useSavedAgents() {
       const { id, required_questions, ...rest } = input;
       const updatePayload: Record<string, unknown> = { ...rest, updated_at: new Date().toISOString() };
       if (required_questions !== undefined) {
-        updatePayload.required_questions = required_questions as unknown as Json;
+        updatePayload['required_questions'] = required_questions as unknown as Json;
       }
       const { data, error } = await supabase
         .from('saved_agents')

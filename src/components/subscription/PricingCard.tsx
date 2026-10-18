@@ -10,12 +10,12 @@ interface PricingCardProps {
   price: number;
   interval: 'month' | 'year';
   features: string[];
-  isPopular?: boolean;
-  isCurrentPlan?: boolean;
+  isPopular?: boolean | undefined;
+  isCurrentPlan?: boolean | undefined;
   onSelect: () => void;
-  isLoading?: boolean;
-  disabled?: boolean;
-  savings?: number;
+  isLoading?: boolean | undefined;
+  disabled?: boolean | undefined;
+  savings?: number | undefined;
 }
 
 export function PricingCard({

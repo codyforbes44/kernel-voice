@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, Fragment } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { Crown, Check, Minus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PageWrapper } from '@/components/layout/PageWrapper';
@@ -199,13 +199,13 @@ export default function Pricing() {
                 className={cn(
                   'px-4 sm:px-5 py-2 text-sm font-medium rounded-full transition-all min-h-[40px] flex items-center gap-2',
                   billing === b
-                    ? 'bg-primary text-primary-foreground shadow-sm'
+                    ? 'bg-primary text-primary-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 {b === 'monthly' ? 'Monthly' : 'Annual'}
                 {b === 'annual' && (
-                  <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-background/30">
+                  <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-sm bg-background/30">
                     -20%
                   </span>
                 )}

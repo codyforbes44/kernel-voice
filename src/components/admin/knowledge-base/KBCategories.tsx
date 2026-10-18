@@ -20,9 +20,9 @@ interface Category {
   id: string;
   name: string;
   description: string | null;
-  icon: string;
-  color: string;
-  created_at: string;
+  icon: string | null;
+  color: string | null;
+  created_at: string | null;
 }
 
 export const KBCategories = () => {
@@ -107,8 +107,8 @@ export const KBCategories = () => {
     setNewCategory({
       name: category.name,
       description: category.description || '',
-      icon: category.icon,
-      color: category.color,
+      icon: category.icon ?? '',
+      color: category.color ?? '',
     });
     setModalOpen(true);
   };
@@ -134,7 +134,7 @@ export const KBCategories = () => {
           <Card
             key={category.id}
             className="border-border/40 bg-card/50 backdrop-blur"
-            style={{ borderLeftColor: category.color, borderLeftWidth: '4px' }}
+            style={{ borderLeftColor: category.color ?? undefined, borderLeftWidth: '4px' }}
           >
             <CardHeader>
               <div className="flex items-start justify-between">
@@ -143,7 +143,7 @@ export const KBCategories = () => {
                     className="w-10 h-10 rounded-lg flex items-center justify-center"
                     style={{ backgroundColor: `${category.color}20` }}
                   >
-                    <FolderOpen className="h-5 w-5" style={{ color: category.color }} />
+                    <FolderOpen className="h-5 w-5" style={{ color: category.color ?? undefined }} />
                   </div>
                   <CardTitle>{category.name}</CardTitle>
                 </div>

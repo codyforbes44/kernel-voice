@@ -11,8 +11,8 @@ import { cn } from '@/lib/utils';
 interface WakeWordIndicatorProps {
   isListening: boolean;
   isSupported: boolean;
-  lastHeard?: string | null;
-  className?: string;
+  lastHeard?: string | null | undefined;
+  className?: string | undefined;
 }
 
 export function WakeWordIndicator({
@@ -37,6 +37,7 @@ export function WakeWordIndicator({
       
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [lastHeard]);
 
   if (!isSupported) {

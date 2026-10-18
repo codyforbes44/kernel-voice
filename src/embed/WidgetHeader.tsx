@@ -5,9 +5,9 @@ import { useWidgetTheme } from './WidgetTheme';
 interface WidgetHeaderProps {
   onClose: () => void;
   onMinimize: () => void;
-  voiceMode?: boolean;
-  onToggleVoiceMode?: () => void;
-  showVoiceToggle?: boolean;
+  voiceMode?: boolean | undefined;
+  onToggleVoiceMode?: (() => void) | undefined;
+  showVoiceToggle?: boolean | undefined;
 }
 
 export function WidgetHeader({ onClose, onMinimize, voiceMode, onToggleVoiceMode, showVoiceToggle }: WidgetHeaderProps) {
@@ -86,11 +86,11 @@ function HeaderButton({
   headerStyle,
   isDark,
 }: {
-  onClick?: () => void;
+  onClick?: (() => void) | undefined;
   label: string;
   children: React.ReactNode;
-  isActive?: boolean;
-  activeColor?: string;
+  isActive?: boolean | undefined;
+  activeColor?: string | undefined;
   headerStyle: string;
   isDark: boolean;
 }) {

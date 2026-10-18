@@ -5,48 +5,48 @@ export interface KernelWidgetConfig {
   apiKey: string;
 
   // Branding
-  brandName?: string;
-  brandLogo?: string;
-  brandColor?: string;
-  accentColor?: string;
-  textColor?: string;
-  backgroundColor?: string;
+  brandName?: string | undefined;
+  brandLogo?: string | undefined;
+  brandColor?: string | undefined;
+  accentColor?: string | undefined;
+  textColor?: string | undefined;
+  backgroundColor?: string | undefined;
 
   // Behavior
-  position?: 'bottom-right' | 'bottom-left';
-  greeting?: string;
-  placeholder?: string;
-  systemPrompt?: string;
+  position?: 'bottom-right' | 'bottom-left' | undefined;
+  greeting?: string | undefined;
+  placeholder?: string | undefined;
+  systemPrompt?: string | undefined;
 
   // Appearance
-  darkMode?: boolean;
-  borderRadius?: 'sharp' | 'rounded' | 'pill';
-  headerStyle?: 'gradient' | 'solid' | 'minimal';
-  bubbleStyle?: 'rounded' | 'sharp' | 'pill';
+  darkMode?: boolean | undefined;
+  borderRadius?: 'sharp' | 'rounded' | 'pill' | undefined;
+  headerStyle?: 'gradient' | 'solid' | 'minimal' | undefined;
+  bubbleStyle?: 'rounded' | 'sharp' | 'pill' | undefined;
 
   // Features
-  enableVoice?: boolean;
-  voiceProvider?: 'native' | 'elevenlabs';
-  waveformStyle?: 'bars' | 'wave' | 'circular';
-  enableTTS?: boolean;
-  ttsVoiceId?: string;
-  enableKB?: boolean;
-  kbDocumentIds?: string[];
+  enableVoice?: boolean | undefined;
+  voiceProvider?: 'native' | 'elevenlabs' | undefined;
+  waveformStyle?: 'bars' | 'wave' | 'circular' | undefined;
+  enableTTS?: boolean | undefined;
+  ttsVoiceId?: string | undefined;
+  enableKB?: boolean | undefined;
+  kbDocumentIds?: string[] | undefined;
 
   // Voice conversation mode
-  enableVoiceConversation?: boolean;
-  autoListen?: boolean;
-  elevenlabsAgentId?: string;
-  elevenlabsVoiceId?: string;
+  enableVoiceConversation?: boolean | undefined;
+  autoListen?: boolean | undefined;
+  elevenlabsAgentId?: string | undefined;
+  elevenlabsVoiceId?: string | undefined;
 
   // Backend config (set automatically when embedding)
-  supabaseUrl?: string;
-  supabaseKey?: string;
+  supabaseUrl?: string | undefined;
+  supabaseKey?: string | undefined;
 
   // Analytics callbacks
-  onConversationStart?: () => void;
-  onMessageSent?: (message: string) => void;
-  onError?: (error: Error) => void;
+  onConversationStart?: (() => void) | undefined;
+  onMessageSent?: ((message: string) => void) | undefined;
+  onError?: ((error: Error) => void) | undefined;
 }
 
 export interface WidgetMessage {

@@ -40,8 +40,8 @@ interface UserProfile {
   email: string;
   display_name: string | null;
   avatar_url: string | null;
-  created_at: string;
-  updated_at: string;
+  created_at: string | null;
+  updated_at: string | null;
   voice_provider: string | null;
   openai_voice: string | null;
   input_mode: string | null;
@@ -57,8 +57,8 @@ interface UserDetailDrawerProps {
   userId: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onRoleChange?: (userId: string, newRole: 'admin' | 'moderator' | 'user') => Promise<void>;
-  currentRole?: 'admin' | 'moderator' | 'user';
+  onRoleChange?: ((userId: string, newRole: 'admin' | 'moderator' | 'user') => Promise<void>) | undefined;
+  currentRole?: 'admin' | 'moderator' | 'user' | undefined;
 }
 
 export const UserDetailDrawer = ({ 
@@ -165,7 +165,7 @@ export const UserDetailDrawer = ({
         return;
       }
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-operations`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/admin-operations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -282,14 +282,14 @@ export const UserDetailDrawer = ({
                     <Calendar className="h-4 w-4" />
                     Joined
                   </span>
-                  <span>{format(new Date(profile.created_at), 'MMM d, yyyy')}</span>
+                  <span>{(profile.created_at ? format(new Date(profile.created_at), 'MMM d, yyyy') : '—')}</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground flex items-center gap-2">
                     <Calendar className="h-4 w-4" />
                     Last Active
                   </span>
-                  <span>{format(new Date(profile.updated_at || profile.created_at), 'MMM d, yyyy')}</span>
+                  <span>{(profile.updated_at || profile.created_at ? format(new Date((profile.updated_at || profile.created_at)!), 'MMM d, yyyy') : '—')}</span>
                 </div>
               </div>
             </div>

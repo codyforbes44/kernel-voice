@@ -10,18 +10,18 @@ interface TestResult {
   phase: string;
   success: boolean;
   message: string;
-  timeMs?: number;
+  timeMs?: number | undefined;
 }
 
 interface ApiKeyValidationResult {
   success: boolean;
   message: string;
-  model?: string;
+  model?: string | undefined;
   responseTimeMs: number;
 }
 
 interface ConnectionTestPanelProps {
-  className?: string;
+  className?: string | undefined;
 }
 
 export function ConnectionTestPanel({ className }: ConnectionTestPanelProps) {
@@ -40,7 +40,7 @@ export function ConnectionTestPanel({ className }: ConnectionTestPanelProps) {
   }, []);
 
   const addEvent = useCallback((event: string) => {
-    setEvents(prev => [...prev, `[${new Date().toISOString().split('T')[1].slice(0, 12)}] ${event}`]);
+    setEvents(prev => [...prev, `[${new Date().toISOString().slice(11, 23)}] ${event}`]);
   }, []);
 
   // Validate API key separately before WebSocket test
@@ -380,7 +380,7 @@ export function ConnectionTestPanel({ className }: ConnectionTestPanelProps) {
         {events.length > 0 && (
           <div className="space-y-2">
             <span className="text-sm font-medium">Event Log</span>
-            <ScrollArea className="h-32 rounded border bg-muted/50 p-2">
+            <ScrollArea className="h-32 rounded-sm border bg-muted/50 p-2">
               <div className="space-y-0.5 font-mono text-xs">
                 {events.map((event, i) => (
                   <div key={i} className="text-muted-foreground">

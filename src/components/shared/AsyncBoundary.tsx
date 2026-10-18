@@ -4,8 +4,8 @@ import { LoadingScreen } from '@/components/layout/LoadingScreen';
 
 interface AsyncBoundaryProps {
   children: ReactNode;
-  routeName?: string;
-  fallback?: ReactNode;
+  routeName?: string | undefined;
+  fallback?: ReactNode | undefined;
 }
 
 /**

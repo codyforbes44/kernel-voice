@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 
 interface IconProps {
-  className?: string;
+  className?: string | undefined;
 }
 
 export const TwitterIcon = ({ className }: IconProps) => (

@@ -5,13 +5,13 @@ import { Button } from './button';
 interface EmptyStateProps {
   icon: LucideIcon;
   title: string;
-  description?: string;
+  description?: string | undefined;
   action?: {
     label: string;
     onClick: () => void;
   };
-  children?: ReactNode;
-  className?: string;
+  children?: ReactNode | undefined;
+  className?: string | undefined;
 }
 
 export const EmptyState = ({

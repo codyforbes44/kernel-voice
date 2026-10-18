@@ -27,25 +27,25 @@ export function WidgetCodeSnippet({ widget, open, onClose }: WidgetCodeSnippetPr
   const supabaseUrl = 'https://kombipftuhjetrhnaklu.supabase.co';
   const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtvbWJpcGZ0dWhqZXRyaG5ha2x1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3NzU4NDEsImV4cCI6MjA4NjM1MTg0MX0.KtVyIyus4l17LNaHMBelVZ-ypYGY5dvRw1v-9441_BI';
   
-  const enableVoice = config.enableVoice === true;
-  const voiceProvider = config.voiceProvider || 'native';
-  const enableTTS = config.enableTTS === true;
-  const ttsVoiceId = config.ttsVoiceId || 'EXAVITQu4vr4xnSDxMaL';
-  const enableVoiceConversation = config.enableVoiceConversation === true;
-  const elevenlabsAgentId = config.elevenlabsAgentId as string | undefined;
-  const elevenlabsVoiceId = config.elevenlabsVoiceId as string | undefined;
+  const enableVoice = config['enableVoice'] === true;
+  const voiceProvider = config['voiceProvider'] || 'native';
+  const enableTTS = config['enableTTS'] === true;
+  const ttsVoiceId = config['ttsVoiceId'] || 'EXAVITQu4vr4xnSDxMaL';
+  const enableVoiceConversation = config['enableVoiceConversation'] === true;
+  const elevenlabsAgentId = config['elevenlabsAgentId'] as string | undefined;
+  const elevenlabsVoiceId = config['elevenlabsVoiceId'] as string | undefined;
   const needsSupabaseCredentials = (enableVoice && voiceProvider === 'elevenlabs') || enableTTS || enableVoiceConversation;
 
   const scriptEmbed = `<!-- ƷBI AI Widget -->
 <script>
   window.KernelConfig = {
     apiKey: '${widget.api_key}',
-    brandName: '${config.brandName || widget.name}',
-    brandColor: '${config.brandColor || '#17B8D0'}',
-    accentColor: '${config.accentColor || '#0EA5C4'}',
-    greeting: '${config.greeting || 'Hi! How can I help you today?'}',
-    position: '${config.position || 'bottom-right'}'${config.brandLogo ? `,
-    brandLogo: '${config.brandLogo}'` : ''}${enableVoice ? `,
+    brandName: '${config['brandName'] || widget.name}',
+    brandColor: '${config['brandColor'] || '#17B8D0'}',
+    accentColor: '${config['accentColor'] || '#0EA5C4'}',
+    greeting: '${config['greeting'] || 'Hi! How can I help you today?'}',
+    position: '${config['position'] || 'bottom-right'}'${config['brandLogo'] ? `,
+    brandLogo: '${config['brandLogo']}'` : ''}${enableVoice ? `,
     enableVoice: true,
     voiceProvider: '${voiceProvider}'` : ''}${enableTTS ? `,
     enableTTS: true,
@@ -65,7 +65,7 @@ export function WidgetCodeSnippet({ widget, open, onClose }: WidgetCodeSnippetPr
   style="
     position: fixed;
     bottom: 20px;
-    ${(config.position || 'bottom-right') === 'bottom-left' ? 'left' : 'right'}: 20px;
+    ${(config['position'] || 'bottom-right') === 'bottom-left' ? 'left' : 'right'}: 20px;
     width: 400px;
     height: 600px;
     border: none;
@@ -82,9 +82,9 @@ function App() {
     // Configure widget
     window.KernelConfig = {
       apiKey: '${widget.api_key}',
-      brandName: '${config.brandName || widget.name}',
-      brandColor: '${config.brandColor || '#17B8D0'}',
-      position: '${config.position || 'bottom-right'}'${enableVoice ? `,
+      brandName: '${config['brandName'] || widget.name}',
+      brandColor: '${config['brandColor'] || '#17B8D0'}',
+      position: '${config['position'] || 'bottom-right'}'${enableVoice ? `,
       enableVoice: true,
       voiceProvider: '${voiceProvider}'` : ''}${enableTTS ? `,
       enableTTS: true,

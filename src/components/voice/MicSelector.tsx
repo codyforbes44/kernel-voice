@@ -9,9 +9,9 @@ import {
 } from '@/components/ui/select';
 
 interface MicSelectorProps {
-  onDeviceChange?: (deviceId: string) => void;
-  disabled?: boolean;
-  className?: string;
+  onDeviceChange?: ((deviceId: string) => void) | undefined;
+  disabled?: boolean | undefined;
+  className?: string | undefined;
 }
 
 const STORAGE_KEY = 'preferred_mic_device_id';
@@ -19,7 +19,7 @@ const STORAGE_KEY = 'preferred_mic_device_id';
 export function MicSelector({ onDeviceChange, disabled, className }: MicSelectorProps) {
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [selectedId, setSelectedId] = useState<string>(() =>
-    localStorage.getItem(STORAGE_KEY) || 'default'
+    (typeof window !== 'undefined' && localStorage.getItem(STORAGE_KEY)) || 'default'
   );
 
   const refreshDevices = useCallback(async () => {

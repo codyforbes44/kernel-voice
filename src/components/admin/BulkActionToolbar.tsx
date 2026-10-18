@@ -10,11 +10,11 @@ import { ChevronDown, Trash2, Download, Shield, X } from 'lucide-react';
 interface BulkActionToolbarProps {
   selectedCount: number;
   onClearSelection: () => void;
-  onBulkDelete?: () => void;
-  onBulkExport?: () => void;
-  onBulkRoleChange?: (role: 'admin' | 'moderator' | 'user') => void;
-  showRoleActions?: boolean;
-  resourceType?: 'user' | 'conversation' | 'document';
+  onBulkDelete?: (() => void) | undefined;
+  onBulkExport?: (() => void) | undefined;
+  onBulkRoleChange?: ((role: 'admin' | 'moderator' | 'user') => void) | undefined;
+  showRoleActions?: boolean | undefined;
+  resourceType?: 'user' | 'conversation' | 'document' | undefined;
 }
 
 export const BulkActionToolbar = ({

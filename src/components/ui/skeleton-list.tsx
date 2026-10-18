@@ -1,9 +1,9 @@
 import { Skeleton } from './skeleton';
 
 interface SkeletonListProps {
-  count?: number;
-  className?: string;
-  variant?: 'card' | 'message' | 'conversation';
+  count?: number | undefined;
+  className?: string | undefined;
+  variant?: 'card' | 'message' | 'conversation' | undefined;
 }
 
 export const SkeletonList = ({ 

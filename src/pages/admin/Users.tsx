@@ -50,10 +50,10 @@ interface UserWithRole {
   id: string;
   email: string;
   display_name: string | null;
-  created_at: string;
+  created_at: string | null;
   updated_at: string | null;
   role: 'admin' | 'moderator' | 'user';
-  hasElevenLabs?: boolean;
+  hasElevenLabs?: boolean | undefined;
 }
 
 const PAGE_SIZE = 20;
@@ -136,7 +136,7 @@ export default function AdminUsers() {
         return;
       }
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-operations`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/admin-operations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -173,7 +173,7 @@ export default function AdminUsers() {
         return;
       }
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-operations`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/admin-operations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -210,7 +210,7 @@ export default function AdminUsers() {
         return;
       }
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-operations`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/admin-operations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -412,7 +412,7 @@ export default function AdminUsers() {
                           </Badge>
                         </TableCell>
                         <TableCell>
-                          {format(new Date(user.created_at), 'MMM d, yyyy')}
+                          {(user.created_at ? format(new Date(user.created_at), 'MMM d, yyyy') : '—')}
                         </TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-1">

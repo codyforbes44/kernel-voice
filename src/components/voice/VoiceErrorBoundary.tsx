@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 interface Props {
   children: ReactNode;
-  onReset?: () => void;
+  onReset?: (() => void) | undefined;
 }
 
 interface State {
@@ -27,7 +27,7 @@ export class VoiceErrorBoundary extends Component<Props, State> {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+  override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error('[VoiceErrorBoundary] Error caught:', error);
     console.error('[VoiceErrorBoundary] Error info:', errorInfo);
   }
@@ -37,7 +37,7 @@ export class VoiceErrorBoundary extends Component<Props, State> {
     this.props.onReset?.();
   };
 
-  render() {
+  override render() {
     if (this.state.hasError) {
       return (
         <Card className="border-destructive/50 bg-destructive/5">

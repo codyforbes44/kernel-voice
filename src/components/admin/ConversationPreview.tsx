@@ -28,7 +28,7 @@ interface Message {
   role: string;
   content: string;
   created_at: string;
-  audio_url?: string;
+  audio_url?: string | null;
 }
 
 interface ConversationDetail {
@@ -43,7 +43,7 @@ interface ConversationPreviewProps {
   conversationId: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onDelete?: (conversationId: string) => void;
+  onDelete?: ((conversationId: string) => void) | undefined;
 }
 
 export const ConversationPreview = ({ 
@@ -76,11 +76,9 @@ export const ConversationPreview = ({
 
       if (convData) {
         // Fetch user email
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('email')
-          .eq('id', convData.user_id)
-          .single();
+        const { data: profile } = convData.user_id
+          ? await supabase.from('profiles').select('email').eq('id', convData.user_id).single()
+          : { data: null };
 
         setConversation({
           ...convData,
@@ -232,7 +230,7 @@ export const ConversationPreview = ({
                                 size="icon"
                                 className="h-6 w-6"
                                 onClick={() => {
-                                  const audio = new Audio(message.audio_url);
+                                  const audio = new Audio(message.audio_url ?? undefined);
                                   audio.play();
                                 }}
                               >

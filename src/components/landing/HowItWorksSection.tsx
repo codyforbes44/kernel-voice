@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Settings2, Bot, Rocket, Sliders, FileSearch, Code2, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -48,10 +48,10 @@ export const HowItWorksSection = () => {
   const handleKey = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      setMode(tabs[(idx + 1) % tabs.length].id);
+      setMode(tabs[(idx + 1) % tabs.length]!.id);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      setMode(tabs[(idx - 1 + tabs.length) % tabs.length].id);
+      setMode(tabs[(idx - 1 + tabs.length) % tabs.length]!.id);
     }
   };
 
@@ -77,7 +77,7 @@ export const HowItWorksSection = () => {
               className={cn(
                 'px-4 sm:px-5 py-2 text-sm font-medium rounded-full transition-all min-h-[40px]',
                 mode === t.id
-                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >

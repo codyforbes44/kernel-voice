@@ -20,11 +20,11 @@ interface ActivityItem {
   type: 'user_registered' | 'conversation_created' | 'document_uploaded' | 'role_changed' | 'item_deleted';
   description: string;
   timestamp: string;
-  metadata?: {
-    email?: string;
-    title?: string;
-    filename?: string;
-    role?: string;
+  metadata?: undefined | {
+    email?: string | undefined;
+    title?: string | undefined;
+    filename?: string | undefined;
+    role?: string | undefined;
   };
 }
 
@@ -65,7 +65,7 @@ export const ActivityFeed = () => {
           id: `user-${user.id}`,
           type: 'user_registered',
           description: `New user registered: ${user.email}`,
-          timestamp: user.created_at,
+          timestamp: user.created_at ?? new Date(0).toISOString(),
           metadata: { email: user.email },
         });
       });
@@ -89,7 +89,7 @@ export const ActivityFeed = () => {
 
         if (log.action.includes('role')) {
           type = 'role_changed';
-          description = `Role updated to ${metadata?.new_role || 'unknown'}`;
+          description = `Role updated to ${metadata?.['new_role'] || 'unknown'}`;
         } else if (log.action.includes('delete')) {
           type = 'item_deleted';
           description = `${log.action.replace(/_/g, ' ')}`;

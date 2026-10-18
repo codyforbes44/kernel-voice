@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 interface UseWakeWordDetectionOptions {
-  wakeWords?: string[];
+  wakeWords?: string[] | undefined;
   onWakeWordDetected: () => void;
-  enabled?: boolean;
+  enabled?: boolean | undefined;
 }
 
 interface SpeechRecognitionEvent {
@@ -126,7 +126,7 @@ export function useWakeWordDetection({
       const results = event.results;
       
       for (let i = event.resultIndex; i < results.length; i++) {
-        const transcript = results[i][0].transcript.toLowerCase().trim();
+        const transcript = (results[i]?.[0]?.transcript ?? "").toLowerCase().trim();
         setLastHeard(transcript);
         
         // Check if any wake word is detected
@@ -194,9 +194,9 @@ export function useWakeWordDetection({
         clearTimeout(timer);
         stopListening();
       };
-    } else {
-      stopListening();
     }
+    stopListening();
+    return undefined;
   }, [enabled, isSupported, startListening, stopListening]);
 
   return {

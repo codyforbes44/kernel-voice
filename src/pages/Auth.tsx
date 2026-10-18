@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,13 +34,13 @@ interface PasswordInputProps {
   id: string;
   value: string;
   onChange: (v: string) => void;
-  placeholder?: string;
-  autoComplete?: string;
-  showStrength?: boolean;
+  placeholder?: string | undefined;
+  autoComplete?: string | undefined;
+  showStrength?: boolean | undefined;
   isLoading: boolean;
   showPassword: boolean;
   onToggleShow: () => void;
-  strength?: { score: number; label: string };
+  strength?: { score: number; label: string } | undefined;
 }
 
 const PasswordInput = ({

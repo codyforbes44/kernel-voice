@@ -4,14 +4,14 @@ import { cn } from '@/lib/utils';
 
 interface SectionWrapperProps {
   children: ReactNode;
-  className?: string;
-  id?: string;
+  className?: string | undefined;
+  id?: string | undefined;
   /** Adds the muted/30 background band */
-  muted?: boolean;
+  muted?: boolean | undefined;
   /** Adds radial glow background */
-  glow?: 'top' | 'center' | 'bottom';
+  glow?: 'top' | 'center' | 'bottom' | undefined;
   /** Padding variant */
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | undefined;
 }
 
 const paddingMap = {
@@ -42,7 +42,7 @@ export const SectionWrapper = ({
       // only scroll, leaving focus behind in the header).
       tabIndex={id ? -1 : undefined}
       className={cn(
-        'relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'relative overflow-hidden focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         paddingMap[size],
         muted && 'bg-muted/30',
         className,

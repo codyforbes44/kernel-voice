@@ -211,7 +211,7 @@ export const AnimatedHeroBackground = () => {
       const px = pointerEased.x * 6;
       const py = pointerEased.y * 6;
       for (let i = 0; i < stars.length; i++) {
-        const s = stars[i];
+        const s = stars[i]!;
         const twinkle = 0.55 + 0.45 * Math.sin(t * 0.001 * s.speed + s.phase);
         const opacity = s.baseOpacity * twinkle * (isDark ? 1 : 0.65);
         const sx = s.x + px * (s.size * 0.6);
@@ -303,7 +303,7 @@ export const AnimatedHeroBackground = () => {
       }
 
       for (let i = rings.length - 1; i >= 0; i--) {
-        const r = rings[i];
+        const r = rings[i]!;
         r.life += dt;
         if (r.life >= r.ttl) {
           rings.splice(i, 1);
@@ -373,7 +373,7 @@ export const AnimatedHeroBackground = () => {
     /* ---------- Layer 7: drifting voice particles ---------- */
     const drawParticles = (dt: number) => {
       for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+        const p = particles[i]!;
         p.x += p.vx * dt * 0.05;
         p.y += p.vy * dt * 0.05;
 
@@ -402,8 +402,8 @@ export const AnimatedHeroBackground = () => {
       const linkDist = 110;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
+          const a = particles[i]!;
+          const b = particles[j]!;
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
@@ -445,7 +445,7 @@ export const AnimatedHeroBackground = () => {
       }
 
       for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const s = shootingStars[i];
+        const s = shootingStars[i]!;
         s.life += dt;
         if (s.life >= s.ttl) {
           shootingStars.splice(i, 1);
@@ -527,7 +527,7 @@ export const AnimatedHeroBackground = () => {
 
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
-        isVisible = entry.isIntersecting;
+        isVisible = entry?.isIntersecting ?? false;
         if (isVisible && isTabVisible && !reduceMotion) start();
         else stop();
       },
@@ -545,7 +545,8 @@ export const AnimatedHeroBackground = () => {
     if (reduceMotion) {
       // Seed one ring so the static frame includes a propagation circle.
       spawnRing();
-      rings[0].life = rings[0].ttl * 0.4;
+      const firstRing = rings[0];
+      if (firstRing) firstRing.life = firstRing.ttl * 0.4;
       renderFrame(performance.now());
     } else {
       start();

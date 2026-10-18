@@ -8,7 +8,7 @@ interface GeminiLiveSettingsPanelProps {
   onSettingsChange: (settings: GeminiLiveSettings) => void;
   systemPrompt: string;
   onSystemPromptChange: (prompt: string) => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 export function GeminiLiveSettingsPanel({
@@ -52,7 +52,7 @@ export function GeminiLiveSettingsPanel({
         </div>
         <Slider
           value={[settings.audioGateThreshold ?? 0.01]}
-          onValueChange={([v]) => onSettingsChange({ ...settings, audioGateThreshold: v })}
+          onValueChange={([v]) => onSettingsChange({ ...settings, audioGateThreshold: v ?? settings.audioGateThreshold })}
           min={0.005}
           max={0.05}
           step={0.005}

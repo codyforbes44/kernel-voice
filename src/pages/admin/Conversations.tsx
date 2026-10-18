@@ -36,7 +36,7 @@ interface ConversationWithUser {
   title: string;
   created_at: string;
   updated_at: string;
-  user_id: string;
+  user_id: string | null;
   user_email: string;
   message_count: number;
 }
@@ -67,11 +67,9 @@ export default function AdminConversations() {
         const conversationsWithDetails = await Promise.all(
           convData.map(async (conv) => {
             const [profileRes, messageRes] = await Promise.all([
-              supabase
-                .from('profiles')
-                .select('email')
-                .eq('id', conv.user_id)
-                .single(),
+              conv.user_id
+                ? supabase.from('profiles').select('email').eq('id', conv.user_id).single()
+                : Promise.resolve({ data: null }),
               supabase
                 .from('messages')
                 .select('id', { count: 'exact', head: true })
@@ -110,7 +108,7 @@ export default function AdminConversations() {
         return;
       }
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-operations`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/admin-operations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -147,7 +145,7 @@ export default function AdminConversations() {
         return;
       }
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-operations`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/admin-operations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

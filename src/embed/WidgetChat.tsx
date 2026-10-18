@@ -6,14 +6,14 @@ import { Bot, User, Volume2, VolumeX, Volume1 } from 'lucide-react';
 interface WidgetChatProps {
   messages: WidgetMessage[];
   isLoading: boolean;
-  enableTTS?: boolean;
-  isSpeaking?: boolean;
-  isTTSEnabled?: boolean;
-  volume?: number;
-  onToggleTTS?: () => void;
-  onStopSpeaking?: () => void;
-  onSpeak?: (text: string) => void;
-  onVolumeChange?: (volume: number) => void;
+  enableTTS?: boolean | undefined;
+  isSpeaking?: boolean | undefined;
+  isTTSEnabled?: boolean | undefined;
+  volume?: number | undefined;
+  onToggleTTS?: (() => void) | undefined;
+  onStopSpeaking?: (() => void) | undefined;
+  onSpeak?: ((text: string) => void) | undefined;
+  onVolumeChange?: ((volume: number) => void) | undefined;
 }
 
 export function WidgetChat({ 
@@ -81,8 +81,8 @@ export function WidgetChat({
 function MessageBubble({ message, theme, enableTTS, onSpeak }: {
   message: WidgetMessage;
   theme: { primaryColor: string; textColor: string; accentColor: string; bubbleRadius: string; isDark: boolean };
-  enableTTS?: boolean;
-  onSpeak?: (text: string) => void;
+  enableTTS?: boolean | undefined;
+  onSpeak?: ((text: string) => void) | undefined;
 }) {
   const isUser = message.role === 'user';
   const surfaceBg = theme.isDark ? '#252540' : '#f0f0f0';
@@ -184,9 +184,9 @@ function TTSControls({ theme, isSpeaking, isTTSEnabled, volume, onToggleTTS, onS
   isSpeaking: boolean;
   isTTSEnabled: boolean;
   volume: number;
-  onToggleTTS?: () => void;
-  onStopSpeaking?: () => void;
-  onVolumeChange?: (volume: number) => void;
+  onToggleTTS?: (() => void) | undefined;
+  onStopSpeaking?: (() => void) | undefined;
+  onVolumeChange?: ((volume: number) => void) | undefined;
 }) {
   const [showVolumeSlider, setShowVolumeSlider] = useState(false);
   const VolumeIcon = volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2;

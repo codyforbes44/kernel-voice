@@ -5,7 +5,7 @@ import { useWidgetTheme } from './WidgetTheme';
 interface WidgetButtonProps {
   isOpen: boolean;
   onClick: () => void;
-  unreadCount?: number;
+  unreadCount?: number | undefined;
 }
 
 export function WidgetButton({ isOpen, onClick, unreadCount = 0 }: WidgetButtonProps) {

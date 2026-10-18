@@ -8,12 +8,12 @@ import { WaveformVisualizer, WaveformStyle } from './WaveformVisualizer';
 interface WidgetInputProps {
   onSend: (message: string) => void;
   isLoading: boolean;
-  disabled?: boolean;
-  enableVoice?: boolean;
-  voiceProvider?: 'native' | 'elevenlabs';
-  waveformStyle?: WaveformStyle;
-  supabaseUrl?: string;
-  supabaseKey?: string;
+  disabled?: boolean | undefined;
+  enableVoice?: boolean | undefined;
+  voiceProvider?: 'native' | 'elevenlabs' | undefined;
+  waveformStyle?: WaveformStyle | undefined;
+  supabaseUrl?: string | undefined;
+  supabaseKey?: string | undefined;
 }
 
 export function WidgetInput({ 

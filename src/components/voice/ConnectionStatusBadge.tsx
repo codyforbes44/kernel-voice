@@ -9,12 +9,12 @@ interface ConnectionStatusBadgeProps {
   isConnected: boolean;
   isConnecting: boolean;
   hasError: boolean;
-  errorMessage?: string;
+  errorMessage?: string | undefined;
   provider: VoiceProvider;
-  authMethod?: string;
-  connectionPhase?: ConnectionPhase;
-  onRetry?: () => void;
-  className?: string;
+  authMethod?: string | undefined;
+  connectionPhase?: ConnectionPhase | undefined;
+  onRetry?: (() => void) | undefined;
+  className?: string | undefined;
 }
 
 export const ConnectionStatusBadge = ({

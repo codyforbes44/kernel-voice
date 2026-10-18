@@ -40,11 +40,11 @@ interface AuditLogEntry {
   ip_address: string | null;
   metadata: unknown;
   created_at: string;
-  admin_email?: string;
+  admin_email?: string | undefined;
 }
 
 interface AuditLogTableProps {
-  pageSize?: number;
+  pageSize?: number | undefined;
 }
 
 export const AuditLogTable = ({ pageSize = 20 }: AuditLogTableProps) => {
@@ -200,13 +200,13 @@ export const AuditLogTable = ({ pageSize = 20 }: AuditLogTableProps) => {
                     )}
                   </TableCell>
                   <TableCell>
-                    <code className="text-xs bg-muted px-1.5 py-0.5 rounded">
+                    <code className="text-xs bg-muted px-1.5 py-0.5 rounded-sm">
                       {log.ip_address || 'N/A'}
                     </code>
                   </TableCell>
                   <TableCell>
                     {log.metadata && Object.keys(log.metadata).length > 0 ? (
-                      <code className="text-xs bg-muted px-1.5 py-0.5 rounded max-w-[200px] truncate block">
+                      <code className="text-xs bg-muted px-1.5 py-0.5 rounded-sm max-w-[200px] truncate block">
                         {JSON.stringify(log.metadata).slice(0, 50)}...
                       </code>
                     ) : (

@@ -55,14 +55,14 @@ interface VoiceProviderSelectorProps {
   onOpenAISettingsChange: (settings: OpenAIVoiceSettings) => void;
   elevenlabsSettings: ElevenLabsSettings;
   onElevenLabsSettingsChange: (settings: ElevenLabsSettings) => void;
-  vapiSettings?: VAPISettings;
-  onVapiSettingsChange?: (settings: VAPISettings) => void;
-  geminiLiveSettings?: GeminiLiveSettings;
-  onGeminiLiveSettingsChange?: (settings: GeminiLiveSettings) => void;
+  vapiSettings?: VAPISettings | undefined;
+  onVapiSettingsChange?: ((settings: VAPISettings) => void) | undefined;
+  geminiLiveSettings?: GeminiLiveSettings | undefined;
+  onGeminiLiveSettingsChange?: ((settings: GeminiLiveSettings) => void) | undefined;
   systemPrompt: string;
   onSystemPromptChange: (prompt: string) => void;
-  disabled?: boolean;
-  isAuthenticated?: boolean;
+  disabled?: boolean | undefined;
+  isAuthenticated?: boolean | undefined;
 }
 
 export function VoiceProviderSelector({

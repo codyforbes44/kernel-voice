@@ -103,7 +103,7 @@ Guidelines:
 interface SystemPromptEditorProps {
   value: string;
   onChange: (prompt: string) => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 export function SystemPromptEditor({

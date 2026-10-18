@@ -16,9 +16,9 @@ export type TrackProps = Record<string, string | number | boolean | null | undef
 
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
-    gtag?: (...args: unknown[]) => void;
-    plausible?: (event: string, options?: { props?: TrackProps }) => void;
+    dataLayer?: Array<Record<string, unknown>> | undefined;
+    gtag?: ((...args: unknown[]) => void) | undefined;
+    plausible?: ((event: string, options?: { props?: TrackProps }) => void) | undefined;
     posthog?: { capture: (event: string, props?: TrackProps) => void };
   }
 }

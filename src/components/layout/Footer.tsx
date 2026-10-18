@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { BrandLogo } from '@/components/BrandLogo';
 
 export const Footer = () => {
@@ -13,7 +13,7 @@ export const Footer = () => {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link
             to="/"
-            className="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+            className="flex items-center gap-2 group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring rounded-md"
             aria-label="ƷBI home"
           >
             <BrandLogo size="sm" animate={false} />

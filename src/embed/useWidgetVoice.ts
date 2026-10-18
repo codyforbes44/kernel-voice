@@ -49,7 +49,7 @@ function getSpeechRecognition(): (new () => SpeechRecognitionInstance) | null {
 
 interface UseWidgetVoiceOptions {
   onTranscript: (text: string) => void;
-  onError?: (error: string) => void;
+  onError?: ((error: string) => void) | undefined;
 }
 
 interface UseWidgetVoiceReturn {
@@ -190,11 +190,11 @@ export function useWidgetVoice({
       let interimTranscript = '';
 
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const result = event.results[i];
+        const result = event.results[i]!;
         if (result.isFinal) {
-          finalTranscript += result[0].transcript;
+          finalTranscript += result[0]?.transcript ?? "";
         } else {
-          interimTranscript += result[0].transcript;
+          interimTranscript += result[0]?.transcript ?? "";
         }
       }
 

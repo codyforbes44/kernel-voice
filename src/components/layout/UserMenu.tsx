@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { User } from '@supabase/supabase-js';
 import { LogOut, Mic, Shield, UserCircle, Home, CreditCard, HelpCircle } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -61,7 +61,7 @@ export const UserMenu = ({ user }: UserMenuProps) => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="focus:outline-none">
+      <DropdownMenuTrigger className="focus:outline-hidden">
         <Avatar className="h-8 w-8 border border-border cursor-pointer hover:border-primary transition-colors">
           <AvatarImage src={profile?.avatar_url || undefined} alt="Profile" />
           <AvatarFallback className="bg-primary/10 text-primary">

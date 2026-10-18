@@ -1,10 +1,10 @@
 import { Button } from '@/components/ui/button';
 import { LogIn } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 
 interface GuestModeBannerProps {
-  variant?: 'compact' | 'full';
-  className?: string;
+  variant?: 'compact' | 'full' | undefined;
+  className?: string | undefined;
 }
 
 export const GuestModeBanner = ({ variant = 'full', className = '' }: GuestModeBannerProps) => {

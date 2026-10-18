@@ -3,11 +3,11 @@ import { cn } from '@/lib/utils';
 
 interface PageHeaderProps {
   title: string;
-  description?: string;
-  actions?: ReactNode;
-  className?: string;
+  description?: string | undefined;
+  actions?: ReactNode | undefined;
+  className?: string | undefined;
   /** Render as h1 (default) or h2 for nested contexts. */
-  as?: 'h1' | 'h2';
+  as?: 'h1' | 'h2' | undefined;
 }
 
 /**

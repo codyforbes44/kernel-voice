@@ -7,8 +7,8 @@ export type InputMode = 'voice' | 'text' | 'combined';
 interface InputModeSelectorProps {
   value: InputMode;
   onChange: (mode: InputMode) => void;
-  disabled?: boolean;
-  className?: string;
+  disabled?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export function InputModeSelector({

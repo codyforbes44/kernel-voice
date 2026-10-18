@@ -10,7 +10,7 @@ interface State {
 interface Props {
   children: React.ReactNode;
   /** Optional friendly name shown in the fallback (e.g. "Voice Assistant") */
-  routeName?: string;
+  routeName?: string | undefined;
 }
 
 /**
@@ -27,13 +27,13 @@ export class RouteErrorBoundary extends React.Component<Props, State> {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+  override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error(`[RouteErrorBoundary${this.props.routeName ? `:${this.props.routeName}` : ''}]`, error, errorInfo);
   }
 
   handleReset = () => this.setState({ hasError: false, error: null });
 
-  render() {
+  override render() {
     if (!this.state.hasError) return this.props.children;
 
     return (

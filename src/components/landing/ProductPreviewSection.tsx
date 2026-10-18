@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Mic, Brain, Volume2, Sparkles, ChevronRight, Play, Pause } from 'lucide-react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { SectionWrapper } from '@/components/shared/SectionWrapper';
@@ -81,7 +81,7 @@ export const ProductPreviewSection = () => {
   const [pillFocusIndex, setPillFocusIndex] = useState(0);
   const pillRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const turn = SCRIPT[turnIndex];
+  const turn = SCRIPT[turnIndex]!;
   const meta = stateMeta[state];
 
   const isRunning = inView && !paused;
@@ -287,7 +287,7 @@ export const ProductPreviewSection = () => {
             <button
               type="button"
               onClick={handlePauseToggle}
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -m-2 p-2 rounded-md text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -m-2 p-2 rounded-md text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               aria-label={paused ? 'Play demo (Space or K)' : 'Pause demo (Space or K)'}
               aria-pressed={paused}
               title={paused ? 'Play demo' : 'Pause demo'}
@@ -441,7 +441,7 @@ export const ProductPreviewSection = () => {
                   tabIndex={isFocusTarget ? 0 : -1}
                   className={cn(
                     'flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full border text-xs sm:text-sm transition-all duration-300 min-h-[36px]',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                     active
                       ? 'border-primary/60 bg-primary/15 text-foreground'
                       : 'border-border bg-card/40 text-muted-foreground hover:text-foreground hover:border-primary/30'

@@ -5,7 +5,7 @@ import { KernelWidgetConfig } from './types';
 
 declare global {
   interface Window {
-    KernelConfig?: KernelWidgetConfig;
+    KernelConfig?: KernelWidgetConfig | undefined;
     KernelWidget?: {
       init: (config: KernelWidgetConfig) => void;
       destroy: () => void;
@@ -31,7 +31,7 @@ function init(config: KernelWidgetConfig) {
   widgetContainer.style.cssText = 'position: fixed; z-index: 99999; pointer-events: none;';
   document.body.appendChild(widgetContainer);
 
-  // Create shadow root for style isolation
+  // Create shadow-sm root for style isolation
   const shadowRoot = widgetContainer.attachShadow({ mode: 'open' });
   
   // Create inner container

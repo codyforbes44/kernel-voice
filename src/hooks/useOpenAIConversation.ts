@@ -12,16 +12,16 @@ import { getVoiceToolsConfig } from '@/lib/voiceToolDefinitions';
 export type { OpenAIVoice } from '@/components/voice/voiceTypes';
 
 interface OpenAIConversationOptions {
-  onConnect?: () => void;
-  onDisconnect?: () => void;
-  onMessage?: (message: OpenAIMessage) => void;
-  onError?: (error: Error) => void;
-  onTranscript?: (transcript: { role: 'user' | 'assistant'; text: string }) => void;
+  onConnect?: (() => void) | undefined;
+  onDisconnect?: (() => void) | undefined;
+  onMessage?: ((message: OpenAIMessage) => void) | undefined;
+  onError?: ((error: Error) => void) | undefined;
+  onTranscript?: ((transcript: { role: 'user' | 'assistant'; text: string }) => void) | undefined;
   clientTools?: Record<string, (params: any) => Promise<string>>;
-  voice?: OpenAIVoice;
-  instructions?: string;
-  settings?: OpenAIVoiceSettings;
-  firstMessage?: string;
+  voice?: OpenAIVoice | undefined;
+  instructions?: string | undefined;
+  settings?: OpenAIVoiceSettings | undefined;
+  firstMessage?: string | undefined;
 }
 
 interface OpenAIMessage {
@@ -144,15 +144,15 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
           break;
           
         case 'conversation.item.input_audio_transcription.completed':
-          if (message.transcript) {
-            console.log('[OpenAI] User transcript:', message.transcript);
-            options.onTranscript?.({ role: 'user', text: message.transcript });
+          if (message['transcript']) {
+            console.log('[OpenAI] User transcript:', message['transcript']);
+            options.onTranscript?.({ role: 'user', text: message['transcript'] });
           }
           break;
           
         case 'response.audio_transcript.delta':
-          if (message.delta) {
-            options.onTranscript?.({ role: 'assistant', text: message.delta });
+          if (message['delta']) {
+            options.onTranscript?.({ role: 'assistant', text: message['delta'] });
           }
           break;
           
@@ -168,29 +168,30 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
           
         case 'response.function_call_arguments.delta':
           // Accumulate function call arguments
-          if (message.call_id) {
-            const existing = functionCallArgsRef.current.get(message.call_id);
+          if (message['call_id']) {
+            const existing = functionCallArgsRef.current.get(message['call_id']);
             if (existing) {
-              existing.args += message.delta || '';
+              existing.args += message['delta'] || '';
             } else {
-              functionCallArgsRef.current.set(message.call_id, {
-                name: message.name || '',
-                call_id: message.call_id,
-                args: message.delta || ''
+              functionCallArgsRef.current.set(message['call_id'], {
+                name: message['name'] || '',
+                call_id: message['call_id'],
+                args: message['delta'] || ''
               });
             }
           }
           break;
           
         case 'response.function_call_arguments.done':
-          if (message.call_id && message.name && options.clientTools?.[message.name]) {
-            console.log('[OpenAI] Executing tool:', message.name);
-            setActiveToolCall({ name: message.name, status: 'executing', startedAt: new Date() });
+          if (message['call_id'] && message['name'] && options.clientTools?.[message['name']]) {
+            console.log('[OpenAI] Executing tool:', message['name']);
+            setActiveToolCall({ name: message['name'], status: 'executing', startedAt: new Date() });
             
             try {
-              const args = JSON.parse(message.arguments || '{}');
+              const args = JSON.parse(message['arguments'] || '{}');
               console.log('[OpenAI] Tool arguments:', args);
-              const result = await options.clientTools[message.name](args);
+              const tool = options.clientTools[message['name']];
+            const result = tool ? await tool(args) : JSON.stringify({ error: `Unknown tool: ${message['name']}` });
               console.log('[OpenAI] Tool result:', result);
               
               setActiveToolCall(prev => prev ? { ...prev, status: 'completed' } : null);
@@ -201,7 +202,7 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
                   type: 'conversation.item.create',
                   item: {
                     type: 'function_call_output',
-                    call_id: message.call_id,
+                    call_id: message['call_id'],
                     output: result,
                   },
                 }));
@@ -219,13 +220,13 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
             }
             
             // Cleanup accumulated args
-            functionCallArgsRef.current.delete(message.call_id);
+            functionCallArgsRef.current.delete(message['call_id']);
           }
           break;
           
         case 'error':
           console.error('[OpenAI] Error:', message);
-          options.onError?.(new Error(message.error?.message || 'OpenAI error'));
+          options.onError?.(new Error(message['error']?.message || 'OpenAI error'));
           break;
       }
     } catch (error) {
@@ -302,7 +303,7 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
       pc.ontrack = (e) => {
         console.log('[OpenAI] Received remote audio track, streams:', e.streams.length);
         if (audioElRef.current) {
-          audioElRef.current.srcObject = e.streams[0];
+          audioElRef.current.srcObject = e.streams[0] ?? null;
           audioElRef.current.volume = 1.0;
           audioElRef.current.muted = false;
           // Explicitly call play() to ensure audio starts
@@ -330,7 +331,8 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
         } 
       });
       mediaStreamRef.current = ms;
-      pc.addTrack(ms.getTracks()[0]);
+      const micTrack = ms.getTracks()[0];
+      if (micTrack) pc.addTrack(micTrack);
       
       // Set up audio level monitoring
       audioContextRef.current = new AudioContext();
@@ -352,7 +354,7 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
           analyserRef.current.getByteFrequencyData(dataArray);
           let sum = 0;
           for (let i = 0; i < dataArray.length; i++) {
-            sum += dataArray[i] * dataArray[i];
+            sum += dataArray[i]! * dataArray[i]!;
           }
           const rms = Math.sqrt(sum / dataArray.length) / 255;
           setInputAudioLevel(Math.min(1, rms * 2));
@@ -413,7 +415,7 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
       
       const sdpResponse = await fetch(`${baseUrl}?model=${model}`, {
         method: 'POST',
-        body: offer.sdp,
+        body: offer.sdp ?? null,
         headers: {
           Authorization: `Bearer ${ephemeralToken}`,
           'Content-Type': 'application/sdp',

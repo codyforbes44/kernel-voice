@@ -19,8 +19,8 @@ interface SaveAgentDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSave: (input: CreateAgentInput) => Promise<void>;
-  onUpdate?: (id: string, input: Partial<CreateAgentInput>) => Promise<void>;
-  editingAgent?: SavedAgent | null;
+  onUpdate?: ((id: string, input: Partial<CreateAgentInput>) => Promise<void>) | undefined;
+  editingAgent?: SavedAgent | null | undefined;
   currentConfig: {
     voiceProvider: string;
     voiceId: string;
@@ -28,7 +28,7 @@ interface SaveAgentDialogProps {
     systemPrompt: string;
     firstMessage: string;
   };
-  saving?: boolean;
+  saving?: boolean | undefined;
 }
 
 export function SaveAgentDialog({

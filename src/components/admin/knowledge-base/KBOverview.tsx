@@ -16,9 +16,9 @@ interface Stats {
 interface RecentDocument {
   id: string;
   filename: string;
-  status: string;
-  created_at: string;
-  uploaded_by: string;
+  status: string | null;
+  created_at: string | null;
+  uploaded_by: string | null;
 }
 
 export const KBOverview = () => {
@@ -147,11 +147,11 @@ export const KBOverview = () => {
                     <div>
                       <p className="font-medium">{doc.filename}</p>
                       <p className="text-sm text-muted-foreground">
-                        {format(new Date(doc.created_at), 'MMM d, yyyy HH:mm')}
+                        {(doc.created_at ? format(new Date(doc.created_at), 'MMM d, yyyy HH:mm') : '—')}
                       </p>
                     </div>
                   </div>
-                  <span className={`text-sm font-medium capitalize ${getStatusColor(doc.status)}`}>
+                  <span className={`text-sm font-medium capitalize ${getStatusColor(doc.status ?? 'pending')}`}>
                     {doc.status}
                   </span>
                 </div>

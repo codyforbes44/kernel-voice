@@ -31,15 +31,15 @@ function getSpeechRecognition(): (new () => SpeechRecognitionInstance) | null {
 interface UseWidgetVoiceConversationOptions {
   apiKey: string;
   sessionId: string;
-  systemPrompt?: string;
-  enableKB?: boolean;
-  kbDocumentIds?: string[];
+  systemPrompt?: string | undefined;
+  enableKB?: boolean | undefined;
+  kbDocumentIds?: string[] | undefined;
   supabaseUrl: string;
   supabaseKey: string;
-  ttsVoiceId?: string;
-  autoListen?: boolean;
+  ttsVoiceId?: string | undefined;
+  autoListen?: boolean | undefined;
   onMessage: (message: WidgetMessage) => void;
-  onError?: (error: string) => void;
+  onError?: ((error: string) => void) | undefined;
 }
 
 interface UseWidgetVoiceConversationReturn {
@@ -224,9 +224,9 @@ export function useWidgetVoiceConversation({
       let interim = '';
       let final = '';
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const r = event.results[i];
-        if (r.isFinal) final += r[0].transcript;
-        else interim += r[0].transcript;
+        const r = event.results[i]!;
+        if (r.isFinal) final += r[0]?.transcript ?? "";
+        else interim += r[0]?.transcript ?? "";
       }
       if (final) transcriptRef.current += final;
       setPartialTranscript(transcriptRef.current + interim);

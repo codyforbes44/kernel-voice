@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { MessageSquare, Save, Shield, History, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 
@@ -16,7 +16,7 @@ const RegistrationPromptModal = ({ open, onOpenChange }: RegistrationPromptModal
   const [dontShowAgain, setDontShowAgain] = useState(false);
 
   // If dismissed in session, don't show
-  const isDismissed = sessionStorage.getItem(DISMISS_KEY) === 'true';
+  const isDismissed = typeof window !== 'undefined' && sessionStorage.getItem(DISMISS_KEY) === 'true';
   const effectiveOpen = open && !isDismissed;
 
   const handleCreateAccount = () => {
@@ -105,7 +105,7 @@ const RegistrationPromptModal = ({ open, onOpenChange }: RegistrationPromptModal
               type="checkbox"
               checked={dontShowAgain}
               onChange={(e) => setDontShowAgain(e.target.checked)}
-              className="rounded border-muted-foreground/40"
+              className="rounded-sm border-muted-foreground/40"
             />
             Don't show this again
           </label>

@@ -26,7 +26,7 @@ interface Conversation {
 interface ConversationHistoryProps {
   currentConversationId: string | null;
   onSelectConversation: (id: string) => void;
-  onConversationCreated?: () => void;
+  onConversationCreated?: (() => void) | undefined;
 }
 
 function relativeTimeShort(dateStr: string): string {
@@ -158,7 +158,7 @@ const ConversationHistory = ({
                   </button>
                   <button
                     onClick={(e) => handleDeleteClick(conv.id, e)}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-opacity p-2 hover:bg-destructive/20 rounded min-w-[40px] min-h-[40px] flex items-center justify-center"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-opacity p-2 hover:bg-destructive/20 rounded-sm min-w-[40px] min-h-[40px] flex items-center justify-center"
                     aria-label="Delete conversation"
                   >
                     <Trash2 className="h-4 w-4 text-destructive" />

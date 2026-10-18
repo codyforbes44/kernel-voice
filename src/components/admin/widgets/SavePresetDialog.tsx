@@ -19,8 +19,8 @@ interface SavePresetDialogProps {
   onClose: () => void;
   onSave: (data: { name: string; description: string; isShared: boolean }) => Promise<void>;
   systemPrompt: string;
-  firstMessage?: string;
-  isLoading?: boolean;
+  firstMessage?: string | undefined;
+  isLoading?: boolean | undefined;
 }
 
 export function SavePresetDialog({

@@ -41,7 +41,7 @@ interface OpenAISettingsPanelProps {
   onResetSettings: () => void;
   systemPrompt: string;
   onSystemPromptChange: (prompt: string) => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 export function OpenAISettingsPanel({
@@ -156,7 +156,7 @@ export function OpenAISettingsPanel({
               </div>
               <Slider
                 value={[openaiSettings.temperature]}
-                onValueChange={([v]) => onOpenAISettingChange('temperature', v)}
+                onValueChange={([v]) => { if (v !== undefined) onOpenAISettingChange('temperature', v); }}
                 min={0.6}
                 max={1.2}
                 step={0.1}
@@ -175,7 +175,7 @@ export function OpenAISettingsPanel({
               </div>
               <Slider
                 value={[openaiSettings.vadThreshold]}
-                onValueChange={([v]) => onOpenAISettingChange('vadThreshold', v)}
+                onValueChange={([v]) => { if (v !== undefined) onOpenAISettingChange('vadThreshold', v); }}
                 min={0.2}
                 max={0.9}
                 step={0.05}
@@ -199,7 +199,7 @@ export function OpenAISettingsPanel({
               </div>
               <Slider
                 value={[openaiSettings.silenceDuration]}
-                onValueChange={([v]) => onOpenAISettingChange('silenceDuration', v)}
+                onValueChange={([v]) => { if (v !== undefined) onOpenAISettingChange('silenceDuration', v); }}
                 min={200}
                 max={2000}
                 step={100}

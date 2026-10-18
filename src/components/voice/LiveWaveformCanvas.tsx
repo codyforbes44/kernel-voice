@@ -4,12 +4,12 @@ import { cn } from '@/lib/utils';
 interface LiveWaveformCanvasProps {
   level: number; // 0-1 audio level
   isActive: boolean;
-  mode?: 'bars' | 'ring';
-  barWidth?: number;
-  barGap?: number;
-  barColor?: string;
-  fadeEdges?: boolean;
-  className?: string;
+  mode?: 'bars' | 'ring' | undefined;
+  barWidth?: number | undefined;
+  barGap?: number | undefined;
+  barColor?: string | undefined;
+  fadeEdges?: boolean | undefined;
+  className?: string | undefined;
 }
 
 export function LiveWaveformCanvas({
@@ -60,7 +60,7 @@ export function LiveWaveformCanvas({
     const color = barColor || computedStyle.getPropertyValue('color').trim() || 'hsl(var(--primary))';
 
     for (let i = 0; i < totalBars; i++) {
-      const val = history[i];
+      const val = history[i]!;
       // Add slight sine variation for organic feel
       const variance = Math.sin(i * 0.5 + timeRef.current * 3) * 0.15 + 0.85;
       const barH = Math.max(2, val * h * 0.8 * variance);

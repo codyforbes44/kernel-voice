@@ -17,10 +17,10 @@ export interface CustomPromptPreset {
 
 export interface CreatePresetInput {
   name: string;
-  description?: string;
+  description?: string | undefined;
   system_prompt: string;
-  first_message?: string;
-  is_shared?: boolean;
+  first_message?: string | undefined;
+  is_shared?: boolean | undefined;
 }
 
 export interface UpdatePresetInput extends Partial<CreatePresetInput> {
@@ -83,7 +83,11 @@ export function useCustomPromptPresets() {
       const { data, error } = await supabase
         .from('custom_prompt_presets')
         .update({
-          ...updates,
+          ...(updates.name !== undefined && { name: updates.name }),
+          ...(updates.system_prompt !== undefined && { system_prompt: updates.system_prompt }),
+          ...('description' in updates && { description: updates.description ?? null }),
+          ...('first_message' in updates && { first_message: updates.first_message ?? null }),
+          ...(updates.is_shared !== undefined && { is_shared: updates.is_shared }),
           updated_at: new Date().toISOString(),
         })
         .eq('id', id)

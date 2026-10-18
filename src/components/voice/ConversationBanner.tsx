@@ -3,8 +3,8 @@ import { Button } from '@/components/ui/button';
 interface ConversationBannerProps {
   title: string;
   onNewConversation: () => void;
-  variant?: 'compact' | 'full';
-  className?: string;
+  variant?: 'compact' | 'full' | undefined;
+  className?: string | undefined;
 }
 
 export const ConversationBanner = ({ 

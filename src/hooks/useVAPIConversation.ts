@@ -9,15 +9,15 @@ import {
 } from '@/components/voice/voiceTypes';
 
 interface VAPIConversationOptions {
-  onConnect?: () => void;
-  onDisconnect?: () => void;
-  onMessage?: (message: VAPIMessage) => void;
-  onError?: (error: Error) => void;
-  onTranscript?: (transcript: { role: 'user' | 'assistant'; text: string }) => void;
+  onConnect?: (() => void) | undefined;
+  onDisconnect?: (() => void) | undefined;
+  onMessage?: ((message: VAPIMessage) => void) | undefined;
+  onError?: ((error: Error) => void) | undefined;
+  onTranscript?: ((transcript: { role: 'user' | 'assistant'; text: string }) => void) | undefined;
   clientTools?: Record<string, (params: any) => Promise<string>>;
-  settings?: VAPISettings;
-  systemPrompt?: string;
-  firstMessage?: string;
+  settings?: VAPISettings | undefined;
+  systemPrompt?: string | undefined;
+  firstMessage?: string | undefined;
 }
 
 interface VAPIMessage {
@@ -121,17 +121,17 @@ export function useVAPIConversation(options: VAPIConversationOptions = {}) {
 
         // Handle transcripts
         if (message.type === 'transcript') {
-          if (message.transcriptType === 'partial' || message.transcriptType === 'final') {
+          if (message['transcriptType'] === 'partial' || message['transcriptType'] === 'final') {
             options.onTranscript?.({
-              role: message.role === 'user' ? 'user' : 'assistant',
-              text: message.transcript,
+              role: message['role'] === 'user' ? 'user' : 'assistant',
+              text: message['transcript'],
             });
           }
         }
 
         // Handle function calls
-        if (message.type === 'function-call' && message.functionCall) {
-          const { name, parameters } = message.functionCall;
+        if (message.type === 'function-call' && message['functionCall']) {
+          const { name, parameters } = message['functionCall'];
           if (options.clientTools?.[name]) {
             console.log('[VAPI] Executing tool:', name);
             setActiveToolCall({ name, status: 'executing', startedAt: new Date() });

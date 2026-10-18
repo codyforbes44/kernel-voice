@@ -28,7 +28,7 @@ interface Chunk {
   content: string;
   chunk_index: number;
   token_count: number | null;
-  created_at: string;
+  created_at: string | null;
 }
 
 export const KBChunkInspector = () => {

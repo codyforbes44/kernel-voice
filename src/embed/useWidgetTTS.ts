@@ -3,8 +3,8 @@ import { useState, useRef, useCallback } from 'react';
 interface UseWidgetTTSOptions {
   supabaseUrl: string;
   supabaseKey: string;
-  voiceId?: string;
-  onError?: (error: string) => void;
+  voiceId?: string | undefined;
+  onError?: ((error: string) => void) | undefined;
 }
 
 interface UseWidgetTTSReturn {

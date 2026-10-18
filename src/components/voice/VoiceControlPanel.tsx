@@ -16,15 +16,15 @@ interface VoiceControlPanelProps {
   isReady: boolean;
   providerLoading: boolean;
   isMobile: boolean;
-  isPaused?: boolean;
-  activeToolCall?: boolean;
+  isPaused?: boolean | undefined;
+  activeToolCall?: boolean | undefined;
   onStartConversation: () => void;
   onEndConversation: () => void;
   onRetryConnection: () => void;
   onClearError: () => void;
   onToggleMute: () => void;
   onVolumeChange: (volume: number) => void;
-  onResume?: () => void;
+  onResume?: (() => void) | undefined;
 }
 
 type AgentState = 'idle' | 'connecting' | 'listening' | 'talking' | 'thinking' | 'paused' | 'error';
@@ -154,7 +154,7 @@ export const VoiceControlPanel = ({
         <motion.div
           className="relative cursor-pointer"
           onClick={handleOrbClick}
-          whileTap={isMobile ? { scale: 0.95 } : undefined}
+          {...(isMobile && { whileTap: { scale: 0.95 } })}
         >
           {/* Outer glow ring */}
           <motion.div
@@ -252,7 +252,7 @@ export const VoiceControlPanel = ({
             </button>
             <Slider
               value={[volume * 100]}
-              onValueChange={([v]) => onVolumeChange(v / 100)}
+              onValueChange={([v]) => onVolumeChange((v ?? 0) / 100)}
               max={100}
               step={1}
               className="flex-1"

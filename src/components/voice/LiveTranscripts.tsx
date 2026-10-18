@@ -10,15 +10,15 @@ export interface LiveTranscript {
   role: 'user' | 'assistant' | 'system';
   text: string;
   timestamp: Date;
-  isPartial?: boolean;
+  isPartial?: boolean | undefined;
 }
 
 interface LiveTranscriptsProps {
   transcripts: LiveTranscript[];
   isConnected: boolean;
   isSpeaking: boolean;
-  isThinking?: boolean;
-  className?: string;
+  isThinking?: boolean | undefined;
+  className?: string | undefined;
 }
 
 function relativeTime(date: Date): string {
@@ -57,6 +57,7 @@ export function LiveTranscripts({ transcripts, isConnected, isSpeaking, isThinki
     if (!sentinel) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (!entry) return;
         setIsAtBottom(entry.isIntersecting);
         setShowScrollBtn(!entry.isIntersecting && transcripts.length > 3);
       },

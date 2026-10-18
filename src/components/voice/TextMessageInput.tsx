@@ -7,9 +7,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface TextMessageInputProps {
   onSend: (message: string) => Promise<void>;
   isLoading: boolean;
-  disabled?: boolean;
-  placeholder?: string;
-  className?: string;
+  disabled?: boolean | undefined;
+  placeholder?: string | undefined;
+  className?: string | undefined;
 }
 
 export function TextMessageInput({
@@ -104,13 +104,13 @@ export function TextMessageInput({
           // Convert Float32 to Int16
           const int16 = new Int16Array(input.length);
           for (let i = 0; i < input.length; i++) {
-            int16[i] = Math.max(-32768, Math.min(32767, Math.round(input[i] * 32767)));
+            int16[i] = Math.max(-32768, Math.min(32767, Math.round(input[i]! * 32767)));
           }
           // Encode as base64
           const bytes = new Uint8Array(int16.buffer);
           let binary = '';
           for (let i = 0; i < bytes.length; i++) {
-            binary += String.fromCharCode(bytes[i]);
+            binary += String.fromCharCode(bytes[i]!);
           }
           ws.send(JSON.stringify({ audio: btoa(binary) }));
         };
@@ -201,7 +201,7 @@ export function TextMessageInput({
             placeholder={placeholder}
             disabled={isLoading || disabled}
             rows={1}
-            className="flex w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px] max-h-[120px] resize-none"
+            className="flex w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px] max-h-[120px] resize-none"
             aria-label="Message input"
             style={{ overflow: 'hidden' }}
           />
