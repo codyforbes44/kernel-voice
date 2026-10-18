@@ -1,12 +1,12 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
+import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(process.cwd(), "./src"),
     },
   },
   define: {
@@ -14,14 +14,13 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: path.resolve(__dirname, "src/embed/index.tsx"),
+      entry: path.resolve(process.cwd(), "src/embed/index.tsx"),
       name: "KernelWidget",
       formats: ["iife"],
       fileName: () => "embed.js",
     },
     outDir: "public",
     emptyOutDir: false,
-    minify: "terser",
     rollupOptions: {
       output: {
         inlineDynamicImports: true,
