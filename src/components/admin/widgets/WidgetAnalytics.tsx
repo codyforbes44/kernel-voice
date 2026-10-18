@@ -266,7 +266,7 @@ export function WidgetAnalytics({ widget, open, onClose }: WidgetAnalyticsProps)
                     {analytics.slice(0, 20).map((event) => (
                       <div key={event.id} className="flex items-center justify-between py-2 border-b last:border-0">
                         <div className="flex items-center gap-3">
-                          <span className={`px-2 py-0.5 rounded-xs text-xs font-medium
+                          <span className={`px-2 py-0.5 rounded-sm text-xs font-medium
                             ${event.event_type === 'message' ? 'bg-primary/10 text-primary' : ''}
                             ${event.event_type === 'open' ? 'bg-green-500/10 text-green-600' : ''}
                             ${event.event_type === 'close' ? 'bg-muted text-muted-foreground' : ''}

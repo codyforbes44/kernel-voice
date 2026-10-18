@@ -140,7 +140,7 @@ export const DocumentPreviewModal = ({ document, open, onOpenChange }: DocumentP
               <ScrollArea className="h-40 w-full rounded-md border">
                 <div className="p-4 space-y-2">
                   {chunks.map((chunk, idx) => (
-                    <div key={chunk.id} className="flex items-center justify-between p-2 bg-muted rounded-xs">
+                    <div key={chunk.id} className="flex items-center justify-between p-2 bg-muted rounded-sm">
                       <span className="text-sm">Chunk #{chunk.chunk_index}</span>
                       <Badge variant="outline">{chunk.token_count || 'N/A'} tokens</Badge>
                     </div>
