@@ -59,12 +59,10 @@ export const VoiceInterfaceCard = React.memo(function VoiceInterfaceCard({
             />
           )}
         </div>
-        {/* Title - hidden on mobile (redundant with Header) */}
-        {!isMobile && (
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            ƷBI
-          </h1>
-        )}
+        {/* Keep one descriptive heading available on every screen size. */}
+        <h1 className={isMobile ? 'sr-only' : 'max-w-sm px-3 text-center text-2xl font-bold text-foreground'}>
+          Real-Time AI Voice Assistant
+        </h1>
         <div className="flex-1 flex justify-end">
           {isMobile ? (
             <Sheet>
