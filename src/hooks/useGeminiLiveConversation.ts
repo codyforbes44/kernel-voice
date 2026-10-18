@@ -113,7 +113,7 @@ export function useGeminiLiveConversation(options: GeminiLiveConversationOptions
         if (analyserRef.current) {
           analyserRef.current.getByteFrequencyData(dataArray);
           let sum = 0;
-          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i] * dataArray[i];
+          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i]! * dataArray[i]!;
           const rms = Math.sqrt(sum / dataArray.length) / 255;
           setInputAudioLevel(Math.min(1, rms * 2));
         }
@@ -171,7 +171,7 @@ export function useGeminiLiveConversation(options: GeminiLiveConversationOptions
                 // Calculate RMS energy of this buffer
                 let sumSq = 0;
                 for (let i = 0; i < inputData.length; i++) {
-                  sumSq += inputData[i] * inputData[i];
+                  sumSq += inputData[i]! * inputData[i]!;
                 }
                 const rms = Math.sqrt(sumSq / inputData.length);
 
@@ -179,7 +179,7 @@ export function useGeminiLiveConversation(options: GeminiLiveConversationOptions
                 const pcm16 = new Int16Array(inputData.length);
                 if (rms >= gateThreshold) {
                   for (let i = 0; i < inputData.length; i++) {
-                    const s = Math.max(-1, Math.min(1, inputData[i]));
+                    const s = Math.max(-1, Math.min(1, inputData[i]!));
                     pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
                   }
                 }
@@ -275,7 +275,7 @@ export function useGeminiLiveConversation(options: GeminiLiveConversationOptions
       const audioBuffer = playbackContextRef.current.createBuffer(1, int16.length, 24000);
       const channel = audioBuffer.getChannelData(0);
       for (let i = 0; i < int16.length; i++) {
-        channel[i] = int16[i] / 32768;
+        channel[i] = int16[i]! / 32768;
       }
 
       const source = playbackContextRef.current.createBufferSource();
@@ -301,7 +301,8 @@ export function useGeminiLiveConversation(options: GeminiLiveConversationOptions
         setActiveToolCall({ name: fc.name, status: 'executing', startedAt: new Date() });
 
         try {
-          const result = await options.clientTools[fc.name](fc.args || {});
+          const tool = options.clientTools[fc.name];
+              const result = tool ? await tool(fc.args || {}) : JSON.stringify({ error: `Unknown tool: ${fc.name}` });
           setActiveToolCall(prev => prev ? { ...prev, status: 'completed' } : null);
 
           // Send tool response

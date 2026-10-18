@@ -40,7 +40,7 @@ export function ConnectionTestPanel({ className }: ConnectionTestPanelProps) {
   }, []);
 
   const addEvent = useCallback((event: string) => {
-    setEvents(prev => [...prev, `[${new Date().toISOString().split('T')[1].slice(0, 12)}] ${event}`]);
+    setEvents(prev => [...prev, `[${new Date().toISOString().slice(11, 23)}] ${event}`]);
   }, []);
 
   // Validate API key separately before WebSocket test

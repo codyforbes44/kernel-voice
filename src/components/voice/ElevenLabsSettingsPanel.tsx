@@ -132,8 +132,7 @@ export function ElevenLabsSettingsPanel({
   const grouped = useMemo(() => {
     const groups: Record<string, LanguageOption[]> = {};
     for (const lang of filteredBySearch) {
-      if (!groups[lang.region]) groups[lang.region] = [];
-      groups[lang.region].push(lang);
+      (groups[lang.region] ??= []).push(lang);
     }
     return groups;
   }, [filteredBySearch]);

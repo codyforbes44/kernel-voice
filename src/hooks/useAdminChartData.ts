@@ -139,7 +139,7 @@ export function useAdminChartData() {
     });
 
     const weeklyActivity = dateBuckets.map(d => ({
-      day: DAY_NAMES[new Date(d).getDay()],
+      day: DAY_NAMES[new Date(d).getDay()] ?? "",
       active: activeByDay.get(d)?.size || 0,
       new: newByDay.get(d) || 0,
     }));

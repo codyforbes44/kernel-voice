@@ -57,7 +57,7 @@ function computeAdvancedStats(analytics: AnalyticsEvent[]) {
 
     if (events.length >= 2) {
       const timestamps = events.map(e => new Date(e.created_at!).getTime()).sort((a, b) => a - b);
-      const duration = timestamps[timestamps.length - 1] - timestamps[0];
+      const duration = (timestamps[timestamps.length - 1] ?? 0) - (timestamps[0] ?? 0);
       if (duration > 0) {
         totalDurationMs += duration;
         sessionsWithDuration++;

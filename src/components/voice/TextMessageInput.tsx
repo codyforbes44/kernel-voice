@@ -104,13 +104,13 @@ export function TextMessageInput({
           // Convert Float32 to Int16
           const int16 = new Int16Array(input.length);
           for (let i = 0; i < input.length; i++) {
-            int16[i] = Math.max(-32768, Math.min(32767, Math.round(input[i] * 32767)));
+            int16[i] = Math.max(-32768, Math.min(32767, Math.round(input[i]! * 32767)));
           }
           // Encode as base64
           const bytes = new Uint8Array(int16.buffer);
           let binary = '';
           for (let i = 0; i < bytes.length; i++) {
-            binary += String.fromCharCode(bytes[i]);
+            binary += String.fromCharCode(bytes[i]!);
           }
           ws.send(JSON.stringify({ audio: btoa(binary) }));
         };

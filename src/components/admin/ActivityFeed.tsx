@@ -20,7 +20,7 @@ interface ActivityItem {
   type: 'user_registered' | 'conversation_created' | 'document_uploaded' | 'role_changed' | 'item_deleted';
   description: string;
   timestamp: string;
-  metadata?: {
+  metadata?: undefined | {
     email?: string | undefined;
     title?: string | undefined;
     filename?: string | undefined;
@@ -65,7 +65,7 @@ export const ActivityFeed = () => {
           id: `user-${user.id}`,
           type: 'user_registered',
           description: `New user registered: ${user.email}`,
-          timestamp: user.created_at,
+          timestamp: user.created_at ?? new Date(0).toISOString(),
           metadata: { email: user.email },
         });
       });

@@ -190,7 +190,8 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
             try {
               const args = JSON.parse(message['arguments'] || '{}');
               console.log('[OpenAI] Tool arguments:', args);
-              const result = await options.clientTools[message['name']](args);
+              const tool = options.clientTools[message['name']];
+            const result = tool ? await tool(args) : JSON.stringify({ error: `Unknown tool: ${message['name']}` });
               console.log('[OpenAI] Tool result:', result);
               
               setActiveToolCall(prev => prev ? { ...prev, status: 'completed' } : null);
@@ -302,7 +303,7 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
       pc.ontrack = (e) => {
         console.log('[OpenAI] Received remote audio track, streams:', e.streams.length);
         if (audioElRef.current) {
-          audioElRef.current.srcObject = e.streams[0];
+          audioElRef.current.srcObject = e.streams[0] ?? null;
           audioElRef.current.volume = 1.0;
           audioElRef.current.muted = false;
           // Explicitly call play() to ensure audio starts
@@ -330,7 +331,8 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
         } 
       });
       mediaStreamRef.current = ms;
-      pc.addTrack(ms.getTracks()[0]);
+      const micTrack = ms.getTracks()[0];
+      if (micTrack) pc.addTrack(micTrack);
       
       // Set up audio level monitoring
       audioContextRef.current = new AudioContext();
@@ -352,7 +354,7 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
           analyserRef.current.getByteFrequencyData(dataArray);
           let sum = 0;
           for (let i = 0; i < dataArray.length; i++) {
-            sum += dataArray[i] * dataArray[i];
+            sum += dataArray[i]! * dataArray[i]!;
           }
           const rms = Math.sqrt(sum / dataArray.length) / 255;
           setInputAudioLevel(Math.min(1, rms * 2));
@@ -413,7 +415,7 @@ export function useOpenAIConversation(options: OpenAIConversationOptions = {}) {
       
       const sdpResponse = await fetch(`${baseUrl}?model=${model}`, {
         method: 'POST',
-        body: offer.sdp,
+        body: offer.sdp ?? null,
         headers: {
           Authorization: `Bearer ${ephemeralToken}`,
           'Content-Type': 'application/sdp',

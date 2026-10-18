@@ -104,7 +104,7 @@ export function useAudioCapture(options: AudioCaptureOptions = {}): UseAudioCapt
           analyserRef.current.getByteFrequencyData(dataArray);
           let sum = 0;
           for (let i = 0; i < dataArray.length; i++) {
-            sum += dataArray[i] * dataArray[i];
+            sum += dataArray[i]! * dataArray[i]!;
           }
           const rms = Math.sqrt(sum / dataArray.length) / 255;
           const level = Math.min(1, rms * 2);

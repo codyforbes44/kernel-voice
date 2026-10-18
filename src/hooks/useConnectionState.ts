@@ -4,9 +4,9 @@ export type ConnectionStatus = 'connected' | 'disconnected' | 'connecting';
 export type ConnectionPhase = 'idle' | 'getting_token' | 'connecting_xai' | 'connecting_webrtc' | 'configuring' | 'ready' | 'error';
 
 export interface ConnectionRetryConfig {
-  maxRetries?: number | undefined;
-  baseDelayMs?: number | undefined;
-  maxDelayMs?: number | undefined;
+  maxRetries?: number;
+  baseDelayMs?: number;
+  maxDelayMs?: number;
 }
 
 export interface UseConnectionStateOptions {

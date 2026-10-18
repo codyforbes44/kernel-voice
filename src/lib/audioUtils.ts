@@ -10,7 +10,7 @@ export function floatTo16BitPCM(float32Array: Float32Array): ArrayBuffer {
   const view = new DataView(buffer);
   
   for (let i = 0; i < float32Array.length; i++) {
-    const s = Math.max(-1, Math.min(1, float32Array[i]));
+    const s = Math.max(-1, Math.min(1, float32Array[i]!));
     view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
   }
   
@@ -86,7 +86,7 @@ export function arrayBufferToBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
   let binary = '';
   for (let i = 0; i < bytes.byteLength; i++) {
-    binary += String.fromCharCode(bytes[i]);
+    binary += String.fromCharCode(bytes[i]!);
   }
   return btoa(binary);
 }
@@ -121,7 +121,7 @@ export function resampleAudio(
     const srcIndexCeil = Math.min(srcIndexFloor + 1, inputData.length - 1);
     const fraction = srcIndex - srcIndexFloor;
     
-    output[i] = inputData[srcIndexFloor] * (1 - fraction) + inputData[srcIndexCeil] * fraction;
+    output[i] = inputData[srcIndexFloor]! * (1 - fraction) + inputData[srcIndexCeil]! * fraction;
   }
   
   return output;

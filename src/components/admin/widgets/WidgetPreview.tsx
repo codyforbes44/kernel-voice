@@ -47,7 +47,7 @@ function PreviewAudioBars({ color, isActive, style = 'bars' }: { color: string; 
   }
 
   if (style === 'wave') {
-    const points = Array.from({ length: 20 }, (_, i) => `${i * 2},${8 + Math.sin(phase + i * 0.5) * levels[i % 5] * 6}`).join(' ');
+    const points = Array.from({ length: 20 }, (_, i) => `${i * 2},${8 + Math.sin(phase + i * 0.5) * (levels[i % 5] ?? 0) * 6}`).join(' ');
     return <svg width="40" height="16" className="overflow-visible"><polyline points={points} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" /></svg>;
   }
 

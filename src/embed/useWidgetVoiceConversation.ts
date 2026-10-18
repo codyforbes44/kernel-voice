@@ -225,8 +225,8 @@ export function useWidgetVoiceConversation({
       let final = '';
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const r = event.results[i]!;
-        if (r.isFinal) final += r[0].transcript;
-        else interim += r[0].transcript;
+        if (r.isFinal) final += r[0]?.transcript ?? "";
+        else interim += r[0]?.transcript ?? "";
       }
       if (final) transcriptRef.current += final;
       setPartialTranscript(transcriptRef.current + interim);

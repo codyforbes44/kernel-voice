@@ -57,6 +57,7 @@ export function LiveTranscripts({ transcripts, isConnected, isSpeaking, isThinki
     if (!sentinel) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (!entry) return;
         setIsAtBottom(entry.isIntersecting);
         setShowScrollBtn(!entry.isIntersecting && transcripts.length > 3);
       },

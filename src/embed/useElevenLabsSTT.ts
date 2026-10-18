@@ -88,7 +88,7 @@ export function useElevenLabsSTT({
   const float32ToInt16 = (float32Array: Float32Array): Int16Array => {
     const int16Array = new Int16Array(float32Array.length);
     for (let i = 0; i < float32Array.length; i++) {
-      const s = Math.max(-1, Math.min(1, float32Array[i]));
+      const s = Math.max(-1, Math.min(1, float32Array[i]!));
       int16Array[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
     }
     return int16Array;
@@ -109,7 +109,7 @@ export function useElevenLabsSTT({
       const srcIndexFloor = Math.floor(srcIndex);
       const srcIndexCeil = Math.min(srcIndexFloor + 1, audioData.length - 1);
       const t = srcIndex - srcIndexFloor;
-      result[i] = audioData[srcIndexFloor] * (1 - t) + audioData[srcIndexCeil] * t;
+      result[i] = audioData[srcIndexFloor]! * (1 - t) + audioData[srcIndexCeil]! * t;
     }
     
     return result;
@@ -194,7 +194,7 @@ export function useElevenLabsSTT({
           const uint8Array = new Uint8Array(pcm16.buffer);
           let binary = '';
           for (let i = 0; i < uint8Array.length; i++) {
-            binary += String.fromCharCode(uint8Array[i]);
+            binary += String.fromCharCode(uint8Array[i]!);
           }
           const base64Audio = btoa(binary);
           

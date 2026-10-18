@@ -252,7 +252,7 @@ export const VoiceControlPanel = ({
             </button>
             <Slider
               value={[volume * 100]}
-              onValueChange={([v]) => onVolumeChange(v / 100)}
+              onValueChange={([v]) => onVolumeChange((v ?? 0) / 100)}
               max={100}
               step={1}
               className="flex-1"

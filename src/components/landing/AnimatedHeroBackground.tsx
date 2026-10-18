@@ -527,7 +527,7 @@ export const AnimatedHeroBackground = () => {
 
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
-        isVisible = entry.isIntersecting;
+        isVisible = entry?.isIntersecting ?? false;
         if (isVisible && isTabVisible && !reduceMotion) start();
         else stop();
       },
@@ -545,7 +545,8 @@ export const AnimatedHeroBackground = () => {
     if (reduceMotion) {
       // Seed one ring so the static frame includes a propagation circle.
       spawnRing();
-      rings[0].life = rings[0].ttl * 0.4;
+      const firstRing = rings[0];
+      if (firstRing) firstRing.life = firstRing.ttl * 0.4;
       renderFrame(performance.now());
     } else {
       start();

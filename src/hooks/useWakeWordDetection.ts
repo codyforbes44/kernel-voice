@@ -126,7 +126,7 @@ export function useWakeWordDetection({
       const results = event.results;
       
       for (let i = event.resultIndex; i < results.length; i++) {
-        const transcript = results[i][0].transcript.toLowerCase().trim();
+        const transcript = (results[i]?.[0]?.transcript ?? "").toLowerCase().trim();
         setLastHeard(transcript);
         
         // Check if any wake word is detected

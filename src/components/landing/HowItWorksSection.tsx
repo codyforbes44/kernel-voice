@@ -48,10 +48,10 @@ export const HowItWorksSection = () => {
   const handleKey = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      setMode(tabs[(idx + 1) % tabs.length].id);
+      setMode(tabs[(idx + 1) % tabs.length]!.id);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      setMode(tabs[(idx - 1 + tabs.length) % tabs.length].id);
+      setMode(tabs[(idx - 1 + tabs.length) % tabs.length]!.id);
     }
   };
 
