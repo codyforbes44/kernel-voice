@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,118 +10,88 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Light Theme - Kernel Cyan Brand (Optimized for reduced eye strain) */
-    --background: 210 20% 99%;
-    --foreground: 222 47% 11%;
-
+    --background: 205 30% 97%;
+    --foreground: 210 45% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
+    --card-foreground: 210 45% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    --primary: 180 100% 45%;
-    --primary-foreground: 0 0% 0%;
-    --primary-glow: 180 100% 55%;
-    --gold: 45 93% 55%;
-
-    --secondary: 195 100% 50%;
-    --secondary-foreground: 0 0% 0%;
-
-    --muted: 210 25% 96%;
-    --muted-foreground: 215 20% 40%;
-
-    --accent: 195 100% 50%;
-    --accent-foreground: 0 0% 0%;
-
-    --destructive: 0 84% 60%;
+    --popover-foreground: 210 45% 8%;
+    --primary: 188 80% 38%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 188 80% 48%;
+    --gold: 188 80% 38%;
+    --secondary: 205 25% 92%;
+    --secondary-foreground: 210 45% 8%;
+    --muted: 205 25% 93%;
+    --muted-foreground: 205 15% 38%;
+    --accent: 188 50% 92%;
+    --accent-foreground: 188 80% 22%;
+    --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 214 25% 88%;
-    --input: 214 25% 91%;
-    --ring: 180 100% 45%;
-
-    --radius: 0.75rem;
-
-    --sidebar-background: 210 20% 98%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 180 100% 45%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 210 25% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 25% 88%;
-    --sidebar-ring: 180 100% 45%;
-
-    /* Light mode gradients */
+    --border: 205 22% 86%;
+    --input: 205 22% 86%;
+    --ring: 188 80% 38%;
+    --radius: 0.5rem;
+    --sidebar-background: 205 30% 96%;
+    --sidebar-foreground: 210 45% 8%;
+    --sidebar-primary: 188 80% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 205 25% 92%;
+    --sidebar-accent-foreground: 210 45% 8%;
+    --sidebar-border: 205 22% 86%;
+    --sidebar-ring: 188 80% 38%;
+    --grid-line: 205 30% 40% / 0.08;
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-accent: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    --gradient-hero: linear-gradient(180deg, hsl(210 20% 99%) 0%, hsl(180 15% 97%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 10% 99%) 100%);
-
-    /* Enhanced shadows for light mode */
-    --shadow-glow: 0 4px 20px hsl(var(--primary) / 0.12), 0 0 40px hsl(var(--primary) / 0.08);
-    --shadow-accent-glow: 0 4px 20px hsl(var(--secondary) / 0.15);
-    --shadow-card: 0 2px 8px hsl(220 20% 20% / 0.06), 0 8px 24px hsl(220 20% 20% / 0.04);
-    --shadow-subtle: 0 1px 3px hsl(220 20% 20% / 0.08);
-    --shadow-border-glow: inset 0 0 0 1px hsl(var(--primary) / 0.08);
-
-    /* Animations */
+    --gradient-accent: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-hero: radial-gradient(ellipse 60% 50% at 50% 0%, hsl(var(--primary) / 0.12), transparent 70%);
+    --gradient-card: linear-gradient(180deg, hsl(var(--card)), hsl(var(--card)));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(var(--primary) / 0.1) 0%, transparent 70%);
+    --shadow-glow: 0 1px 2px hsl(210 45% 8% / 0.06);
+    --shadow-accent-glow: 0 1px 2px hsl(210 45% 8% / 0.06);
+    --shadow-card: 0 1px 2px hsl(210 45% 8% / 0.05), 0 4px 16px hsl(210 45% 8% / 0.04);
+    --shadow-subtle: 0 1px 2px hsl(210 45% 8% / 0.06);
+    --shadow-border-glow: inset 0 0 0 1px hsl(var(--border));
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
-    /* OLED-Optimized Dark Theme - True Black for OLED displays */
-    --background: 0 0% 0%;
-    --foreground: 210 20% 92%;
-
-    --card: 0 0% 2%;
-    --card-foreground: 210 20% 92%;
-
-    --popover: 0 0% 2%;
-    --popover-foreground: 210 20% 92%;
-
-    --primary: 180 100% 50%;
-    --primary-foreground: 0 0% 0%;
-    --primary-glow: 180 100% 65%;
-    --gold: 45 93% 58%;
-
-    --secondary: 195 100% 60%;
-    --secondary-foreground: 0 0% 0%;
-
-    --muted: 0 0% 5%;
-    --muted-foreground: 210 15% 55%;
-
-    --accent: 195 100% 55%;
-    --accent-foreground: 0 0% 0%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 20% 92%;
-
-    --border: 0 0% 8%;
-    --input: 0 0% 6%;
-    --ring: 180 100% 50%;
-
-    --sidebar-background: 0 0% 0%;
-    --sidebar-foreground: 210 20% 92%;
-    --sidebar-primary: 180 100% 50%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 0 0% 5%;
-    --sidebar-accent-foreground: 210 20% 92%;
-    --sidebar-border: 0 0% 8%;
-    --sidebar-ring: 180 100% 50%;
-
-    /* OLED-optimized gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-accent: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0%) 0%, hsl(180 15% 3%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 3%) 0%, hsl(0 0% 1%) 100%);
-    --gradient-glow: radial-gradient(ellipse at center, hsl(var(--primary) / 0.15) 0%, transparent 70%);
-
-    /* Enhanced glow shadows for OLED */
-    --shadow-glow: 0 0 30px hsl(var(--primary) / 0.4), 0 0 60px hsl(var(--primary) / 0.2);
-    --shadow-accent-glow: 0 0 30px hsl(var(--secondary) / 0.35), 0 0 60px hsl(var(--secondary) / 0.15);
-    --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.5), 0 0 40px hsl(var(--primary) / 0.08);
-    --shadow-border-glow: inset 0 0 0 1px hsl(var(--primary) / 0.1);
+    --background: 210 50% 4%;
+    --foreground: 205 25% 93%;
+    --card: 210 40% 7%;
+    --card-foreground: 205 25% 93%;
+    --popover: 210 40% 7%;
+    --popover-foreground: 205 25% 93%;
+    --primary: 188 80% 45%;
+    --primary-foreground: 210 50% 6%;
+    --primary-glow: 188 75% 58%;
+    --gold: 188 80% 45%;
+    --secondary: 210 35% 10%;
+    --secondary-foreground: 205 25% 93%;
+    --muted: 210 35% 9%;
+    --muted-foreground: 205 12% 65%;
+    --accent: 200 35% 12%;
+    --accent-foreground: 205 25% 93%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 205 25% 93%;
+    --border: 205 35% 13%;
+    --input: 205 35% 13%;
+    --ring: 188 80% 45%;
+    --sidebar-background: 210 50% 4%;
+    --sidebar-foreground: 205 25% 93%;
+    --sidebar-primary: 188 80% 45%;
+    --sidebar-primary-foreground: 210 50% 6%;
+    --sidebar-accent: 210 35% 10%;
+    --sidebar-accent-foreground: 205 25% 93%;
+    --sidebar-border: 205 35% 13%;
+    --sidebar-ring: 188 80% 45%;
+    --grid-line: 195 40% 50% / 0.07;
+    --gradient-hero: radial-gradient(ellipse 55% 50% at 50% 0%, hsl(var(--primary) / 0.16), transparent 70%);
+    --gradient-card: linear-gradient(180deg, hsl(var(--card)), hsl(var(--card)));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(var(--primary) / 0.12) 0%, transparent 70%);
+    --shadow-glow: 0 0 24px hsl(var(--primary) / 0.15);
+    --shadow-accent-glow: 0 0 24px hsl(var(--primary) / 0.12);
+    --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.4), 0 8px 24px hsl(0 0% 0% / 0.3);
+    --shadow-border-glow: inset 0 0 0 1px hsl(var(--border));
   }
 }
 
@@ -169,6 +139,17 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.3em] text-primary;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 108px 108px;
+  }
+  .bg-hero-glow { background-image: var(--gradient-hero); }
+
   .text-gradient {
     @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
   }
@@ -187,7 +168,7 @@ All colors MUST be HSL.
   }
 
   .glow-subtle {
-    box-shadow: 0 0 20px hsl(var(--primary) / 0.15);
+    box-shadow: var(--shadow-subtle, none);
   }
 
   .glow-hover:hover {
