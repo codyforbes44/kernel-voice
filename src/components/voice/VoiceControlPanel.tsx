@@ -154,7 +154,7 @@ export const VoiceControlPanel = ({
         <motion.div
           className="relative cursor-pointer"
           onClick={handleOrbClick}
-          whileTap={isMobile ? { scale: 0.95 } : undefined}
+          {...(isMobile && { whileTap: { scale: 0.95 } })}
         >
           {/* Outer glow ring */}
           <motion.div
