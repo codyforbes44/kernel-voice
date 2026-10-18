@@ -54,5 +54,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [buildWidgetPlugin()],
+    // react-helmet-async ships CJS as "main"; bundle it for SSR so named exports resolve.
+    ssr: { noExternal: ["react-helmet-async"] },
   },
 });
