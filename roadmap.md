@@ -1,8 +1,8 @@
 # Google Search Console setup
 - [x] Confirm linked Google account access and inspect verified properties.
 - [x] Confirm published sitemap contains six URLs on https://voice.3bi.io.
-- [ ] Publish Google verification tag with user approval and confirm it in live root HTML.
-- [ ] Verify ownership, add the site to Search Console, and submit its sitemap.
+- [x] Publish Google verification tag with user approval and confirm it in live root HTML.
+- [x] Verify ownership, add https://voice.3bi.io/ to Search Console with siteOwner access, and submit its sitemap successfully.
 
 # Anthropic key migration
 - [x] Identify direct Anthropic-key calls: reasoning endpoint and widget chat.
