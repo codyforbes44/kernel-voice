@@ -8,11 +8,11 @@ import { toast } from 'sonner';
  * - Renders a fixed bottom-center badge while offline (above safe-area).
  */
 export const OfflineIndicator = () => {
-  const [online, setOnline] = useState<boolean>(() =>
-    typeof navigator !== 'undefined' ? navigator.onLine : true
-  );
+  // Start "online" so server and first client render match; read the real status after mount.
+  const [online, setOnline] = useState(true);
 
   useEffect(() => {
+    setOnline(navigator.onLine !== false);
     const handleOnline = () => {
       setOnline(true);
       toast.success("You're back online");
