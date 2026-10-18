@@ -18,6 +18,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SubscriptionSuccessRouteImport } from './routes/subscription-success'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VoiceAssistantGuideRouteImport } from './routes/voice-assistant-guide'
 import { Route as WidgetsRouteImport } from './routes/widgets'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAuditLogsRouteImport } from './routes/admin/audit-logs'
@@ -71,6 +72,11 @@ const SubscriptionSuccessRoute = SubscriptionSuccessRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoiceAssistantGuideRoute = VoiceAssistantGuideRouteImport.update({
+  id: '/voice-assistant-guide',
+  path: '/voice-assistant-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WidgetsRoute = WidgetsRouteImport.update({
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/subscription-success': typeof SubscriptionSuccessRoute
   '/terms': typeof TermsRoute
+  '/voice-assistant-guide': typeof VoiceAssistantGuideRoute
   '/widgets': typeof WidgetsRoute
   '/admin/audit-logs': typeof AdminAuditLogsRoute
   '/admin/conversations': typeof AdminConversationsRoute
@@ -149,6 +156,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/subscription-success': typeof SubscriptionSuccessRoute
   '/terms': typeof TermsRoute
+  '/voice-assistant-guide': typeof VoiceAssistantGuideRoute
   '/widgets': typeof WidgetsRoute
   '/admin/audit-logs': typeof AdminAuditLogsRoute
   '/admin/conversations': typeof AdminConversationsRoute
@@ -170,6 +178,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/subscription-success': typeof SubscriptionSuccessRoute
   '/terms': typeof TermsRoute
+  '/voice-assistant-guide': typeof VoiceAssistantGuideRoute
   '/widgets': typeof WidgetsRoute
   '/admin/audit-logs': typeof AdminAuditLogsRoute
   '/admin/conversations': typeof AdminConversationsRoute
@@ -192,6 +201,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/subscription-success'
     | '/terms'
+    | '/voice-assistant-guide'
     | '/widgets'
     | '/admin/audit-logs'
     | '/admin/conversations'
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/subscription-success'
     | '/terms'
+    | '/voice-assistant-guide'
     | '/widgets'
     | '/admin/audit-logs'
     | '/admin/conversations'
@@ -232,6 +243,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/subscription-success'
     | '/terms'
+    | '/voice-assistant-guide'
     | '/widgets'
     | '/admin/audit-logs'
     | '/admin/conversations'
@@ -253,6 +265,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   SubscriptionSuccessRoute: typeof SubscriptionSuccessRoute
   TermsRoute: typeof TermsRoute
+  VoiceAssistantGuideRoute: typeof VoiceAssistantGuideRoute
   WidgetsRoute: typeof WidgetsRoute
   AdminAuditLogsRoute: typeof AdminAuditLogsRoute
   AdminConversationsRoute: typeof AdminConversationsRoute
@@ -327,6 +340,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/voice-assistant-guide': {
+      id: '/voice-assistant-guide'
+      path: '/voice-assistant-guide'
+      fullPath: '/voice-assistant-guide'
+      preLoaderRoute: typeof VoiceAssistantGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/widgets': {
@@ -405,6 +425,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   SubscriptionSuccessRoute: SubscriptionSuccessRoute,
   TermsRoute: TermsRoute,
+  VoiceAssistantGuideRoute: VoiceAssistantGuideRoute,
   WidgetsRoute: WidgetsRoute,
   AdminAuditLogsRoute: AdminAuditLogsRoute,
   AdminConversationsRoute: AdminConversationsRoute,
