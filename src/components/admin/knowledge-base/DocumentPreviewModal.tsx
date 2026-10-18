@@ -17,12 +17,12 @@ interface Document {
   id: string;
   filename: string;
   original_filename: string;
-  status: string;
-  chunk_count: number;
-  file_size: number;
+  status: string | null;
+  chunk_count: number | null;
+  file_size: number | null;
   content: string | null;
-  tags: string[];
-  created_at: string;
+  tags: string[] | null;
+  created_at: string | null;
 }
 
 interface DocumentPreviewModalProps {
