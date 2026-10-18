@@ -112,9 +112,9 @@ export function WidgetPreview({
         setTimeout(() => setShowVoiceMode(false), 4000);
       }, 12000);
       return () => { clearTimeout(t); clearTimeout(t2); clearInterval(interval); };
-    } else {
-      setShowVoiceMode(false);
     }
+    setShowVoiceMode(false);
+    return undefined;
   }, [enableVoiceConversation]);
 
   return (
