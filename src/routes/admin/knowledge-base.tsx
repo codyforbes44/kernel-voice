@@ -5,7 +5,7 @@ import { RouteErrorBoundary } from "@/components/shared/RouteErrorBoundary";
 import { ProtectedRoute } from "@/components/layout/ProtectedRoute";
 
 export const Route = createFileRoute("/admin/knowledge-base")({
-  head: () => pageHead({ title: "Admin · Knowledge Base", path: "/admin/knowledge-base", noIndex: true }),
+  head: () => pageHead({ title: "Admin · Knowledge Base", description: "Manage Voice by 3BI assistant knowledge.", path: "/admin/knowledge-base", noIndex: true }),
   component: () => (
     <ProtectedRoute>
       <RouteErrorBoundary routeName="Knowledge Base">
