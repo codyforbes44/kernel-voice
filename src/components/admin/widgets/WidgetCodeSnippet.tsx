@@ -41,8 +41,8 @@ export function WidgetCodeSnippet({ widget, open, onClose }: WidgetCodeSnippetPr
   window.KernelConfig = {
     apiKey: '${widget.api_key}',
     brandName: '${config.brandName || widget.name}',
-    brandColor: '${config.brandColor || '#00CED1'}',
-    accentColor: '${config.accentColor || '#00B4D8'}',
+    brandColor: '${config.brandColor || '#17B8D0'}',
+    accentColor: '${config.accentColor || '#0EA5C4'}',
     greeting: '${config.greeting || 'Hi! How can I help you today?'}',
     position: '${config.position || 'bottom-right'}'${config.brandLogo ? `,
     brandLogo: '${config.brandLogo}'` : ''}${enableVoice ? `,
@@ -83,7 +83,7 @@ function App() {
     window.KernelConfig = {
       apiKey: '${widget.api_key}',
       brandName: '${config.brandName || widget.name}',
-      brandColor: '${config.brandColor || '#00CED1'}',
+      brandColor: '${config.brandColor || '#17B8D0'}',
       position: '${config.position || 'bottom-right'}'${enableVoice ? `,
       enableVoice: true,
       voiceProvider: '${voiceProvider}'` : ''}${enableTTS ? `,

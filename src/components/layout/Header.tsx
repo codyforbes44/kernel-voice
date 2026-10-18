@@ -18,7 +18,7 @@ export const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <a href="#main-content" className="skip-to-content">Skip to content</a>
       <div className="container mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex h-12 sm:h-14 items-center justify-between gap-2">
@@ -30,7 +30,7 @@ export const Header = () => {
             aria-label="ƷBI home"
           >
             <BrandLogo size="sm" />
-            <span className="font-bold text-base sm:text-lg hidden sm:inline-block">ƷBI</span>
+            <span className="font-display font-semibold text-base sm:text-lg tracking-tight hidden sm:inline-block">ƷBI</span>
           </Link>
 
           {/* Right Section */}

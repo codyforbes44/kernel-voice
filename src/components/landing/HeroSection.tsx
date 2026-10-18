@@ -36,8 +36,9 @@ export const HeroSection = () => {
   return (
     <section ref={sectionRef} className="relative overflow-hidden" aria-labelledby="hero-heading">
       <motion.div className="absolute inset-0" style={{ y: bgY }} aria-hidden="true">
-        <AnimatedHeroBackground />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.15),transparent_50%)]" />
+        <div className="absolute inset-0 bg-grid" />
+        <div className="absolute inset-0 bg-hero-glow" />
+        <div className="absolute inset-0 opacity-40"><AnimatedHeroBackground /></div>
       </motion.div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 md:pt-24 md:pb-32 relative">
@@ -51,7 +52,7 @@ export const HeroSection = () => {
         >
           {/* Eyebrow */}
           <motion.div variants={fadeUp} transition={{ duration: 0.6 }}>
-            <span className="inline-block px-3 py-1 rounded-full border border-border bg-card/60 backdrop-blur text-xs font-medium text-muted-foreground mb-5 sm:mb-6">
+            <span className="eyebrow inline-block mb-5 sm:mb-6">
               Voice AI for everyone — and every product
             </span>
           </motion.div>
@@ -63,7 +64,7 @@ export const HeroSection = () => {
             variants={fadeUp}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-gradient">Talk to ƷBI.</span>
+            <span className="text-primary">Talk to ƷBI.</span>
             <br />
             <span className="text-foreground">Or build with it.</span>
           </motion.h1>

@@ -28,7 +28,7 @@ interface AnalyticsEvent {
   created_at: string;
 }
 
-const COLORS = ['#00CED1', '#00B4D8', '#0077B6', '#023E8A'];
+const COLORS = ['#17B8D0', '#0EA5C4', '#0077B6', '#023E8A'];
 
 function computeAdvancedStats(analytics: AnalyticsEvent[]) {
   const sessions = new Map<string, AnalyticsEvent[]>();
@@ -224,8 +224,8 @@ export function WidgetAnalytics({ widget, open, onClose }: WidgetAnalyticsProps)
                         <XAxis dataKey="date" fontSize={12} />
                         <YAxis fontSize={12} />
                         <Tooltip />
-                        <Bar dataKey="messages" fill="#00CED1" name="Messages" />
-                        <Bar dataKey="sessions" fill="#00B4D8" name="Sessions" />
+                        <Bar dataKey="messages" fill="#17B8D0" name="Messages" />
+                        <Bar dataKey="sessions" fill="#0EA5C4" name="Sessions" />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
