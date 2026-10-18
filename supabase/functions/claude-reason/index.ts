@@ -15,23 +15,24 @@ Deno.serve(async (req) => {
       throw new Error('Prompt is required');
     }
 
-    const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY');
-    if (!ANTHROPIC_API_KEY) {
-      throw new Error('Anthropic service not configured');
+    const lovableKey = Deno.env.get('LOVABLE_API_KEY');
+    if (!lovableKey) {
+      throw new Error('Lovable AI is not configured');
     }
 
-    console.log('Claude reasoning request:', prompt.slice(0, 80));
-
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const response = await fetch('https://ai.gateway.lovable.dev/v1/messages', {
       method: 'POST',
+      signal: req.signal,
       headers: {
-        'x-api-key': ANTHROPIC_API_KEY,
+        Authorization: `Bearer ${lovableKey}`,
+        'X-Lovable-AIG-SDK': 'fetch',
         'anthropic-version': '2023-06-01',
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1024,
+        model: 'anthropic/claude-sonnet-5',
+        // Messages requires a budget; leave room for the upgraded model's answer.
+        max_tokens: 16000,
         stream: true,
         system: 'You are a precise reasoning assistant. Think step-by-step. Keep final answers concise (3-5 sentences max) but show your reasoning clearly.',
         messages: [{ role: 'user', content: prompt }],
@@ -39,19 +40,28 @@ Deno.serve(async (req) => {
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error('Anthropic API error:', response.status, errorText);
-      if (response.status === 429) {
-        return new Response(JSON.stringify({ error: 'Rate limit exceeded. Try again shortly.' }), {
-          status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
-      throw new Error(`Anthropic error: ${response.status}`);
+      const data = await response.json().catch(() => ({}));
+      const message = data.message || data.error?.message || 'Lovable AI request failed.';
+      return new Response(JSON.stringify({ error: message }), {
+        status: response.status,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json',
+          ...(response.headers.get('Retry-After') ? { 'Retry-After': response.headers.get('Retry-After') || '' } : {}),
+        },
+      });
     }
 
-    // Stream the SSE response back
+    // Keep native Messages events and only expose gateway correlation headers.
+    const headers = new Headers({ ...corsHeaders, 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform' });
+    const exposed: string[] = [];
+    response.headers.forEach((value, name) => {
+      if (name.toLowerCase().startsWith('x-lovable-aig-')) {
+        headers.set(name, value);
+        exposed.push(name);
+      }
+    });
+    if (exposed.length) headers.set('Access-Control-Expose-Headers', exposed.join(', '));
     return new Response(response.body, {
-      headers: { ...corsHeaders, 'Content-Type': 'text/event-stream' },
+      headers,
     });
 
   } catch (error) {
@@ -59,7 +69,7 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({
       error: error instanceof Error ? error.message : 'Unknown error',
     }), {
-      status: 500,
+      status: req.signal.aborted ? 499 : 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }
