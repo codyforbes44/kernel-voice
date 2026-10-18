@@ -1,7 +1,7 @@
 # Anthropic key migration
 - [x] Identify direct Anthropic-key calls: reasoning endpoint and widget chat.
 - [x] Verify Lovable AI key is configured and inspect the authenticated model catalog.
-- [ ] Migrate both calls and verify deployed responses — blocked: existing Claude Sonnet 4 model is absent from Lovable AI's catalog; user must choose a supported replacement.
+- [ ] Migrate both calls to the user-selected Claude Sonnet 5 and verify deployed responses.
 - [ ] Remove ANTHROPIC_API_KEY only after both replacements are deployed, tested, and no dependencies remain.
 
 # Contact and brand alignment

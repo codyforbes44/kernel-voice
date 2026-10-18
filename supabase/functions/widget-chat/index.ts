@@ -132,10 +132,11 @@ Deno.serve(async (req) => {
   cleanupRateLimitStore();
 
   try {
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseUrl = Deno.env.get('SUPABASE_URL');
+    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (!supabaseUrl || !supabaseServiceKey) throw new Error('Backend is not configured');
     const geminiKey = Deno.env.get('GEMINI_API_KEY');
-    const anthropicKey = Deno.env.get('ANTHROPIC_API_KEY');
+    const lovableKey = Deno.env.get('LOVABLE_API_KEY');
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
@@ -280,31 +281,76 @@ Deno.serve(async (req) => {
       }
     }
 
-    // Call AI API (prefer Anthropic, fallback to OpenAI)
+    // Claude through Lovable AI; retain Gemini when no gateway key is configured.
     let response: string;
+    const responseHeaders = new Headers({ ...corsHeaders, 'Content-Type': 'application/json' });
 
-    if (anthropicKey) {
-      const anthropicResponse = await fetch('https://api.anthropic.com/v1/messages', {
+    if (lovableKey) {
+      const anthropicResponse = await fetch('https://ai.gateway.lovable.dev/v1/messages', {
         method: 'POST',
+        signal: req.signal,
         headers: {
-          'x-api-key': anthropicKey,
+          Authorization: `Bearer ${lovableKey}`,
+          'X-Lovable-AIG-SDK': 'fetch',
           'anthropic-version': '2023-06-01',
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1024,
+          model: 'anthropic/claude-sonnet-5',
+          max_tokens: 16000,
+          stream: true,
           system: finalSystemPrompt + kbContext,
           messages: [{ role: 'user', content: message }],
         }),
       });
 
+      const exposed: string[] = [];
+      anthropicResponse.headers.forEach((value, name) => {
+        if (name.toLowerCase().startsWith('x-lovable-aig-')) {
+          responseHeaders.set(name, value);
+          exposed.push(name);
+        }
+      });
+      if (exposed.length) responseHeaders.set('Access-Control-Expose-Headers', exposed.join(', '));
       if (!anthropicResponse.ok) {
-        throw new Error(`Anthropic API error: ${anthropicResponse.status}`);
+        const data = await anthropicResponse.json().catch(() => ({}));
+        if (anthropicResponse.headers.get('Retry-After')) responseHeaders.set('Retry-After', anthropicResponse.headers.get('Retry-After') || '');
+        return new Response(JSON.stringify({ error: data.message || data.error?.message || 'Lovable AI request failed.' }), {
+          status: anthropicResponse.status, headers: responseHeaders,
+        });
       }
 
-      const anthropicData = await anthropicResponse.json();
-      response = anthropicData.content[0].text;
+      if (!anthropicResponse.body) throw new Error('Lovable AI returned no stream.');
+      const reader = anthropicResponse.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '', answer = '', completed = false;
+      try {
+        while (true) {
+          const chunk = await reader.read();
+          buffer += decoder.decode(chunk.value, { stream: !chunk.done });
+          buffer = buffer.replace(/\r\n/g, '\n');
+          let end: number;
+          while ((end = buffer.indexOf('\n\n')) >= 0) {
+            const frame = buffer.slice(0, end);
+            buffer = buffer.slice(end + 2);
+            const raw = frame.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trimStart()).join('\n');
+            if (!raw) continue;
+            const event = JSON.parse(raw);
+            if (event.type === 'error') throw new Error(event.error?.message || 'Lovable AI stream failed.');
+            if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta') answer += event.delta.text;
+            if (event.type === 'message_delta' && event.delta?.stop_reason === 'refusal') {
+              return new Response(JSON.stringify({ error: 'The AI declined this request.' }), { status: 422, headers: responseHeaders });
+            }
+            if (event.type === 'message_stop') completed = true;
+          }
+          if (chunk.done) break;
+        }
+        if (!completed || !answer.trim()) throw new Error('Lovable AI returned an incomplete answer.');
+        response = answer;
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
+      }
     } else if (geminiKey) {
       const geminiResponse = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`,
@@ -348,14 +394,14 @@ Deno.serve(async (req) => {
 
     return new Response(
       JSON.stringify({ response }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { headers: responseHeaders }
     );
 
   } catch (error) {
     console.error('Widget chat error:', error);
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : 'Internal server error' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { status: req.signal.aborted ? 499 : 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
 });

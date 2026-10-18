@@ -1,5 +1,7 @@
 # Project rules
 
+- Existing Claude endpoints call native Lovable AI Messages server-side; retain SSE reasoning and JSON widget contracts for external compatibility.
+
 - Customer-facing contacts and parent Organization schema come from `src/lib/brand-contact.ts`; keep parent backlinks separate from app canonicals so updates stay consistent without redirecting app navigation.
 
 - App runs on TanStack Start with file-based routes in `src/routes/`; never reintroduce `react-router-dom` or an `index.html`/`main.tsx` entry — SSR and publishing depend on this layout.
