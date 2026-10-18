@@ -89,7 +89,7 @@ export const ActivityFeed = () => {
 
         if (log.action.includes('role')) {
           type = 'role_changed';
-          description = `Role updated to ${metadata?['new_role'] || 'unknown'}`;
+          description = `Role updated to ${metadata?.['new_role'] || 'unknown'}`;
         } else if (log.action.includes('delete')) {
           type = 'item_deleted';
           description = `${log.action.replace(/_/g, ' ')}`;
