@@ -18,9 +18,9 @@ interface VoiceSettingsPanelProps {
   elevenlabsSettings: ElevenLabsSettings;
   onElevenLabsSettingsChange: (value: ElevenLabsSettings) => void;
   vapiSettings?: VAPISettings | undefined;
-  onVapiSettingsChange?: (value: VAPISettings) => void;
+  onVapiSettingsChange?: ((value: VAPISettings) => void) | undefined;
   geminiLiveSettings?: GeminiLiveSettings | undefined;
-  onGeminiLiveSettingsChange?: (value: GeminiLiveSettings) => void;
+  onGeminiLiveSettingsChange?: ((value: GeminiLiveSettings) => void) | undefined;
   systemPrompt: string;
   onSystemPromptChange: (value: string) => void;
   inputMode: InputMode;
@@ -28,7 +28,7 @@ interface VoiceSettingsPanelProps {
   isConnected: boolean;
   providerLoading: boolean;
   isAuthenticated: boolean;
-  onSaveAgent?: () => void;
+  onSaveAgent?: (() => void) | undefined;
 }
 
 export const VoiceSettingsPanel = ({

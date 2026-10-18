@@ -24,7 +24,7 @@ interface VoiceControlPanelProps {
   onClearError: () => void;
   onToggleMute: () => void;
   onVolumeChange: (volume: number) => void;
-  onResume?: () => void;
+  onResume?: (() => void) | undefined;
 }
 
 type AgentState = 'idle' | 'connecting' | 'listening' | 'talking' | 'thinking' | 'paused' | 'error';

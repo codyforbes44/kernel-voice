@@ -14,7 +14,7 @@ type CarouselProps = {
   opts?: CarouselOptions | undefined;
   plugins?: CarouselPlugin | undefined;
   orientation?: "horizontal" | "vertical" | undefined;
-  setApi?: (api: CarouselApi) => void;
+  setApi?: ((api: CarouselApi) => void) | undefined;
 };
 
 type CarouselContextProps = {

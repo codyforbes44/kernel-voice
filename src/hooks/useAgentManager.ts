@@ -15,8 +15,8 @@ interface AgentManagerDeps {
   setOpenAIVoice: (v: any) => void;
   setOpenAISettings: (s: any) => void;
   setElevenLabsSettings: (s: any) => void;
-  setVapiSettings?: (s: any) => void;
-  setGeminiLiveSettings?: (s: any) => void;
+  setVapiSettings?: ((s: any) => void) | undefined;
+  setGeminiLiveSettings?: ((s: any) => void) | undefined;
   setSystemPrompt: (s: string) => void;
 }
 

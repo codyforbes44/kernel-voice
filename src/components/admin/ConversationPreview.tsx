@@ -43,7 +43,7 @@ interface ConversationPreviewProps {
   conversationId: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onDelete?: (conversationId: string) => void;
+  onDelete?: ((conversationId: string) => void) | undefined;
 }
 
 export const ConversationPreview = ({ 
@@ -230,7 +230,7 @@ export const ConversationPreview = ({
                                 size="icon"
                                 className="h-6 w-6"
                                 onClick={() => {
-                                  const audio = new Audio(message.audio_url);
+                                  const audio = new Audio(message.audio_url ?? undefined);
                                   audio.play();
                                 }}
                               >

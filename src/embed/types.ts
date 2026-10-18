@@ -44,9 +44,9 @@ export interface KernelWidgetConfig {
   supabaseKey?: string | undefined;
 
   // Analytics callbacks
-  onConversationStart?: () => void;
-  onMessageSent?: (message: string) => void;
-  onError?: (error: Error) => void;
+  onConversationStart?: (() => void) | undefined;
+  onMessageSent?: ((message: string) => void) | undefined;
+  onError?: ((error: Error) => void) | undefined;
 }
 
 export interface WidgetMessage {

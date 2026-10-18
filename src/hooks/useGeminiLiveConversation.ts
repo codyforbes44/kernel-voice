@@ -8,11 +8,11 @@ import {
 } from '@/components/voice/voiceTypes';
 
 interface GeminiLiveConversationOptions {
-  onConnect?: () => void;
-  onDisconnect?: () => void;
-  onMessage?: (message: any) => void;
-  onError?: (error: Error) => void;
-  onTranscript?: (transcript: { role: 'user' | 'assistant'; text: string }) => void;
+  onConnect?: (() => void) | undefined;
+  onDisconnect?: (() => void) | undefined;
+  onMessage?: ((message: any) => void) | undefined;
+  onError?: ((error: Error) => void) | undefined;
+  onTranscript?: ((transcript: { role: 'user' | 'assistant'; text: string }) => void) | undefined;
   clientTools?: Record<string, (params: any) => Promise<string>>;
   settings?: GeminiLiveSettings | undefined;
   systemPrompt?: string | undefined;

@@ -26,7 +26,7 @@ interface Conversation {
 interface ConversationHistoryProps {
   currentConversationId: string | null;
   onSelectConversation: (id: string) => void;
-  onConversationCreated?: () => void;
+  onConversationCreated?: (() => void) | undefined;
 }
 
 function relativeTimeShort(dateStr: string): string {

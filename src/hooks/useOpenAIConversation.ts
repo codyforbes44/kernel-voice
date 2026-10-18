@@ -12,11 +12,11 @@ import { getVoiceToolsConfig } from '@/lib/voiceToolDefinitions';
 export type { OpenAIVoice } from '@/components/voice/voiceTypes';
 
 interface OpenAIConversationOptions {
-  onConnect?: () => void;
-  onDisconnect?: () => void;
-  onMessage?: (message: OpenAIMessage) => void;
-  onError?: (error: Error) => void;
-  onTranscript?: (transcript: { role: 'user' | 'assistant'; text: string }) => void;
+  onConnect?: (() => void) | undefined;
+  onDisconnect?: (() => void) | undefined;
+  onMessage?: ((message: OpenAIMessage) => void) | undefined;
+  onError?: ((error: Error) => void) | undefined;
+  onTranscript?: ((transcript: { role: 'user' | 'assistant'; text: string }) => void) | undefined;
   clientTools?: Record<string, (params: any) => Promise<string>>;
   voice?: OpenAIVoice | undefined;
   instructions?: string | undefined;

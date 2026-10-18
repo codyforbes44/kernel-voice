@@ -39,7 +39,7 @@ interface UseWidgetVoiceConversationOptions {
   ttsVoiceId?: string | undefined;
   autoListen?: boolean | undefined;
   onMessage: (message: WidgetMessage) => void;
-  onError?: (error: string) => void;
+  onError?: ((error: string) => void) | undefined;
 }
 
 interface UseWidgetVoiceConversationReturn {

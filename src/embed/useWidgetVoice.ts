@@ -49,7 +49,7 @@ function getSpeechRecognition(): (new () => SpeechRecognitionInstance) | null {
 
 interface UseWidgetVoiceOptions {
   onTranscript: (text: string) => void;
-  onError?: (error: string) => void;
+  onError?: ((error: string) => void) | undefined;
 }
 
 interface UseWidgetVoiceReturn {

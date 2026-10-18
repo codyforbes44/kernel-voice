@@ -5,7 +5,7 @@ type LovableErrorOptions = {
 };
 
 type LovableEvents = {
-  track?: (event: string, properties?: Record<string, unknown>) => string | null;
+  track?: ((event: string, properties?: Record<string, unknown>) => string | null) | undefined;
   captureException?: (
     error: unknown,
     context?: Record<string, unknown> | undefined,

@@ -175,7 +175,7 @@ export default function AdminDashboard() {
                           </p>
                         </div>
                         <Badge variant="secondary" className="text-xs">
-                          {format(new Date(user.created_at), 'MMM d')}
+                          {(user.created_at ? format(new Date(user.created_at), 'MMM d') : '—')}
                         </Badge>
                       </div>
                     ))

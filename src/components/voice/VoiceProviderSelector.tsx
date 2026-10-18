@@ -56,9 +56,9 @@ interface VoiceProviderSelectorProps {
   elevenlabsSettings: ElevenLabsSettings;
   onElevenLabsSettingsChange: (settings: ElevenLabsSettings) => void;
   vapiSettings?: VAPISettings | undefined;
-  onVapiSettingsChange?: (settings: VAPISettings) => void;
+  onVapiSettingsChange?: ((settings: VAPISettings) => void) | undefined;
   geminiLiveSettings?: GeminiLiveSettings | undefined;
-  onGeminiLiveSettingsChange?: (settings: GeminiLiveSettings) => void;
+  onGeminiLiveSettingsChange?: ((settings: GeminiLiveSettings) => void) | undefined;
   systemPrompt: string;
   onSystemPromptChange: (prompt: string) => void;
   disabled?: boolean | undefined;

@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/select';
 
 interface MicSelectorProps {
-  onDeviceChange?: (deviceId: string) => void;
+  onDeviceChange?: ((deviceId: string) => void) | undefined;
   disabled?: boolean | undefined;
   className?: string | undefined;
 }

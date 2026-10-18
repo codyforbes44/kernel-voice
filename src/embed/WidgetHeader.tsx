@@ -6,7 +6,7 @@ interface WidgetHeaderProps {
   onClose: () => void;
   onMinimize: () => void;
   voiceMode?: boolean | undefined;
-  onToggleVoiceMode?: () => void;
+  onToggleVoiceMode?: (() => void) | undefined;
   showVoiceToggle?: boolean | undefined;
 }
 

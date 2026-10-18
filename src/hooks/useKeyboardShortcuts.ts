@@ -1,9 +1,9 @@
 import { useEffect, useCallback } from 'react';
 
 export interface KeyboardShortcutOptions {
-  onMuteToggle?: () => void;
-  onEndConversation?: () => void;
-  onStartConversation?: () => void;
+  onMuteToggle?: (() => void) | undefined;
+  onEndConversation?: (() => void) | undefined;
+  onStartConversation?: (() => void) | undefined;
   isConnected?: boolean | undefined;
   isReady?: boolean | undefined;
   enabled?: boolean | undefined;

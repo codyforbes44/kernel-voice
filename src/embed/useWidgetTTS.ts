@@ -4,7 +4,7 @@ interface UseWidgetTTSOptions {
   supabaseUrl: string;
   supabaseKey: string;
   voiceId?: string | undefined;
-  onError?: (error: string) => void;
+  onError?: ((error: string) => void) | undefined;
 }
 
 interface UseWidgetTTSReturn {

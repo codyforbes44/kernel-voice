@@ -170,9 +170,9 @@ export const KBDocuments = () => {
                 filteredDocuments.map((doc) => (
                   <TableRow key={doc.id}>
                     <TableCell className="font-medium">{doc.filename}</TableCell>
-                    <TableCell>{getStatusBadge(doc.status)}</TableCell>
+                    <TableCell>{getStatusBadge(doc.status ?? 'pending')}</TableCell>
                     <TableCell>{doc.chunk_count}</TableCell>
-                    <TableCell>{formatBytes(doc.file_size)}</TableCell>
+                    <TableCell>{formatBytes(doc.file_size ?? 0)}</TableCell>
                     <TableCell>
                       {doc.is_active ? (
                         <ToggleRight className="h-5 w-5 text-green-500" />
@@ -180,7 +180,7 @@ export const KBDocuments = () => {
                         <ToggleLeft className="h-5 w-5 text-muted-foreground" />
                       )}
                     </TableCell>
-                    <TableCell>{format(new Date(doc.created_at), 'MMM d, yyyy')}</TableCell>
+                    <TableCell>{(doc.created_at ? format(new Date(doc.created_at), 'MMM d, yyyy') : '—')}</TableCell>
                     <TableCell className="text-right">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -193,7 +193,7 @@ export const KBDocuments = () => {
                             <Eye className="h-4 w-4 mr-2" />
                             Preview
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => toggleActive(doc.id, doc.is_active)}>
+                          <DropdownMenuItem onClick={() => toggleActive(doc.id, doc.is_active ?? false)}>
                             {doc.is_active ? (
                               <>
                                 <ToggleLeft className="h-4 w-4 mr-2" />

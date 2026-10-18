@@ -2,8 +2,8 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 
 interface UseElevenLabsSTTOptions {
   onTranscript: (text: string) => void;
-  onPartialTranscript?: (text: string) => void;
-  onError?: (error: string) => void;
+  onPartialTranscript?: ((text: string) => void) | undefined;
+  onError?: ((error: string) => void) | undefined;
   supabaseUrl: string;
   supabaseKey: string;
 }

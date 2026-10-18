@@ -10,8 +10,8 @@ export interface ConnectionRetryConfig {
 }
 
 export interface UseConnectionStateOptions {
-  onError?: (error: Error) => void;
-  onRetry?: () => void;
+  onError?: ((error: Error) => void) | undefined;
+  onRetry?: (() => void) | undefined;
   retryConfig?: ConnectionRetryConfig | undefined;
 }
 

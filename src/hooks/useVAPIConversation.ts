@@ -9,11 +9,11 @@ import {
 } from '@/components/voice/voiceTypes';
 
 interface VAPIConversationOptions {
-  onConnect?: () => void;
-  onDisconnect?: () => void;
-  onMessage?: (message: VAPIMessage) => void;
-  onError?: (error: Error) => void;
-  onTranscript?: (transcript: { role: 'user' | 'assistant'; text: string }) => void;
+  onConnect?: (() => void) | undefined;
+  onDisconnect?: (() => void) | undefined;
+  onMessage?: ((message: VAPIMessage) => void) | undefined;
+  onError?: ((error: Error) => void) | undefined;
+  onTranscript?: ((transcript: { role: 'user' | 'assistant'; text: string }) => void) | undefined;
   clientTools?: Record<string, (params: any) => Promise<string>>;
   settings?: VAPISettings | undefined;
   systemPrompt?: string | undefined;

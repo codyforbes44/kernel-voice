@@ -3,8 +3,8 @@ import { floatTo16BitPCM, arrayBufferToBase64, resampleAudio } from '@/lib/audio
 
 export interface AudioCaptureOptions {
   targetSampleRate?: number | undefined;
-  onAudioData?: (base64Audio: string) => void;
-  onLevelChange?: (level: number) => void;
+  onAudioData?: ((base64Audio: string) => void) | undefined;
+  onLevelChange?: ((level: number) => void) | undefined;
 }
 
 export interface UseAudioCaptureReturn {

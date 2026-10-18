@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 interface Props {
   children: ReactNode;
-  onReset?: () => void;
+  onReset?: (() => void) | undefined;
 }
 
 interface State {

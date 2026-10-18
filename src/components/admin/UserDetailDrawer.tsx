@@ -57,7 +57,7 @@ interface UserDetailDrawerProps {
   userId: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onRoleChange?: (userId: string, newRole: 'admin' | 'moderator' | 'user') => Promise<void>;
+  onRoleChange?: ((userId: string, newRole: 'admin' | 'moderator' | 'user') => Promise<void>) | undefined;
   currentRole?: 'admin' | 'moderator' | 'user' | undefined;
 }
 
@@ -282,14 +282,14 @@ export const UserDetailDrawer = ({
                     <Calendar className="h-4 w-4" />
                     Joined
                   </span>
-                  <span>{format(new Date(profile.created_at), 'MMM d, yyyy')}</span>
+                  <span>{(profile.created_at ? format(new Date(profile.created_at), 'MMM d, yyyy') : '—')}</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground flex items-center gap-2">
                     <Calendar className="h-4 w-4" />
                     Last Active
                   </span>
-                  <span>{format(new Date(profile.updated_at || profile.created_at), 'MMM d, yyyy')}</span>
+                  <span>{(profile.updated_at || profile.created_at ? format(new Date((profile.updated_at || profile.created_at)!), 'MMM d, yyyy') : '—')}</span>
                 </div>
               </div>
             </div>

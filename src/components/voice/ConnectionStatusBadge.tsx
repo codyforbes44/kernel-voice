@@ -13,7 +13,7 @@ interface ConnectionStatusBadgeProps {
   provider: VoiceProvider;
   authMethod?: string | undefined;
   connectionPhase?: ConnectionPhase | undefined;
-  onRetry?: () => void;
+  onRetry?: (() => void) | undefined;
   className?: string | undefined;
 }
 

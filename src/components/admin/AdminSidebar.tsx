@@ -38,9 +38,9 @@ const navItems: NavItem[] = [
 interface AdminSidebarProps {
   collapsed: boolean;
   onCollapsedChange: (collapsed: boolean) => void;
-  onOpenCommandPalette?: () => void;
+  onOpenCommandPalette?: (() => void) | undefined;
   /** Called when a nav item is clicked (used to close mobile drawer). */
-  onNavigate?: () => void;
+  onNavigate?: (() => void) | undefined;
 }
 
 export const AdminSidebar = ({ collapsed, onCollapsedChange, onOpenCommandPalette, onNavigate }: AdminSidebarProps) => {
