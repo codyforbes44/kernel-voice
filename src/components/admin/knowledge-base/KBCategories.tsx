@@ -32,7 +32,7 @@ export const KBCategories = () => {
     name: '',
     description: '',
     icon: 'folder',
-    color: '#6366f1',
+    color: '#17B8D0',
   });
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -76,7 +76,7 @@ export const KBCategories = () => {
 
       setModalOpen(false);
       setEditCategory(null);
-      setNewCategory({ name: '', description: '', icon: 'folder', color: '#6366f1' });
+      setNewCategory({ name: '', description: '', icon: 'folder', color: '#17B8D0' });
       fetchCategories();
     } catch (error) {
       console.error('Error saving category:', error);
@@ -115,7 +115,7 @@ export const KBCategories = () => {
 
   const openNewModal = () => {
     setEditCategory(null);
-    setNewCategory({ name: '', description: '', icon: 'folder', color: '#6366f1' });
+    setNewCategory({ name: '', description: '', icon: 'folder', color: '#17B8D0' });
     setModalOpen(true);
   };
 

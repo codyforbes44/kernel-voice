@@ -30,8 +30,8 @@ export default function SubscriptionSuccess() {
         >
           <Card className="text-center">
             <CardHeader className="pb-4">
-              <div className="mx-auto mb-4 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-                <CheckCircle className="h-8 w-8 sm:h-10 sm:w-10 text-green-600" aria-hidden="true" />
+              <div className="mx-auto mb-4 h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-success/10 flex items-center justify-center">
+                <CheckCircle className="h-8 w-8 sm:h-10 sm:w-10 text-success" aria-hidden="true" />
               </div>
               <CardTitle className="text-xl sm:text-2xl font-display tracking-tight">Welcome to ƷBI Pro!</CardTitle>
               <CardDescription className="text-base sm:text-lg leading-relaxed">

@@ -368,7 +368,7 @@ export function WidgetEditor({ widget, open, onClose, onSave }: WidgetEditorProp
                     <div className="absolute bottom-2 right-2 text-xs">
                       {(() => {
                         const c = systemPrompt.length; const t = Math.ceil(c / 4);
-                        const s = c > 2000 ? 'text-destructive' : c > 1500 ? 'text-amber-500' : 'text-muted-foreground';
+                        const s = c > 2000 ? 'text-destructive' : c > 1500 ? 'text-warning' : 'text-muted-foreground';
                         return <span className={s}>{c.toLocaleString()} chars · ~{t.toLocaleString()} tokens</span>;
                       })()}
                     </div>

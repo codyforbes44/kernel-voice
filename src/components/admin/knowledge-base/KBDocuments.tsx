@@ -175,7 +175,7 @@ export const KBDocuments = () => {
                     <TableCell>{formatBytes(doc.file_size ?? 0)}</TableCell>
                     <TableCell>
                       {doc.is_active ? (
-                        <ToggleRight className="h-5 w-5 text-green-500" />
+                        <ToggleRight className="h-5 w-5 text-success" />
                       ) : (
                         <ToggleLeft className="h-5 w-5 text-muted-foreground" />
                       )}

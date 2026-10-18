@@ -28,6 +28,9 @@
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-destructive: hsl(var(--destructive));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-info: hsl(var(--info));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -95,6 +98,9 @@ All colors MUST be HSL.
     --accent: 188 50% 92%;
     --accent-foreground: 188 80% 22%;
     --destructive: 0 72% 50%;
+    --success: 160 70% 32%;
+    --warning: 38 92% 40%;
+    --info: 200 80% 40%;
     --destructive-foreground: 0 0% 100%;
     --border: 205 22% 86%;
     --input: 205 22% 86%;
@@ -140,6 +146,9 @@ All colors MUST be HSL.
     --accent: 200 35% 12%;
     --accent-foreground: 205 25% 93%;
     --destructive: 0 65% 50%;
+    --success: 160 65% 48%;
+    --warning: 40 90% 56%;
+    --info: 198 85% 60%;
     --destructive-foreground: 205 25% 93%;
     --border: 205 35% 13%;
     --input: 205 35% 13%;

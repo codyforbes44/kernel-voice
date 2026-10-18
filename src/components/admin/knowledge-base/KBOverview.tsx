@@ -83,9 +83,9 @@ export const KBOverview = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'ready': return 'text-green-500';
-      case 'processing': return 'text-yellow-500';
-      case 'error': return 'text-red-500';
+      case 'ready': return 'text-success';
+      case 'processing': return 'text-warning';
+      case 'error': return 'text-destructive';
       default: return 'text-muted-foreground';
     }
   };
