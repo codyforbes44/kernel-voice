@@ -13,14 +13,9 @@ interface SEOProps {
 /**
  * Page JSON-LD. Title, description, Open Graph and canonical tags are set per route via `pageHead()` in src/routes.
  */
-const SEO = ({ 
-  title = 'ƷBI', 
-  description = 'Premium AI assistant with real-time conversation', 
-  image = '/og-home.png',
-  url = typeof window !== 'undefined' ? window.location.href : '',
-  type = 'website',
-  keywords = ['AI voice assistant', 'voice AI', 'conversational AI'],
-  noIndex = false 
+const SEO = ({
+  description = 'Premium AI assistant with real-time conversation',
+  url = typeof window !== 'undefined' ? window.location.href : 'https://voice.3bi.io',
 }: SEOProps) => {
   return (
     <Helmet>
