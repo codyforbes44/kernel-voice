@@ -500,7 +500,7 @@ export function useVoiceAssistant(): UseVoiceAssistantReturn {
   // Detect "pause the conversation" in live transcripts
   useEffect(() => {
     if (!isConnected || isPaused || liveTranscripts.length === 0) return;
-    const last = liveTranscripts[liveTranscripts.length - 1];
+    const last = liveTranscripts[liveTranscripts.length - 1]!;
     if (last.role !== 'user') return;
     const text = last.text.toLowerCase();
     if (text.includes('pause the conversation') || text.includes('pause conversation')) {

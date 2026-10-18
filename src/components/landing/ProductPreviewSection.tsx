@@ -81,7 +81,7 @@ export const ProductPreviewSection = () => {
   const [pillFocusIndex, setPillFocusIndex] = useState(0);
   const pillRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const turn = SCRIPT[turnIndex];
+  const turn = SCRIPT[turnIndex]!;
   const meta = stateMeta[state];
 
   const isRunning = inView && !paused;

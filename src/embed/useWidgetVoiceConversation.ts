@@ -224,7 +224,7 @@ export function useWidgetVoiceConversation({
       let interim = '';
       let final = '';
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const r = event.results[i];
+        const r = event.results[i]!;
         if (r.isFinal) final += r[0].transcript;
         else interim += r[0].transcript;
       }

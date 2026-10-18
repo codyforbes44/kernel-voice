@@ -190,7 +190,7 @@ export function useWidgetVoice({
       let interimTranscript = '';
 
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const result = event.results[i];
+        const result = event.results[i]!;
         if (result.isFinal) {
           finalTranscript += result[0].transcript;
         } else {

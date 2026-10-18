@@ -60,7 +60,7 @@ export function LiveWaveformCanvas({
     const color = barColor || computedStyle.getPropertyValue('color').trim() || 'hsl(var(--primary))';
 
     for (let i = 0; i < totalBars; i++) {
-      const val = history[i];
+      const val = history[i]!;
       // Add slight sine variation for organic feel
       const variance = Math.sin(i * 0.5 + timeRef.current * 3) * 0.15 + 0.85;
       const barH = Math.max(2, val * h * 0.8 * variance);
