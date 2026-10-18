@@ -1,10 +1,15 @@
-import { defineConfig, build as viteBuild } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
-import { VitePWA } from "vite-plugin-pwa";
-import type { Plugin } from "vite";
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { build as viteBuild, type Plugin } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "node:path";
 
+// Builds the standalone embeddable chat widget (embed.js) next to the client assets.
 function buildWidgetPlugin(): Plugin {
   return {
     name: "build-widget",
@@ -12,22 +17,25 @@ function buildWidgetPlugin(): Plugin {
     closeBundle: {
       sequential: true,
       async handler() {
+        const env = (this as { environment?: { name: string; config: { build: { outDir: string } } } })
+          .environment;
+        if (env && env.name !== "client") return;
+        const outDir = env?.config.build.outDir ?? "dist";
         console.log("[widget] Building embed.js...");
         await viteBuild({
           configFile: false,
           plugins: [react()],
-          resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+          resolve: { alias: { "@": path.resolve(process.cwd(), "./src") } },
           define: { "process.env.NODE_ENV": JSON.stringify("production") },
           build: {
             lib: {
-              entry: path.resolve(__dirname, "src/embed/index.tsx"),
+              entry: path.resolve(process.cwd(), "src/embed/index.tsx"),
               name: "KernelWidget",
               formats: ["iife"],
               fileName: () => "embed.js",
             },
-            outDir: "dist",
+            outDir,
             emptyOutDir: false,
-            minify: "terser",
             rollupOptions: { output: { inlineDynamicImports: true } },
           },
           logLevel: "warn",
@@ -38,82 +46,13 @@ function buildWidgetPlugin(): Plugin {
   };
 }
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
+export default defineConfig({
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
   },
-  plugins: [
-    react(),
-    mode === "development" && componentTagger(),
-    buildWidgetPlugin(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'robots.txt'],
-      manifest: {
-        name: 'ƷBI',
-        short_name: 'ƷBI',
-        description: 'Premium AI assistant with real-time conversation',
-        theme_color: '#00E5E5',
-        background_color: '#000000',
-        display: 'standalone',
-        orientation: 'portrait',
-        scope: '/',
-        start_url: '/',
-        icons: [
-          {
-            src: '/pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: '/pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png'
-          },
-          {
-            src: '/pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable'
-          }
-        ]
-      },
-      workbox: {
-        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MiB limit
-        navigateFallbackDenylist: [/^\/~oauth/],
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              }
-            }
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'gstatic-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              }
-            }
-          }
-        ]
-      }
-    })
-  ].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
+  vite: {
+    plugins: [buildWidgetPlugin()],
   },
-}));
+});
