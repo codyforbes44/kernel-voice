@@ -31,7 +31,7 @@ function init(config: KernelWidgetConfig) {
   widgetContainer.style.cssText = 'position: fixed; z-index: 99999; pointer-events: none;';
   document.body.appendChild(widgetContainer);
 
-  // Create shadow-sm root for style isolation
+  // Create shadow-xs root for style isolation
   const shadowRoot = widgetContainer.attachShadow({ mode: 'open' });
   
   // Create inner container

@@ -111,11 +111,11 @@ export default function AdminWidgets() {
             {[1, 2, 3].map((i) => (
               <Card key={i} className="animate-pulse">
                 <CardHeader className="space-y-2">
-                  <div className="h-5 bg-muted rounded-sm w-1/2" />
-                  <div className="h-4 bg-muted rounded-sm w-3/4" />
+                  <div className="h-5 bg-muted rounded-xs w-1/2" />
+                  <div className="h-4 bg-muted rounded-xs w-3/4" />
                 </CardHeader>
                 <CardContent>
-                  <div className="h-8 bg-muted rounded-sm" />
+                  <div className="h-8 bg-muted rounded-xs" />
                 </CardContent>
               </Card>
             ))}

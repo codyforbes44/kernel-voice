@@ -380,7 +380,7 @@ export function ConnectionTestPanel({ className }: ConnectionTestPanelProps) {
         {events.length > 0 && (
           <div className="space-y-2">
             <span className="text-sm font-medium">Event Log</span>
-            <ScrollArea className="h-32 rounded-sm border bg-muted/50 p-2">
+            <ScrollArea className="h-32 rounded-xs border bg-muted/50 p-2">
               <div className="space-y-0.5 font-mono text-xs">
                 {events.map((event, i) => (
                   <div key={i} className="text-muted-foreground">

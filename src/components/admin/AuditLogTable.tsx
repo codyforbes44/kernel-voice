@@ -200,13 +200,13 @@ export const AuditLogTable = ({ pageSize = 20 }: AuditLogTableProps) => {
                     )}
                   </TableCell>
                   <TableCell>
-                    <code className="text-xs bg-muted px-1.5 py-0.5 rounded-sm">
+                    <code className="text-xs bg-muted px-1.5 py-0.5 rounded-xs">
                       {log.ip_address || 'N/A'}
                     </code>
                   </TableCell>
                   <TableCell>
                     {log.metadata && Object.keys(log.metadata).length > 0 ? (
-                      <code className="text-xs bg-muted px-1.5 py-0.5 rounded-sm max-w-[200px] truncate block">
+                      <code className="text-xs bg-muted px-1.5 py-0.5 rounded-xs max-w-[200px] truncate block">
                         {JSON.stringify(log.metadata).slice(0, 50)}...
                       </code>
                     ) : (

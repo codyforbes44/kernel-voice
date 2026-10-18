@@ -205,7 +205,7 @@ export default function Pricing() {
               >
                 {b === 'monthly' ? 'Monthly' : 'Annual'}
                 {b === 'annual' && (
-                  <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-sm bg-background/30">
+                  <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-xs bg-background/30">
                     -20%
                   </span>
                 )}
