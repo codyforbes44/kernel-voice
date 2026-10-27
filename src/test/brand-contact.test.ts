@@ -3,10 +3,10 @@ import { BRAND_CONTACT, PARENT_ORGANIZATION } from '@/lib/brand-contact';
 
 describe('Official contact destinations', () => {
   it('routes calls to the official phone number', () => {
-    expect(BRAND_CONTACT.telHref).toBe('tel:+15802384777');
+    expect(BRAND_CONTACT.telHref).toBe('tel:+15802178444');
   });
   it('routes texts to the official SMS number', () => {
-    expect(BRAND_CONTACT.smsHref).toBe('sms:+15802384777');
+    expect(BRAND_CONTACT.smsHref).toBe('sms:+15802178444');
   });
   it('routes support messages to the support inbox', () => {
     expect(BRAND_CONTACT.supportHref).toBe('mailto:support@3bi.io');
