@@ -8,6 +8,13 @@
       "when": 1795891233081,
       "tag": "0000_restrict_kb_settings_read",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795891307349,
+      "tag": "0001_harden_email_functions_and_kb_categories",
+      "breakpoints": true
     }
   ]
 }
