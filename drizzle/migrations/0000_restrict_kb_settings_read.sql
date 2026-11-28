@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Authenticated users can view settings" ON public.knowledge_base_settings;
